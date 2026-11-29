@@ -189,7 +189,7 @@ export const qaFeaturedProjects: FeaturedProject[] = [
     image: scan2BorrowImage,
     eyebrow: "QA & refactor case study · Library system",
     description:
-      "A full-scale refactor and QA overhaul of a legacy 2009-style procedural PHP library system for Binalbagan Catholic College, built in collaboration with a friend in Binalbagan, Negros Occidental—modernized into a framework-free PHP 8.5 modular monolith and vanilla ES-module frontend guarded by PHPUnit, PHPStan Level 9, and Node contract tests.",
+      "A full-scale refactor and QA overhaul of a legacy 2009-style procedural PHP school library system, built in collaboration with a friend—modernized into a framework-free PHP 8.5 modular monolith and vanilla ES-module frontend guarded by PHPUnit, PHPStan Level 9, and Node contract tests.",
     tags: [
       "PHPUnit",
       "PHPStan Level 9",
@@ -207,8 +207,7 @@ export const qaFeaturedProjects: FeaturedProject[] = [
       subtitle:
         "Refactoring a 2009-style procedural PHP library system into a framework-free PHP 8.5.12+ modular monolith and feature-owned ES-module frontend under strict automated QA.",
       role: "QA Architect & Co-Refactoring Engineer",
-      context:
-        "Binalbagan Catholic College · Collab with Friend in Binalbagan, Negros Occidental",
+      context: "School Library System · Collab with a Friend",
       focus:
         "Legacy 2009 Refactor · 139 PHPUnit + 54 Node Suites · PHPStan Level 9",
       metrics: [
@@ -232,8 +231,8 @@ export const qaFeaturedProjects: FeaturedProject[] = [
         {
           eyebrow: "01 · Context & Risk",
           title:
-            "Untangling a 2009-style procedural PHP library codebase built with a Binalbagan collaborator",
-          body: "Developed in collaboration with a friend in Binalbagan, Negros Occidental for Binalbagan Catholic College, Project Scan2Borrow began as 72 files (11,008 lines) of classic 2009-style procedural root PHP scripts—mixed HTML/SQL entry points like adboard.php, adstud.php, books_api.php, guest_*.php, and a 1,024-line includes/functions.php—paired with duplicate frontend trees. Executing a full-scale refactor in place risked breaking active library circulation, physical barcode scanning, and existing MySQL data.",
+            "Untangling a 2009-style procedural PHP library codebase built with a collaborator",
+          body: "Developed in collaboration with a friend for a school library, Project Scan2Borrow began as 72 files (11,008 lines) of classic 2009-style procedural root PHP scripts—mixed HTML/SQL entry points like adboard.php, adstud.php, books_api.php, guest_*.php, and a 1,024-line includes/functions.php—paired with duplicate frontend trees. Executing a full-scale refactor in place risked breaking active library circulation, physical barcode scanning, and existing MySQL data.",
         },
         {
           eyebrow: "02 · Refactor Architecture & Scope",
@@ -272,7 +271,7 @@ export const qaFeaturedProjects: FeaturedProject[] = [
           eyebrow: "05 · Outcome & Release Confidence",
           title:
             "A modern, verifiable school library system ready for production XAMPP deployment",
-          body: "What began as a 2009-style procedural PHP project in Binalbagan is now a strictly typed, framework-free modular monolith and feature-sliced ES-module frontend guarded by 193 automated PHPUnit + Node test suites and PHPStan Level 9 CI checks.",
+          body: "What began as a 2009-style procedural PHP project is now a strictly typed, framework-free modular monolith and feature-sliced ES-module frontend guarded by 193 automated PHPUnit + Node test suites and PHPStan Level 9 CI checks.",
         },
       ],
       takeaway:
