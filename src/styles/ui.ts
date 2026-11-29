@@ -49,8 +49,12 @@ export const browserBarDot =
 export const projectVisualTrigger =
   "group relative block cursor-pointer outline-none"
 
-export const projectCaseBadge =
-  "pointer-events-none absolute right-[22px] bottom-[22px] inline-flex translate-y-[6px] items-center gap-[6px] rounded-full border border-[rgba(122,38,56,0.16)] bg-[rgba(255,253,248,0.92)] px-[14px] py-[7px] text-[0.72rem] font-semibold tracking-[0.04em] text-wine opacity-0 shadow-[0_10px_24px_rgba(41,41,37,0.16)] backdrop-blur-[10px] transition-[opacity,transform] duration-200 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 max-mobile:translate-y-0 max-mobile:opacity-100"
+const projectCaseBadgeBase =
+  "pointer-events-none absolute inline-flex translate-y-[6px] items-center gap-[6px] rounded-full border border-[rgba(122,38,56,0.16)] bg-[rgba(255,253,248,0.92)] px-[14px] py-[7px] text-[0.72rem] font-semibold tracking-[0.04em] text-wine opacity-0 shadow-[0_10px_24px_rgba(41,41,37,0.16)] backdrop-blur-[10px] transition-[opacity,transform] duration-200 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 max-mobile:translate-y-0 max-mobile:opacity-100"
+
+export const projectCaseBadge = `${projectCaseBadgeBase} right-[22px] bottom-[22px]`
+
+export const projectCaseBadgeArchive = `${projectCaseBadgeBase} right-[14px] bottom-[34px]`
 
 export const projectTitleButton =
   "cursor-pointer border-0 bg-transparent p-0 text-left [font:inherit] text-inherit transition-colors duration-180 ease-out hover:text-wine-dark hover:underline hover:decoration-[1.5px] hover:underline-offset-[4px]"
