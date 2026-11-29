@@ -1,0 +1,81 @@
+import { describe, expect, it } from "vitest"
+
+import { significantArchiveProjects } from "../../src/data/projects/archive"
+import { qaFeaturedProjects } from "../../src/data/projects/qa/qa-featured"
+import { engineeringFeaturedProjects } from "../../src/data/projects/swe/se-featured"
+
+const VALID_ACCENTS = new Set(["wine", "sage", "sand"])
+
+function assertValidHttpUrl(url: string) {
+  const parsed = new URL(url)
+  expect(["http:", "https:"]).toContain(parsed.protocol)
+}
+
+function assertValidLink(url: string) {
+  if (url.startsWith("/")) {
+    expect(url.length).toBeGreaterThan(1)
+    return
+  }
+  assertValidHttpUrl(url)
+}
+
+describe("portfolio project data integrity", () => {
+  it("provides 3 featured QA projects and 3 featured engineering projects", () => {
+    expect(qaFeaturedProjects).toHaveLength(3)
+    expect(engineeringFeaturedProjects).toHaveLength(3)
+  })
+
+  it("maintains unique slugs across all featured and archive projects", () => {
+    const allSlugs = [
+      ...qaFeaturedProjects.map((project) => project.slug),
+      ...engineeringFeaturedProjects.map((project) => project.slug),
+      ...significantArchiveProjects.map((project) => project.slug),
+    ]
+
+    expect(new Set(allSlugs).size).toBe(allSlugs.length)
+  })
+
+  it("ensures every featured project has a complete case study and valid links", () => {
+    const featured = [...qaFeaturedProjects, ...engineeringFeaturedProjects]
+
+    for (const project of featured) {
+      expect(project.title.trim().length).toBeGreaterThan(0)
+      expect(project.description.trim().length).toBeGreaterThan(0)
+      expect(project.tags.length).toBeGreaterThan(0)
+      expect(VALID_ACCENTS.has(project.accent)).toBe(true)
+
+      assertValidHttpUrl(project.link)
+      if (project.liveDemo) assertValidLink(project.liveDemo)
+      if (project.paperLink) assertValidLink(project.paperLink)
+      for (const extra of project.extraLinks ?? []) {
+        expect(extra.label.trim().length).toBeGreaterThan(0)
+        assertValidHttpUrl(extra.url)
+      }
+
+      expect(["qa", "engineering"]).toContain(project.caseStudy.track)
+      expect(project.caseStudy.subtitle.trim().length).toBeGreaterThan(0)
+      expect(project.caseStudy.metrics.length).toBeGreaterThan(0)
+      expect(project.caseStudy.sections.length).toBeGreaterThan(0)
+      expect(project.caseStudy.takeaway.trim().length).toBeGreaterThan(0)
+    }
+  })
+
+  it("ensures every archive project has highlights, tags, valid accent, and valid URLs", () => {
+    expect(significantArchiveProjects.length).toBeGreaterThan(0)
+
+    for (const project of significantArchiveProjects) {
+      expect(project.title.trim().length).toBeGreaterThan(0)
+      expect(project.highlights.length).toBeGreaterThan(0)
+      expect(project.tags.length).toBeGreaterThan(0)
+      expect(VALID_ACCENTS.has(project.accent)).toBe(true)
+
+      if (project.repoUrl) assertValidHttpUrl(project.repoUrl)
+      if (project.liveUrl) assertValidLink(project.liveUrl)
+      if (project.paperLink) assertValidLink(project.paperLink)
+      for (const extra of project.extraLinks ?? []) {
+        expect(extra.label.trim().length).toBeGreaterThan(0)
+        assertValidHttpUrl(extra.url)
+      }
+    }
+  })
+})
