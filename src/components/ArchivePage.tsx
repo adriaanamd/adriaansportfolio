@@ -81,7 +81,7 @@ export function ArchivePage({ projects }: { projects: ArchiveProject[] }) {
 
             return (
               <article
-                className={`dump-card glass${
+                className={`dump-card glass group/dump${
                   openMenuSlug === project.slug ? " is-menu-open" : ""
                 }`}
                 key={project.slug}
@@ -109,13 +109,13 @@ export function ArchivePage({ projects }: { projects: ArchiveProject[] }) {
                       }
                     }}
                   >
-                    <ProjectVisual project={project} />
+                    <ProjectVisual project={project} variant="archive" />
                     <span className="project-case-badge">
                       Read case study <ArrowIcon />
                     </span>
                   </div>
                 ) : (
-                  <ProjectVisual project={project} />
+                  <ProjectVisual project={project} variant="archive" />
                 )}
 
                 <p className="dump-eyebrow">{project.eyebrow}</p>
