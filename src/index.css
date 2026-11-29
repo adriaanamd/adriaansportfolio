@@ -183,17 +183,6 @@
 
 
 
-.brand {
-  color: var(--wine);
-  font-family: var(--serif);
-  font-size: 1.2rem;
-  font-weight: 700;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .eyebrow {
   color: var(--wine);
   font-size: 0.72rem;
@@ -546,49 +535,16 @@
   margin: 0;
 }
 
-.contact-section {
-  background: var(--wine);
-  border-radius: 55px 55px 0 0;
-  color: white;
-  margin-top: 30px;
-  overflow: hidden;
-  padding: 110px max(28px, calc((100% - 1144px) / 2)) 28px;
-  position: relative;
-}
-.contact-section::after {
-  border: 1px solid rgba(255,255,255,.08);
-  border-radius: 50%;
-  content: "";
-  height: 600px;
-  position: absolute;
-  right: -200px;
-  top: -220px;
-  width: 600px;
-}
-.contact-inner { margin: auto; max-width: 850px; position: relative; text-align: center; z-index: 1; }
-.contact-inner .eyebrow { color: var(--sand); }
-.contact-inner h2 { color: white; }
-.contact-inner h2 em { color: var(--sand); }
-.contact-inner > p:not(.eyebrow) { color: rgba(255,255,255,.7); margin: 28px auto; max-width: 640px; }
 .cream-button { background: var(--cream); color: var(--wine); }
-.social-links { display: flex; gap: 28px; justify-content: center; margin-top: 38px; }
-.social-links a { color: rgba(255,255,255,.75); font-size: .78rem; }
-footer { align-items: center; border-top: 1px solid rgba(255,255,255,.15); display: flex; font-size: .68rem; justify-content: space-between; margin-top: 100px; padding-top: 25px; position: relative; z-index: 1; }
-footer .brand { color: white; }
-footer span { color: rgba(255,255,255,.55); }
 
 @media (max-width: 700px) {
-  .brand { font-size: 1.08rem; }
   .marquee div { animation: drift 18s linear infinite; justify-content: flex-start; padding-left: 20px; }
   .section { padding: 84px 20px; }
-  .section-heading h2, .center-heading h2, .contact-inner h2 {
+  .section-heading h2, .center-heading h2 {
     font-size: clamp(2.15rem, 9.5vw, 2.75rem);
     overflow-wrap: break-word;
   }
   .split-heading { align-items: flex-start; flex-direction: column; gap: 22px; }
-  .contact-section { border-radius: 35px 35px 0 0; padding-left: 20px; padding-right: 20px; }
-  .social-links { flex-wrap: wrap; }
-  footer { align-items: flex-start; flex-direction: column; gap: 8px; }
   .dump-hero { padding: 120px 20px 56px; }
   .back-link { margin-bottom: 36px; }
   .dump-hero h1 {
