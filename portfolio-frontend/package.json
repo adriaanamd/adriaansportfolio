@@ -1,0 +1,22 @@
+{
+  "name": "portfolio-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.22.1 <25 || >=26.13.1 <27"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "predev": "node ../scripts/check-node-version.mjs",
+    "build": "vite build",
+    "prebuild": "node ../scripts/check-node-version.mjs",
+    "build:vercel": "vite build",
+    "prebuild:vercel": "node ../scripts/check-node-version.mjs",
+    "preview": "vite preview",
+    "prepreview": "node ../scripts/check-node-version.mjs",
+    "start": "vite preview",
+    "prestart": "node ../scripts/check-node-version.mjs",
+    "typecheck": "tsc --noEmit"
+  }
+}

@@ -148,9 +148,9 @@
 # Vercel needs these portfolio images as regular Git blobs. The deployment
 # checkout does not fetch Git LFS objects, so LFS pointers would be served as
 # the image responses.
-/src/project-assets/archive/*.jpg -filter -diff -merge -text
-/src/project-assets/archive/*.png -filter -diff -merge -text
-/src/project-assets/qa/*.png -filter -diff -merge -text
-/src/project-assets/swe/*.jpg -filter -diff -merge -text
-/src/project-assets/swe/*.png -filter -diff -merge -text
-/public/* -filter -diff -merge -text
+/portfolio-frontend/src/project-assets/archive/*.jpg -filter -diff -merge -text
+/portfolio-frontend/src/project-assets/archive/*.png -filter -diff -merge -text
+/portfolio-frontend/src/project-assets/qa/*.png -filter -diff -merge -text
+/portfolio-frontend/src/project-assets/swe/*.jpg -filter -diff -merge -text
+/portfolio-frontend/src/project-assets/swe/*.png -filter -diff -merge -text
+/portfolio-frontend/public/* -filter -diff -merge -text

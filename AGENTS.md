@@ -31,18 +31,20 @@ React portfolio running on TanStack Start with Vite and Tailwind CSS v4.
 
 ## Development server
 
-Use `pnpm dev` to start the Vite/TanStack Start development server. The port defaults to `$PORT` or `8443`.
+Use `npm run dev` (or `pnpm dev`) from the repository root, or inside `portfolio-frontend/`, to start the Vite/TanStack Start development server. The port defaults to `$PORT` or `8443`.
 
 ## Project structure
 
-- `src/routes/__root.tsx` - TanStack Start document shell and global head metadata
-- `src/routes/index.tsx` - home route that renders the portfolio page
-- `src/router.tsx` - TanStack Router factory
-- `src/routeTree.gen.ts` - generated file-based route tree
-- `src/App.tsx` - current portfolio page implementation
-- `src/index.css` - Tailwind CSS v4 import and global styles
-- `vite.config.ts` - TanStack Start, React, Tailwind, and path-alias configuration
-- `package.json` - dependencies and development scripts
+- `portfolio-frontend/src/routes/__root.tsx` - TanStack Start document shell and global head metadata
+- `portfolio-frontend/src/routes/index.tsx` - home route that renders the portfolio page
+- `portfolio-frontend/src/router.tsx` - TanStack Router factory
+- `portfolio-frontend/src/routeTree.gen.ts` - generated file-based route tree
+- `portfolio-frontend/src/App.tsx` - current portfolio page implementation
+- `portfolio-frontend/src/index.css` - Tailwind CSS v4 import and global styles
+- `portfolio-frontend/vite.config.ts` - TanStack Start, React, Tailwind, and path-alias configuration
+- `portfolio-frontend/package.json` - frontend scripts (`dev`, `build`, `preview`, `start`)
+- `portfolio-tests/` - Vitest unit, component, and integration test suites
+- `package.json` - root dependencies, test scripts, and root dev/build delegation
 - `.mise.toml` - Node.js and pnpm toolchain versions
 
 ## Dependencies

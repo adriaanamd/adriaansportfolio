@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest"
 import {
   LoadingScreen,
   THINKING_STEPS,
-} from "../../src/components/LoadingScreen"
+} from "../../portfolio-frontend/src/components/LoadingScreen"
 
 describe("LoadingScreen", () => {
   it("renders all reasoning steps and active progress mid-load", () => {

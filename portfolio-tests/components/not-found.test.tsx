@@ -1,7 +1,7 @@
 import { screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
-import { NotFound } from "../../src/pages/not-found"
+import { NotFound } from "../../portfolio-frontend/src/pages/not-found"
 import { renderWithRouter } from "../helpers/renderWithRouter"
 
 describe("NotFound page", () => {

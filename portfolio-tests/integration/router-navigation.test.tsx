@@ -10,10 +10,10 @@ import {
 } from "@tanstack/react-router"
 import { describe, expect, it } from "vitest"
 
-import App from "../../src/App"
-import { getRouter } from "../../src/router"
-import { NotFound } from "../../src/pages/not-found"
-import { Route as RootRoute } from "../../src/routes/__root"
+import App from "../../portfolio-frontend/src/App"
+import { getRouter } from "../../portfolio-frontend/src/router"
+import { NotFound } from "../../portfolio-frontend/src/pages/not-found"
+import { Route as RootRoute } from "../../portfolio-frontend/src/routes/__root"
 
 function createAppTestRouter(initialEntry: string) {
   const rootRoute = createRootRoute({

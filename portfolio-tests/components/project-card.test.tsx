@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
 
-import ProjectCard from "../../src/components/ProjectCard"
+import ProjectCard from "../../portfolio-frontend/src/components/ProjectCard"
 import { makeFeaturedProject } from "../fixtures/projects"
 
 describe("ProjectCard", () => {

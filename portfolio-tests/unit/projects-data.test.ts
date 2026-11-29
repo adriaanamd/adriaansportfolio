@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest"
 
-import { significantArchiveProjects } from "../../src/data/projects/archive"
-import { qaFeaturedProjects } from "../../src/data/projects/qa/qa-featured"
-import { engineeringFeaturedProjects } from "../../src/data/projects/swe/se-featured"
+import { significantArchiveProjects } from "../../portfolio-frontend/src/data/projects/archive"
+import { qaFeaturedProjects } from "../../portfolio-frontend/src/data/projects/qa/qa-featured"
+import { engineeringFeaturedProjects } from "../../portfolio-frontend/src/data/projects/swe/se-featured"
 
 const VALID_ACCENTS = new Set(["wine", "sage", "sand"])
 

@@ -1,23 +1,15 @@
 {
+  "extends": "./portfolio-frontend/tsconfig.json",
   "compilerOptions": {
-    "target": "ES2020",
-    "useDefineForClassFields": true,
-    "lib": ["ES2020", "DOM", "DOM.Iterable"],
-    "module": "ESNext",
-    "skipLibCheck": true,
-    "moduleResolution": "bundler",
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"]
-    },
-    "allowImportingTsExtensions": true,
-    "resolveJsonModule": true,
-    "isolatedModules": true,
-    "noEmit": true,
-    "jsx": "react-jsx",
-    "types": ["node"],
-    "strict": true,
-    "noFallthroughCasesInSwitch": true
+      "@/*": ["./portfolio-frontend/src/*"]
+    }
   },
-  "include": ["src", "tests", "vite.config.ts", "vitest.config.ts"]
+  "include": [
+    "portfolio-frontend/src",
+    "portfolio-tests",
+    "portfolio-frontend/vite.config.ts",
+    "vitest.config.ts"
+  ]
 }

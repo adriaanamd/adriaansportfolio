@@ -5,13 +5,13 @@ import {
   experienceByVariant,
   primaryExperience,
   secondaryExperience,
-} from "../../src/data/experience/work-experience"
+} from "../../portfolio-frontend/src/data/experience/work-experience"
 import {
   ACTIVE_RESUME_VARIANT,
   RESUME_PDF_PATHS,
   activeResumeHref,
-} from "../../src/data/resume"
-import { stack } from "../../src/data/stack/stack"
+} from "../../portfolio-frontend/src/data/resume"
+import { stack } from "../../portfolio-frontend/src/data/stack/stack"
 
 describe("resume and experience data", () => {
   it("resolves activeResumeHref from ACTIVE_RESUME_VARIANT", () => {

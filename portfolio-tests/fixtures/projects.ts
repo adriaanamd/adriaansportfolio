@@ -1,4 +1,4 @@
-import type { FeaturedProject } from "../../src/data/projects/types"
+import type { FeaturedProject } from "../../portfolio-frontend/src/data/projects/types"
 
 export function makeFeaturedProject(
   overrides: Partial<FeaturedProject> = {},

@@ -7,21 +7,16 @@
     "node": ">=24.22.1 <25 || >=26.13.1 <27"
   },
   "scripts": {
-    "dev": "vite dev",
-    "predev": "node scripts/check-node-version.mjs",
-    "build": "vite build",
-    "prebuild": "node scripts/check-node-version.mjs",
-    "build:vercel": "vite build",
-    "prebuild:vercel": "node scripts/check-node-version.mjs",
-    "preview": "vite preview",
-    "prepreview": "node scripts/check-node-version.mjs",
-    "start": "vite preview",
-    "prestart": "node scripts/check-node-version.mjs",
+    "dev": "npm --prefix portfolio-frontend run dev",
+    "build": "npm --prefix portfolio-frontend run build",
+    "build:vercel": "npm --prefix portfolio-frontend run build:vercel",
+    "preview": "npm --prefix portfolio-frontend run preview",
+    "start": "npm --prefix portfolio-frontend run start",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:node-version": "node --test scripts/node-version.test.mjs",
-    "format": "oxfmt src scripts tests vite.config.ts vitest.config.ts package.json tsconfig.json AGENTS.md CLAUDE.md"
+    "format": "oxfmt portfolio-frontend/src scripts portfolio-tests portfolio-frontend/vite.config.ts vitest.config.ts package.json portfolio-frontend/package.json tsconfig.json portfolio-frontend/tsconfig.json vercel.json AGENTS.md CLAUDE.md"
   },
   "dependencies": {
     "@tanstack/react-router": "^1.170.42",
