@@ -461,7 +461,7 @@ export const significantArchiveProjects: ArchiveProject[] = [
 
       "Conducted live beta testing in real player environments under 200–400 concurrent players, authoring structured bug reports for unit interactions and UI/UX edge cases.",
 
-      'Rebuilt warofdots.net in React, TanStack Query, and Tailwind CSS with creator permission, earning the in-game credit "Website Design: Thalanas" (codebase remains proprietary, so no source repo is linked).',
+      'Rebuilt warofdots.net in React, TanStack Start, and Tailwind CSS with creator permission, earning the in-game credit "Website Design: Thalanas" (codebase remains proprietary, so no source repo is linked).',
     ],
 
     tags: [
@@ -473,7 +473,7 @@ export const significantArchiveProjects: ArchiveProject[] = [
 
       "React",
 
-      "TanStack Query",
+      "TanStack Start",
 
       "Tailwind CSS",
     ],
@@ -540,7 +540,7 @@ export const significantArchiveProjects: ArchiveProject[] = [
 
           title: "Shipping a production-ready Steam landing page by December",
 
-          body: "While TeaAndPython developed the game itself, I received creator permission to scrap the original web layout and rebuild warofdots.net from scratch in React, TanStack Query, and Tailwind CSS—turning it into a dark, tactical landing page ready for Steam launch by December:",
+          body: "While TeaAndPython developed the game itself, I received creator permission to scrap the original web layout and rebuild warofdots.net from scratch in React, TanStack Start, and Tailwind CSS—turning it into a dark, tactical landing page ready for Steam launch by December:",
 
           bullets: [
             "Tactical visual identity & contrast: Replaced the bright flat canvas with a darkened strategic map backdrop, bold gold stencil typography, and glowing red/blue dot accents true to the game's aesthetic.",

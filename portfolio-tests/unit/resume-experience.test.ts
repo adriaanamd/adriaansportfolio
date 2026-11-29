@@ -49,6 +49,12 @@ describe("resume and experience data", () => {
     const frontend = stack.find((entry) => entry.group === "FRONTEND")
     const backend = stack.find((entry) => entry.group === "BACKEND")
     expect(frontend?.items.some((item) => item.name === "Next.js")).toBe(true)
+    expect(frontend?.items.some((item) => item.name === "TanStack Start")).toBe(
+      true,
+    )
+    expect(frontend?.items.some((item) => item.name === "TanStack Query")).toBe(
+      false,
+    )
     expect(frontend?.items.some((item) => item.name === "Angular")).toBe(false)
     expect(backend?.items).toHaveLength(7)
     expect(backend?.items.some((item) => item.name === "FastAPI")).toBe(true)

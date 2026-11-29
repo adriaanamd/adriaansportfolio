@@ -18,7 +18,7 @@ export const engineeringFeaturedProjects: FeaturedProject[] = [
       "PostGIS",
       "pgvector",
       "TypeScript",
-      "TanStack Query",
+      "TanStack Start",
       "Python",
       "Tailwind CSS",
       "Docker",
@@ -78,7 +78,7 @@ export const engineeringFeaturedProjects: FeaturedProject[] = [
             "Migrating from React + Vite + Supabase/CSV to Next.js, FastAPI, and PostgreSQL",
           body: "While the CSP323 defense prototype validated the pipeline using a React + Vite SPA, FastAPI, Supabase Auth/RLS, and a portable four-CSV data layer (products.csv, orders.csv, riders.csv, users.csv), the v1.0 Production PRD consolidates operations onto a boring, owned stack:",
           bullets: [
-            "Next.js (App Router) + TanStack Query: Provides SSR/ISR catalog SEO for local discovery across buyer, vendor portal, and admin route groups alongside a rider PWA, TypeScript strict mode, Tailwind CSS, bilingual English/Filipino UI, and an OpenAPI-generated client.",
+            "Next.js (App Router) + TanStack Start: Provides SSR/ISR catalog SEO for local discovery across buyer, vendor portal, and admin route groups alongside a rider PWA, TypeScript strict mode, Tailwind CSS, bilingual English/Filipino UI, and an OpenAPI-generated client.",
             "FastAPI Modular Monolith (Python 3.12+): Houses identity, catalog, intelligence, orders, cash settlement, dispatch, notifications, and admin domains behind versioned /v1 contracts, Argon2id hashing, httpOnly rotating refresh tokens, and SSE order tracking.",
             "PostgreSQL as the Single Datastore: Replaces Supabase BaaS, Redis, and external brokers with native Postgres capabilities—PostGIS geography polygons, pgvector embeddings, tsvector + pg_trgm search, FOR UPDATE SKIP LOCKED job workers, LISTEN/NOTIFY realtime fan-out, and defense-in-depth Row-Level Security.",
           ],

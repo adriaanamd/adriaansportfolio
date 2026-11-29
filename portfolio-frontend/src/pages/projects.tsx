@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router"
 
 import ArrowIcon from "../components/ArrowIcon"
 import CaseStudyDrawer from "../components/CaseStudyDrawer"
+import ImageLightbox, { type LightboxImage } from "../components/ImageLightbox"
 import ProjectCard from "../components/ProjectCard"
 import ScrollFade from "../components/ScrollFade"
 import {
@@ -20,6 +21,7 @@ import type {
   ArchiveProject,
   CaseStudy,
   CaseStudyProject,
+  FeaturedProject,
 } from "../data/projects/types"
 
 export default function Projects() {
@@ -40,6 +42,8 @@ export default function Projects() {
   )
 
   const [activeCaseSlug, setActiveCaseSlug] = useState<string | null>(null)
+  const [activeLightboxImage, setActiveLightboxImage] =
+    useState<LightboxImage | null>(null)
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -58,6 +62,20 @@ export default function Projects() {
 
   const handleCloseCaseStudy = useCallback(() => {
     setActiveCaseSlug(null)
+  }, [])
+
+  const handleViewPicture = useCallback((project: FeaturedProject) => {
+    setActiveLightboxImage({
+      src: project.image,
+      alt: `${project.title} project preview`,
+      title: project.title,
+      eyebrow: project.eyebrow,
+      accent: project.accent,
+    })
+  }, [])
+
+  const handleCloseLightbox = useCallback(() => {
+    setActiveLightboxImage(null)
   }, [])
 
   const activeProject = useMemo(
@@ -94,6 +112,7 @@ export default function Projects() {
               index={index}
               key={project.slug}
               onOpenCaseStudy={handleOpenCaseStudy}
+              onViewPicture={handleViewPicture}
             />
           ))}
         </div>
@@ -121,6 +140,7 @@ export default function Projects() {
               index={index}
               key={project.slug}
               onOpenCaseStudy={handleOpenCaseStudy}
+              onViewPicture={handleViewPicture}
             />
           ))}
         </div>
@@ -140,6 +160,10 @@ export default function Projects() {
         allProjects={allFeaturedProjects}
         onSelectProject={handleOpenCaseStudy}
         onClose={handleCloseCaseStudy}
+      />
+      <ImageLightbox
+        image={activeLightboxImage}
+        onClose={handleCloseLightbox}
       />
     </section>
   )

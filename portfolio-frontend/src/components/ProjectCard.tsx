@@ -5,9 +5,7 @@ import {
   eyebrowBase,
   glassSurface,
   liveDemoDot,
-  projectCaseBadge,
   projectTitleButton,
-  projectVisualTrigger,
   tagList,
   tagPill,
 } from "../styles/ui"
@@ -19,10 +17,12 @@ import ProjectVisual from "./ProjectVisual"
 export default function ProjectCard({
   project,
   onOpenCaseStudy,
+  onViewPicture,
 }: {
   project: FeaturedProject
   index: number
   onOpenCaseStudy: (slug: string) => void
+  onViewPicture?: (project: FeaturedProject) => void
 }) {
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -35,24 +35,10 @@ export default function ProjectCard({
         menuOpen ? " relative z-[30]" : ""
       }`}
     >
-      <div
-        className={projectVisualTrigger}
-        role="button"
-        tabIndex={0}
-        aria-label={`Read mini case study for ${project.title}`}
-        onClick={() => onOpenCaseStudy(project.slug)}
-        onKeyDown={(event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault()
-            onOpenCaseStudy(project.slug)
-          }
-        }}
-      >
-        <ProjectVisual project={project} />
-        <span className={projectCaseBadge}>
-          Read case study <ArrowIcon />
-        </span>
-      </div>
+      <ProjectVisual
+        project={project}
+        onViewPicture={() => onViewPicture?.(project)}
+      />
       <div className="flex flex-1 flex-col px-[24px] pt-[22px] pb-[27px]">
         <p className={`${eyebrowBase} mb-[10px] text-[0.61rem] text-wine`}>
           {project.eyebrow}

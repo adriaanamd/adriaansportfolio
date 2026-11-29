@@ -1,12 +1,22 @@
 import type { ArchiveProject, FeaturedProject } from "../data/projects/types"
-import { accentGradientMap, browserBar, browserBarDot } from "../styles/ui"
+import {
+  accentGradientMap,
+  browserBar,
+  browserBarDot,
+  projectCaseBadge,
+  projectCaseBadgeArchive,
+  projectVisualTrigger,
+} from "../styles/ui"
+import ArrowIcon from "./ArrowIcon"
 
 export default function ProjectVisual({
   project,
   variant = "card",
+  onViewPicture,
 }: {
   project: Pick<FeaturedProject | ArchiveProject, "title" | "image" | "accent">
   variant?: "card" | "archive"
+  onViewPicture?: () => void
 }) {
   const frameClass =
     variant === "archive"
@@ -18,7 +28,10 @@ export default function ProjectVisual({
       ? "group-hover/dump:scale-[1.03]"
       : "group-hover:scale-[1.03]"
 
-  return (
+  const badgeClass =
+    variant === "archive" ? projectCaseBadgeArchive : projectCaseBadge
+
+  const frame = (
     <div
       className={`relative overflow-hidden group-focus-visible:shadow-[0_0_0_3px_var(--color-wine)] ${frameClass} ${accentGradientMap[project.accent]}`}
     >
@@ -33,6 +46,31 @@ export default function ProjectVisual({
         <span className={browserBarDot} />
         <span className={browserBarDot} />
       </div>
+    </div>
+  )
+
+  if (!onViewPicture) {
+    return frame
+  }
+
+  return (
+    <div
+      className={projectVisualTrigger}
+      role="button"
+      tabIndex={0}
+      aria-label={`View picture for ${project.title}`}
+      onClick={onViewPicture}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault()
+          onViewPicture()
+        }
+      }}
+    >
+      {frame}
+      <span className={badgeClass}>
+        View picture <ArrowIcon />
+      </span>
     </div>
   )
 }

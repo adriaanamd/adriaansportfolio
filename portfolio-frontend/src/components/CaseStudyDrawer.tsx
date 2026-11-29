@@ -13,6 +13,8 @@ import {
   caseCloseButton,
   eyebrowBase,
   liveDemoDot,
+  projectCaseBadge,
+  projectVisualTrigger,
   tagList,
   tagPill,
 } from "../styles/ui"
@@ -21,6 +23,8 @@ import ArrowIcon from "./ArrowIcon"
 import CodebaseLinks from "./CodebaseLinks"
 
 import ExternalIcon from "./ExternalIcon"
+
+import ImageLightbox, { type LightboxImage } from "./ImageLightbox"
 
 const takeawayAccentMap: Record<ProjectAccent, string> = {
   wine: "bg-wine-soft text-wine",
@@ -52,6 +56,8 @@ export default function CaseStudyDrawer({
   const wasOpenRef = useRef(false)
 
   const [copied, setCopied] = useState(false)
+
+  const [lightboxImage, setLightboxImage] = useState<LightboxImage | null>(null)
 
   const isOpen = Boolean(project)
 
@@ -125,6 +131,8 @@ export default function CaseStudyDrawer({
     wasOpenRef.current = true
 
     setCopied(false)
+
+    setLightboxImage(null)
   }, [project])
 
   if (!project || typeof document === "undefined") {
@@ -316,7 +324,31 @@ export default function CaseStudyDrawer({
           </div>
 
           <div
-            className={`relative overflow-hidden rounded-[22px] border border-line ${accentGradientMap[project.accent]}`}
+            className={`${projectVisualTrigger} overflow-hidden rounded-[22px] border border-line ${accentGradientMap[project.accent]}`}
+            role="button"
+            tabIndex={0}
+            aria-label={`View picture for ${project.title}`}
+            onClick={() =>
+              setLightboxImage({
+                src: project.image,
+                alt: `${project.title} screenshot`,
+                title: project.title,
+                eyebrow: project.eyebrow,
+                accent: project.accent,
+              })
+            }
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault()
+                setLightboxImage({
+                  src: project.image,
+                  alt: `${project.title} screenshot`,
+                  title: project.title,
+                  eyebrow: project.eyebrow,
+                  accent: project.accent,
+                })
+              }
+            }}
           >
             <div className={browserBar}>
               <span className={browserBarDot} />
@@ -326,8 +358,11 @@ export default function CaseStudyDrawer({
             <img
               src={project.image}
               alt={`${project.title} screenshot`}
-              className="block max-h-[360px] w-full object-cover object-top"
+              className="block max-h-[360px] w-full object-cover object-top transition-transform duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
             />
+            <span className={`${projectCaseBadge} right-[14px] bottom-[14px]`}>
+              View picture <ArrowIcon />
+            </span>
           </div>
 
           <div
@@ -368,16 +403,33 @@ export default function CaseStudyDrawer({
                 </p>
                 {section.image && (
                   <figure className="mt-[16px] mr-0 mb-0 ml-0">
-                    <div
-                      className={`overflow-hidden rounded-[18px] border border-line ${accentGradientMap[project.accent]}`}
+                    <button
+                      type="button"
+                      className={`${projectVisualTrigger} w-full overflow-hidden rounded-[18px] border border-line p-0 text-left ${accentGradientMap[project.accent]}`}
+                      aria-label={`View picture: ${section.imageAlt ?? section.title}`}
+                      onClick={() =>
+                        setLightboxImage({
+                          src: section.image!,
+                          alt: section.imageAlt ?? section.title,
+                          title: section.title,
+                          eyebrow: section.eyebrow,
+                          caption: section.imageCaption,
+                          accent: project.accent,
+                        })
+                      }
                     >
                       <img
                         src={section.image}
                         alt={section.imageAlt ?? section.title}
-                        className="block max-h-[300px] w-full object-cover object-top"
+                        className="block max-h-[300px] w-full object-cover object-top transition-transform duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
                         loading="lazy"
                       />
-                    </div>
+                      <span
+                        className={`${projectCaseBadge} right-[14px] bottom-[14px]`}
+                      >
+                        View picture <ArrowIcon />
+                      </span>
+                    </button>
                     {section.imageCaption && (
                       <figcaption className="mt-[8px] text-[0.78rem] leading-[1.5] text-muted">
                         {section.imageCaption}
@@ -389,16 +441,33 @@ export default function CaseStudyDrawer({
                   <div className="mt-[16px] grid grid-cols-2 gap-[14px] max-mobile:grid-cols-1">
                     {section.gallery.map((item) => (
                       <figure className="m-0" key={item.src}>
-                        <div
-                          className={`overflow-hidden rounded-[18px] border border-line ${accentGradientMap[project.accent]}`}
+                        <button
+                          type="button"
+                          className={`${projectVisualTrigger} w-full overflow-hidden rounded-[18px] border border-line p-0 text-left ${accentGradientMap[project.accent]}`}
+                          aria-label={`View picture: ${item.alt}`}
+                          onClick={() =>
+                            setLightboxImage({
+                              src: item.src,
+                              alt: item.alt,
+                              title: section.title,
+                              eyebrow: section.eyebrow,
+                              caption: item.caption,
+                              accent: project.accent,
+                            })
+                          }
                         >
                           <img
                             src={item.src}
                             alt={item.alt}
-                            className="block h-auto max-h-none w-full object-contain"
+                            className="block h-auto max-h-none w-full object-contain transition-transform duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
                             loading="lazy"
                           />
-                        </div>
+                          <span
+                            className={`${projectCaseBadge} right-[14px] bottom-[14px]`}
+                          >
+                            View picture <ArrowIcon />
+                          </span>
+                        </button>
                         {item.caption && (
                           <figcaption className="mt-[8px] text-[0.78rem] leading-[1.5] text-muted">
                             {item.caption}
@@ -491,6 +560,10 @@ export default function CaseStudyDrawer({
           )}
         </div>
       </aside>
+      <ImageLightbox
+        image={lightboxImage}
+        onClose={() => setLightboxImage(null)}
+      />
     </div>,
 
     document.body,

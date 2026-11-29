@@ -52,9 +52,10 @@ describe("ProjectCard", () => {
     expect(screen.getByText("New site: to follow")).toBeInTheDocument()
   })
 
-  it("triggers onOpenCaseStudy from button click and keyboard activation", async () => {
+  it("triggers onOpenCaseStudy from title/button and onViewPicture from the visual preview", async () => {
     const user = userEvent.setup()
     const onOpenCaseStudy = vi.fn()
+    const onViewPicture = vi.fn()
     const project = makeFeaturedProject({
       slug: "camflea-qa",
       title: "CamFlea",
@@ -65,25 +66,33 @@ describe("ProjectCard", () => {
         project={project}
         index={0}
         onOpenCaseStudy={onOpenCaseStudy}
+        onViewPicture={onViewPicture}
       />,
     )
+
+    expect(screen.getByText(/View picture/i)).toBeInTheDocument()
+    expect(screen.queryByText(/^Read case study$/i)).not.toBeInTheDocument()
 
     await user.click(
       screen.getByRole("button", { name: /Read mini case study$/i }),
     )
     await user.click(screen.getByRole("button", { name: "CamFlea" }))
 
+    expect(onOpenCaseStudy).toHaveBeenCalledTimes(2)
+    expect(onOpenCaseStudy).toHaveBeenNthCalledWith(1, "camflea-qa")
+    expect(onOpenCaseStudy).toHaveBeenNthCalledWith(2, "camflea-qa")
+
     const visualTrigger = screen.getByRole("button", {
-      name: "Read mini case study for CamFlea",
+      name: "View picture for CamFlea",
     })
+    await user.click(visualTrigger)
     visualTrigger.focus()
     await user.keyboard("{Enter}")
     await user.keyboard(" ")
 
-    expect(onOpenCaseStudy).toHaveBeenCalledTimes(4)
-    expect(onOpenCaseStudy).toHaveBeenNthCalledWith(1, "camflea-qa")
-    expect(onOpenCaseStudy).toHaveBeenNthCalledWith(2, "camflea-qa")
-    expect(onOpenCaseStudy).toHaveBeenNthCalledWith(3, "camflea-qa")
-    expect(onOpenCaseStudy).toHaveBeenNthCalledWith(4, "camflea-qa")
+    expect(onViewPicture).toHaveBeenCalledTimes(3)
+    expect(onViewPicture).toHaveBeenNthCalledWith(1, project)
+    expect(onViewPicture).toHaveBeenNthCalledWith(2, project)
+    expect(onViewPicture).toHaveBeenNthCalledWith(3, project)
   })
 })

@@ -57,7 +57,7 @@ export const stack: StackGroup[] = [
     items: [
       { name: "HTML5/CSS3/JS", icon: simpleIcon("html5") },
       { name: "React", icon: simpleIcon("react") },
-      { name: "TanStack Query", icon: simpleIcon("tanstack") },
+      { name: "TanStack Start", icon: simpleIcon("tanstack") },
       { name: "Vite", icon: simpleIcon("vite") },
       { name: "Next.js", icon: simpleIcon("nextdotjs") },
       { name: "Tailwind CSS", icon: simpleIcon("tailwindcss") },

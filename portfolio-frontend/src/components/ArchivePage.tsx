@@ -9,9 +9,7 @@ import {
   eyebrowText,
   glassSurface,
   liveDemoDot,
-  projectCaseBadgeArchive,
   projectTitleButton,
-  projectVisualTrigger,
   tagList,
   tagPill,
 } from "../styles/ui"
@@ -19,6 +17,7 @@ import ArrowIcon from "./ArrowIcon"
 import CaseStudyDrawer from "./CaseStudyDrawer"
 import CodebaseLinks from "./CodebaseLinks"
 import ExternalIcon from "./ExternalIcon"
+import ImageLightbox, { type LightboxImage } from "./ImageLightbox"
 import ProjectVisual from "./ProjectVisual"
 import ScrollFade from "./ScrollFade"
 import SiteHeader from "./SiteHeader"
@@ -34,6 +33,8 @@ export function ArchivePage({ projects }: { projects: ArchiveProject[] }) {
   )
 
   const [activeCaseSlug, setActiveCaseSlug] = useState<string | null>(null)
+  const [activeLightboxImage, setActiveLightboxImage] =
+    useState<LightboxImage | null>(null)
   const [openMenuSlug, setOpenMenuSlug] = useState<string | null>(null)
 
   useEffect(() => {
@@ -53,6 +54,20 @@ export function ArchivePage({ projects }: { projects: ArchiveProject[] }) {
 
   const handleCloseCaseStudy = useCallback(() => {
     setActiveCaseSlug(null)
+  }, [])
+
+  const handleViewPicture = useCallback((project: ArchiveProject) => {
+    setActiveLightboxImage({
+      src: project.image,
+      alt: `${project.title} project preview`,
+      title: project.title,
+      eyebrow: project.eyebrow,
+      accent: project.accent,
+    })
+  }, [])
+
+  const handleCloseLightbox = useCallback(() => {
+    setActiveLightboxImage(null)
   }, [])
 
   const activeProject = useMemo(
@@ -125,28 +140,11 @@ export function ArchivePage({ projects }: { projects: ArchiveProject[] }) {
                   </span>
                 </div>
 
-                {hasCaseStudy ? (
-                  <div
-                    className={projectVisualTrigger}
-                    role="button"
-                    tabIndex={0}
-                    aria-label={`Read mini case study for ${project.title}`}
-                    onClick={() => handleOpenCaseStudy(project.slug)}
-                    onKeyDown={(event) => {
-                      if (event.key === "Enter" || event.key === " ") {
-                        event.preventDefault()
-                        handleOpenCaseStudy(project.slug)
-                      }
-                    }}
-                  >
-                    <ProjectVisual project={project} variant="archive" />
-                    <span className={projectCaseBadgeArchive}>
-                      Read case study <ArrowIcon />
-                    </span>
-                  </div>
-                ) : (
-                  <ProjectVisual project={project} variant="archive" />
-                )}
+                <ProjectVisual
+                  project={project}
+                  variant="archive"
+                  onViewPicture={() => handleViewPicture(project)}
+                />
 
                 <p className="m-0 mb-[8px] text-[0.68rem] font-semibold tracking-[0.11em] text-muted uppercase">
                   {project.eyebrow}
@@ -270,6 +268,10 @@ export function ArchivePage({ projects }: { projects: ArchiveProject[] }) {
         allProjects={caseStudyProjects}
         onSelectProject={handleOpenCaseStudy}
         onClose={handleCloseCaseStudy}
+      />
+      <ImageLightbox
+        image={activeLightboxImage}
+        onClose={handleCloseLightbox}
       />
     </main>
   )
