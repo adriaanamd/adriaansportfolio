@@ -66,7 +66,7 @@ export function ArchivePage({ projects }: { projects: ArchiveProject[] }) {
     "inline-flex items-center gap-[8px] text-[0.8rem] font-semibold text-wine hover:text-wine-dark hover:underline hover:underline-offset-[4px]"
 
   return (
-    <main className="min-h-screen bg-[radial-gradient(circle_at_8%_18%,rgba(124,146,101,0.12),transparent_25%),radial-gradient(circle_at_92%_45%,rgba(122,38,56,0.1),transparent_24%),var(--color-cream)]">
+    <main className="min-h-screen bg-cream bg-[radial-gradient(circle_at_8%_18%,rgba(124,146,101,0.12),transparent_25%),radial-gradient(circle_at_92%_45%,rgba(122,38,56,0.1),transparent_24%)]">
       <SiteHeader archive />
 
       <ScrollFade

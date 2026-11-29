@@ -12,7 +12,6 @@ import {
   buttonSecondary,
   caseCloseButton,
   eyebrowText,
-  glassSurface,
   liveDemoDot,
   tagList,
   tagPill,
@@ -192,9 +191,7 @@ export default function CaseStudyDrawer({
         }
       }}
     >
-      <aside
-        className={`${glassSurface} flex h-[calc(100vh-32px)] max-h-[calc(100vh-32px)] w-full max-w-[820px] animate-[case-drawer-in_320ms_cubic-bezier(0.22,1,0.36,1)_forwards] flex-col overflow-hidden rounded-[30px] border-[rgba(255,255,255,0.92)] bg-[radial-gradient(circle_at_12%_8%,rgba(229,234,220,0.48),transparent_28%),radial-gradient(circle_at_88%_22%,rgba(241,225,226,0.42),transparent_26%),var(--color-paper)] shadow-[0_32px_90px_rgba(41,28,22,0.26)] max-mobile:h-[92vh] max-mobile:max-h-[92vh] max-mobile:max-w-none max-mobile:rounded-[26px_26px_0_0]`}
-      >
+      <aside className="flex h-[calc(100vh-32px)] max-h-[calc(100vh-32px)] w-full max-w-[820px] animate-[case-drawer-in_320ms_cubic-bezier(0.22,1,0.36,1)_forwards] flex-col overflow-hidden rounded-[30px] border border-[rgba(255,255,255,0.92)] bg-paper bg-[radial-gradient(circle_at_12%_8%,rgba(229,234,220,0.48),transparent_28%),radial-gradient(circle_at_88%_22%,rgba(241,225,226,0.42),transparent_26%)] shadow-[0_32px_90px_rgba(41,28,22,0.26)] backdrop-blur-[18px] max-mobile:h-[92vh] max-mobile:max-h-[92vh] max-mobile:max-w-none max-mobile:rounded-[26px_26px_0_0]">
         <header className="relative z-[5] flex shrink-0 flex-wrap items-center justify-between gap-[12px] border-b border-line bg-[rgba(255,253,248,0.88)] px-[28px] py-[16px] backdrop-blur-[16px] max-mobile:px-[18px] max-mobile:py-[14px]">
           <div className="flex items-center gap-[12px]">
             <span

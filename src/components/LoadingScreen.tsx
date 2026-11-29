@@ -183,7 +183,7 @@ export function LoadingScreen({
 
   return (
     <div
-      className={`fixed inset-0 z-[100] flex items-center justify-center bg-[radial-gradient(circle_at_18%_24%,rgba(229,234,220,0.55),transparent_32%),radial-gradient(circle_at_82%_76%,rgba(241,225,226,0.5),transparent_32%),var(--color-cream)] p-[24px] transition-[opacity,visibility] duration-[360ms] ease-out max-mobile:p-[16px] ${
+      className={`fixed inset-0 z-[100] flex items-center justify-center bg-cream bg-[radial-gradient(circle_at_18%_24%,rgba(229,234,220,0.55),transparent_32%),radial-gradient(circle_at_82%_76%,rgba(241,225,226,0.5),transparent_32%)] p-[24px] transition-[opacity,visibility] duration-[360ms] ease-out max-mobile:p-[16px] ${
         isExiting
           ? "pointer-events-none invisible opacity-0"
           : "visible opacity-100"

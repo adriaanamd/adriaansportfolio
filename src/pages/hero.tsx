@@ -11,7 +11,6 @@ import {
   buttonSecondary,
   caseCloseButton,
   eyebrowText,
-  glassSurface,
   statusDot,
 } from "../styles/ui"
 
@@ -206,9 +205,7 @@ export default function Hero() {
               }
             }}
           >
-            <div
-              className={`${glassSurface} relative flex max-h-[calc(100vh-40px)] w-full max-w-[920px] animate-[portrait-modal-in_280ms_cubic-bezier(0.22,1,0.36,1)_forwards] flex-col overflow-hidden rounded-[32px] border-[rgba(255,255,255,0.94)] bg-[radial-gradient(circle_at_12%_14%,rgba(229,234,220,0.55),transparent_32%),radial-gradient(circle_at_88%_82%,rgba(241,225,226,0.48),transparent_30%),linear-gradient(160deg,var(--color-paper),var(--color-cream))] shadow-[0_36px_96px_rgba(34,20,16,0.34),inset_0_0_0_1px_rgba(122,38,56,0.08)] max-mobile:max-h-[92vh] max-mobile:rounded-[28px_28px_0_0]`}
-            >
+            <div className="relative flex max-h-[calc(100vh-40px)] w-full max-w-[920px] animate-[portrait-modal-in_280ms_cubic-bezier(0.22,1,0.36,1)_forwards] flex-col overflow-hidden rounded-[32px] border border-[rgba(255,255,255,0.94)] bg-[radial-gradient(circle_at_12%_14%,rgba(229,234,220,0.55),transparent_32%),radial-gradient(circle_at_88%_82%,rgba(241,225,226,0.48),transparent_30%),linear-gradient(160deg,var(--color-paper),var(--color-cream))] shadow-[0_36px_96px_rgba(34,20,16,0.34),inset_0_0_0_1px_rgba(122,38,56,0.08)] backdrop-blur-[18px] max-mobile:max-h-[92vh] max-mobile:rounded-[28px_28px_0_0]">
               <span
                 className="pointer-events-none absolute top-[14px] left-[14px] z-[6] h-[18px] w-[18px] rounded-tl-[6px] border-t-2 border-r-0 border-b-0 border-l-2 border-solid border-[rgba(122,38,56,0.28)]"
                 aria-hidden="true"
