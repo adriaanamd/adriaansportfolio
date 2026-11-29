@@ -93,7 +93,7 @@ export default function ProjectCard({
                 className={projectLinkClass}
               >
                 <span className={liveDemoDot} aria-hidden="true" />
-                Live demo <ExternalIcon />
+                {project.liveLabel ?? "Live demo"} <ExternalIcon />
               </a>
             )}
             {project.paperLink && (
@@ -115,6 +115,11 @@ export default function ProjectCard({
               variant="card"
               onOpenChange={setMenuOpen}
             />
+            {project.liveStatusNote && (
+              <span className="text-[0.76rem] font-medium text-muted">
+                {project.liveStatusNote}
+              </span>
+            )}
           </div>
         </div>
       </div>

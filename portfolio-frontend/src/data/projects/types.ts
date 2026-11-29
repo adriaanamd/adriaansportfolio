@@ -75,6 +75,10 @@ export type FeaturedProject = {
 
   liveDemo?: string
 
+  liveLabel?: string
+
+  liveStatusNote?: string
+
   paperLink?: string
 
   extraLinks?: ProjectLink[]

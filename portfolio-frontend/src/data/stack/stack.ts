@@ -59,7 +59,7 @@ export const stack: StackGroup[] = [
       { name: "React", icon: simpleIcon("react") },
       { name: "TanStack Query", icon: simpleIcon("tanstack") },
       { name: "Vite", icon: simpleIcon("vite") },
-      { name: "Angular", icon: simpleIcon("angular") },
+      { name: "Next.js", icon: simpleIcon("nextdotjs") },
       { name: "Tailwind CSS", icon: simpleIcon("tailwindcss") },
     ],
   },
@@ -72,6 +72,7 @@ export const stack: StackGroup[] = [
       { name: "Laravel", icon: simpleIcon("laravel") },
       { name: "Supabase", icon: simpleIcon("supabase") },
       { name: "ExpressJS", icon: simpleIcon("express") },
+      { name: "FastAPI", icon: simpleIcon("fastapi") },
     ],
   },
   {
@@ -103,7 +104,7 @@ export const stack: StackGroup[] = [
       { name: "Aitum", icon: customIcons.aitum, iconBackground: "#24221f" },
       {
         name: "ProPresenter",
-        icon: customIcons.propPresenter ?? customIcons.propresenter,
+        icon: customIcons.propresenter,
         iconBackground: "#24221f",
       },
     ],

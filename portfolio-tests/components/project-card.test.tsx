@@ -35,6 +35,23 @@ describe("ProjectCard", () => {
     ).toHaveAttribute("href", "https://example.com/paper.pdf")
   })
 
+  it("renders custom liveLabel and liveStatusNote when provided", () => {
+    const project = makeFeaturedProject({
+      liveDemo: "https://example.com/prototype",
+      liveLabel: "Old site (prototype)",
+      liveStatusNote: "New site: to follow",
+    })
+
+    render(
+      <ProjectCard project={project} index={0} onOpenCaseStudy={vi.fn()} />,
+    )
+
+    expect(
+      screen.getByRole("link", { name: /Old site \(prototype\)/i }),
+    ).toHaveAttribute("href", "https://example.com/prototype")
+    expect(screen.getByText("New site: to follow")).toBeInTheDocument()
+  })
+
   it("triggers onOpenCaseStudy from button click and keyboard activation", async () => {
     const user = userEvent.setup()
     const onOpenCaseStudy = vi.fn()

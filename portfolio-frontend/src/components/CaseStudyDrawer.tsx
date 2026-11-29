@@ -137,9 +137,9 @@ export default function CaseStudyDrawer({
 
   const liveDemoUrl = isFeatured ? project.liveDemo : project.liveUrl
 
-  const liveDemoLabel = isFeatured ? undefined : project.liveLabel
+  const liveDemoLabel = project.liveLabel
 
-  const liveStatusNote = isFeatured ? undefined : project.liveStatusNote
+  const liveStatusNote = project.liveStatusNote
 
   const projectUrl = isFeatured ? project.link : project.repoUrl
 

@@ -1,88 +1,102 @@
 import type { FeaturedProject } from "../types"
-import examHubImage from "../../../project-assets/swe/examhub-swe.jpg"
+import zippoImage from "../../../project-assets/archive/zippo.jpg"
 import mathVentureImage from "../../../project-assets/swe/mathventure-swe.png"
 import meatLensImage from "../../../project-assets/swe/meatlens-swe.png"
 
 export const engineeringFeaturedProjects: FeaturedProject[] = [
   {
-    slug: "examhub-swe",
-    title: "ExamHub",
-    image: examHubImage,
-    eyebrow: "Software engineering · Education",
+    slug: "zippo",
+    title: "Zippo",
+    image: zippoImage,
+    eyebrow: "Software engineering · Intelligent Gifting & Delivery",
     description:
-      "An automated Exam Management System designed for modern classrooms. Includes real-time monitoring, anti-cheat countermeasures, and a centralized dashboard for student performance analytics. Created as the final requirement for Frontend and Backend Electives.",
+      "An intelligent local gifting and scheduled Cash-on-Delivery (COD) marketplace for Olongapo City and Zambales—combining a 3-module constraint-satisfaction, pgvector recommendation, and VRPTW dispatch pipeline across Next.js, FastAPI, and PostgreSQL.",
     tags: [
+      "Next.js",
+      "FastAPI",
+      "PostgreSQL",
+      "PostGIS",
+      "pgvector",
       "TypeScript",
-      "Playwright",
-      "React",
-      "Tanstack Start",
-      "PHP Vanilla",
-      "MySQL",
+      "TanStack Query",
+      "Python",
+      "Tailwind CSS",
+      "Docker",
     ],
-    link: "https://github.com/adriaanamd/ExamHub",
+    link: "https://github.com/Thalanas110/zippo",
+    liveDemo: "https://zippo-five.vercel.app/",
+    liveLabel: "Old site (prototype)",
+    liveStatusNote: "New site: to follow",
     accent: "wine",
     caseStudy: {
       track: "engineering",
       subtitle:
-        "Containerized online examination platform with FSD frontend boundaries, AES-256-GCM answer encryption, and MySQL stored-routine analytics.",
-      role: "Full-Stack Developer & QA",
-      context: "Frontend & Backend Electives Final Project",
-      focus: "FSD Architecture · AES-256-GCM Security · Violation Telemetry",
+        '"Zip your pick. We make it quick." — Designing an intelligent local gifting and scheduled COD delivery platform for Olongapo City, from a 3-module academic capstone to a Next.js, FastAPI, and PostgreSQL-only production architecture.',
+      role: "CTO & Lead Systems Architect (AM-03)",
+      context:
+        "CSP323 Intelligent Systems (Gordon College) → v1.0 Production PRD",
+      focus:
+        "M1/M2/M3 Intelligence Pipeline · Next.js + FastAPI + PostgreSQL · COD Ledger",
       metrics: [
         {
-          value: "5,701 Users",
+          value: "3 Modules",
           label:
-            "Seeded scale dataset (5,000 students, 700 professors, 1 admin) for read-path tuning",
+            "Sequential M1 filter (O(N)), M2 pgvector recommender (O(N×F)), and M3 VRPTW optimizer (O(D²))",
         },
         {
-          value: "AES-256-GCM",
+          value: "0 Violations",
           label:
-            "Split ciphertext/IV/tag encryption for exam answers, feedback, PII, and accommodations",
+            "Hard price ≤ budget invariant enforced in SQL and verified across 100k randomized test cases",
         },
         {
-          value: "Playwright",
+          value: "Postgres-Only",
           label:
-            "E2E verification across auth, timed exam taking, grading, and violation logs",
+            "Single datastore unifying PostGIS, pgvector, FTS, SKIP LOCKED jobs, RLS, and LISTEN/NOTIFY",
         },
       ],
       sections: [
         {
-          eyebrow: "01 · The Problem",
+          eyebrow: "01 · Context & Market Gap",
           title:
-            "Making digital classroom assessments fair, observable, and fast to grade",
-          body: "Digital classroom exams often fail at one of two extremes: unmonitored browser forms where tab-switching and schedule tampering go undetected, or rigid tools that cannot handle per-student accommodations and item-level analytics. ExamHub was built to give instructors live violation tracking, strict server-side timing enforcement, and instant cohort performance breakdowns.",
+            "Solving Olongapo City's gifting, budget, and local vendor gap",
+          body: "General-purpose couriers like Grab and Lalamove handle parcel transport in Olongapo City, but offer zero gift intelligence, personalization, or local catalog curation—leaving buyers to figure out what to give and where to source it before booking delivery. Meanwhile, Metro Manila platforms like Pickaroo focus on luxury merchants, overlooking students, families, professionals, and corporate buyers across everyday budgets as well as independent bakeries, pasalubong shops, and small food producers in Zambales. Originating as Group AM-03's CSP323 Intelligent Systems capstone at Gordon College and formalized into a v1.0 Production PRD, Zippo pairs intelligent gift decision support with scheduled local fulfillment under a warm burgundy editorial storefront.",
         },
         {
-          eyebrow: "02 · System Architecture",
+          eyebrow: "02 · The 3-Module Intelligent Pipeline",
           title:
-            "Feature-Sliced React frontend paired with a Vanilla PHP 8.5.12+ modular monolith",
-          body: "Built across both Frontend and Backend Electives, the stack enforces strict architectural boundaries in code and in the database:",
+            "Sequential M1 → M2 → M3 decisioning with fairness and promise-time guards",
+          body: "Because personalization depends on budget-viable stock and dispatch depends on confirmed orders, Zippo runs a traceable sequential pipeline with strict invariants and documented fallbacks:",
           bullets: [
-            "Frontend (React + TanStack Start): Organized under Feature-Sliced Design (FSD) with automated boundary and source-size gate scripts (check-fsd-boundaries.mjs).",
-            "Backend (Vanilla PHP 8.5.12+): Custom modular monolith with JWT + persisted token sessions and split AES-256-GCM field encryption isolated in dedicated backend utilities.",
-            "Database (MySQL/MariaDB): Powered by ordered schema and stored-routine migrations (app_001–app_008) plus a dedicated fail-open logging and violation database (logs_001–logs_005).",
+            "M1 — Gift Intelligence Filter (Weighted Scoring, O(N)): Runs SQL-first indexed predicates in PostgreSQL followed by configurable soft scoring across occasion, recipient profile (age band, gender, relationship), tier fit, freshness, and a local Zambales vendor bonus (+0.15 in prototype). Strictly enforces price ≤ budget_max with zero violations, relaxing only occasion or recipient soft criteria if fewer than three items qualify.",
+            "M2 — Personalized Recommendation Engine (Content-Based Filtering, O(N×F)): Uses cosine similarity via pgvector HNSW between item feature vectors and request/user preference vectors so recommendations work from Day 1 without collaborative cold-start history. Enforces a fairness layer—spanning at least 2 categories and 2 vendors in the top 3 picks, exposure balancing, and a 10% exploration slot—to prevent popularity bias against smaller local shops.",
+            "M3 — Delivery Optimizer (VRPTW Heuristic, O(D²)): Adapts Greedy Nearest Neighbor with hard delivery time-window and rider capacity constraints. Reframed for production from a theoretical 'zero late deliveries' claim to a promise-time feasibility check (quoting only deliverable slots via TravelTimeProvider road ETAs), 45-second cascading rider offers, and a 60-second background late-risk monitor.",
           ],
         },
         {
-          eyebrow: "03 · Core Features & Engineering",
+          eyebrow: "03 · Prototype-to-Production Architecture",
           title:
-            "Anti-cheat violation cases, student accommodations, and SQL-scoped analytics",
-          body: "Every workflow was engineered for real academic constraints and high-concurrency read paths:",
+            "Migrating from React + Vite + Supabase/CSV to Next.js, FastAPI, and PostgreSQL",
+          body: "While the CSP323 defense prototype validated the pipeline using a React + Vite SPA, FastAPI, Supabase Auth/RLS, and a portable four-CSV data layer (products.csv, orders.csv, riders.csv, users.csv), the v1.0 Production PRD consolidates operations onto a boring, owned stack:",
           bullets: [
-            "Violation tracking & case management: Logs exam violations and groups them into reviewable violation cases via dedicated MySQL stored procedures.",
-            "Per-student exam accommodations: Supports extraTimeMinutes, alternate schedule windows, custom attemptLimits, and encrypted accessibilityPreferences enforced at attempt start and submit time.",
-            "In-database read optimization: Applies role-scoped authorization predicates and question-level analytics directly in MySQL stored routines before rows cross the PHP boundary.",
+            "Next.js (App Router) + TanStack Query: Provides SSR/ISR catalog SEO for local discovery across buyer, vendor portal, and admin route groups alongside a rider PWA, TypeScript strict mode, Tailwind CSS, bilingual English/Filipino UI, and an OpenAPI-generated client.",
+            "FastAPI Modular Monolith (Python 3.12+): Houses identity, catalog, intelligence, orders, cash settlement, dispatch, notifications, and admin domains behind versioned /v1 contracts, Argon2id hashing, httpOnly rotating refresh tokens, and SSE order tracking.",
+            "PostgreSQL as the Single Datastore: Replaces Supabase BaaS, Redis, and external brokers with native Postgres capabilities—PostGIS geography polygons, pgvector embeddings, tsvector + pg_trgm search, FOR UPDATE SKIP LOCKED job workers, LISTEN/NOTIFY realtime fan-out, and defense-in-depth Row-Level Security.",
           ],
         },
         {
-          eyebrow: "04 · Impact & Quality Built-In",
+          eyebrow: "04 · COD Operations, Ethics & Governance",
           title:
-            "Containerized with Docker and verified end-to-end with Playwright",
-          body: "Deployed across Vercel, Render, and Aiven MySQL (with automated daily log-retention cron jobs), ExamHub is guarded by Playwright E2E suites covering student exam-taking, teacher grading, violation review, and admin API verification.",
+            "Double-entry Cash on Delivery (COD), location privacy, and honest scope",
+          body: "Because v1 operates 100% Cash on Delivery with no payment gateway, Zippo treats cash reconciliation, fairness, and Philippine Data Privacy Act (RA 10173) compliance as core engineering requirements:",
+          bullets: [
+            "Double-Entry COD Cash Ledger: Models buyer-at-drop-off, pay-first pre-pickup collection, and recipient-pays flows in integer centavos (bigint) with a balanced ledger, ₱5,000 rider cash carry caps, end-of-shift remittance checks, OTP verification, and repeat-refusal strike limits.",
+            "Privacy & Location Controls: Restricts live rider coordinates to post-pickup active jobs, masks precise recipient addresses after delivery completion, enforces 90-day retention aggregation, and audits every admin action and address read.",
+            "Honest Prototype Reflection: Explicitly documents CSP323 limitations—synthetic datasets, stored vs. live GPS, and prototype scope creep—and translates them into production launch gates including ≥92% on-time delivery, 100k-request budget invariant suites, and quarterly backup restore drills.",
+          ],
         },
       ],
       takeaway:
-        "Good assessment software pairs strict server-side integrity—encrypted answers, enforced time windows, and violation logs—with thoughtful flexibility for students who need accommodations.",
+        "Intelligent systems in local commerce succeed when algorithmic fairness, strict budget and time invariants, and pragmatic operational infrastructure—like Next.js, FastAPI, and a single PostgreSQL backbone—work together without hand-waving real-world constraints.",
     },
   },
   {

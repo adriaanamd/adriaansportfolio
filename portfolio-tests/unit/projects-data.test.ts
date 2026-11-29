@@ -23,6 +23,14 @@ describe("portfolio project data integrity", () => {
   it("provides 3 featured QA projects and 3 featured engineering projects", () => {
     expect(qaFeaturedProjects).toHaveLength(3)
     expect(engineeringFeaturedProjects).toHaveLength(3)
+    expect(
+      engineeringFeaturedProjects.some((project) => project.slug === "zippo"),
+    ).toBe(true)
+    expect(
+      significantArchiveProjects.some(
+        (project) => project.slug === "examhub-swe",
+      ),
+    ).toBe(true)
   })
 
   it("maintains unique slugs across all featured and archive projects", () => {
