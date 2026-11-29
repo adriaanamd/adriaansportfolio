@@ -31,6 +31,38 @@ describe("portfolio project data integrity", () => {
         (project) => project.slug === "examhub-swe",
       ),
     ).toBe(true)
+
+    const camflea = qaFeaturedProjects.find(
+      (project) => project.slug === "camflea-qa",
+    )
+    expect(camflea).toBeDefined()
+    expect(camflea?.link).toBe("https://github.com/adriaanamd/camflea")
+    expect(camflea?.linkLabel).toBe("New repository")
+    expect(camflea?.extraLinks).toEqual([
+      {
+        label: "Old repository",
+        url: "https://github.com/adriaanamd/camflea-new",
+      },
+    ])
+    expect(camflea?.liveDemo).toBe("https://camflea-newer2.vercel.app/")
+    expect(camflea?.liveLabel).toBe("Old site")
+    expect(camflea?.liveStatusNote).toBe("New site: upcoming")
+
+    const zippo = engineeringFeaturedProjects.find(
+      (project) => project.slug === "zippo",
+    )
+    expect(zippo).toBeDefined()
+    expect(zippo?.link).toBe("https://github.com/Thalanas110/zippo")
+    expect(zippo?.linkLabel).toBe("New repository")
+    expect(zippo?.extraLinks).toEqual([
+      {
+        label: "Old repository",
+        url: "https://github.com/adriaanamd/zippo-old",
+      },
+    ])
+    expect(zippo?.liveDemo).toBe("https://zippo-five.vercel.app/")
+    expect(zippo?.liveLabel).toBe("Old site (prototype)")
+    expect(zippo?.liveStatusNote).toBe("New site: upcoming")
   })
 
   it("maintains unique slugs across all featured and archive projects", () => {

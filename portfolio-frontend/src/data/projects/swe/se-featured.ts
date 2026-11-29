@@ -24,9 +24,16 @@ export const engineeringFeaturedProjects: FeaturedProject[] = [
       "Docker",
     ],
     link: "https://github.com/Thalanas110/zippo",
+    linkLabel: "New repository",
     liveDemo: "https://zippo-five.vercel.app/",
     liveLabel: "Old site (prototype)",
-    liveStatusNote: "New site: to follow",
+    liveStatusNote: "New site: upcoming",
+    extraLinks: [
+      {
+        label: "Old repository",
+        url: "https://github.com/adriaanamd/zippo-old",
+      },
+    ],
     accent: "wine",
     caseStudy: {
       track: "engineering",

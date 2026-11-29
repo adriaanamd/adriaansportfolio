@@ -39,7 +39,20 @@ export const qaFeaturedProjects: FeaturedProject[] = [
 
     link: "https://github.com/adriaanamd/camflea",
 
-    liveDemo: "https://github.com/adriaanamd/camflea",
+    linkLabel: "New repository",
+
+    liveDemo: "https://camflea-newer2.vercel.app/",
+
+    liveLabel: "Old site",
+
+    liveStatusNote: "New site: upcoming",
+
+    extraLinks: [
+      {
+        label: "Old repository",
+        url: "https://github.com/adriaanamd/camflea-new",
+      },
+    ],
 
     accent: "wine",
 
