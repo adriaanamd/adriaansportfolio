@@ -17,8 +17,11 @@
     "prepreview": "node scripts/check-node-version.mjs",
     "start": "vite preview",
     "prestart": "node scripts/check-node-version.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
     "test:node-version": "node --test scripts/node-version.test.mjs",
-    "format": "oxfmt src scripts vite.config.ts package.json tsconfig.json AGENTS.md CLAUDE.md"
+    "format": "oxfmt src scripts tests vite.config.ts vitest.config.ts package.json tsconfig.json AGENTS.md CLAUDE.md"
   },
   "dependencies": {
     "@tanstack/react-router": "^1.170.42",
@@ -29,13 +32,19 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.0",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^5.1.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^31.0.1",
     "oxfmt": "^0.2.0",
     "tailwindcss": "^4.0.0",
     "typescript": "^5.7.0",
-    "vite": "^8.0.0"
+    "vite": "^8.0.0",
+    "vitest": "^5.1.2"
   }
 }
