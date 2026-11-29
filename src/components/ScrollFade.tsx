@@ -120,7 +120,9 @@ export function ScrollFade<T extends ElementType = "div">({
     }
   }, [])
 
-  const combinedClassName = `scroll-fade${className ? ` ${className}` : ""}`
+  const combinedClassName = `opacity-100 transform-none transition-[opacity,transform] duration-[540ms] ease-[cubic-bezier(0.22,1,0.36,1)] data-[scroll-state=exited-top]:opacity-0 data-[scroll-state=exited-top]:[transform:translate3d(0,-24px,0)] max-mobile:data-[scroll-state=exited-top]:[transform:translate3d(0,-14px,0)] data-[scroll-state=exited-bottom]:opacity-0 data-[scroll-state=exited-bottom]:[transform:translate3d(0,24px,0)] max-mobile:data-[scroll-state=exited-bottom]:[transform:translate3d(0,14px,0)]${
+    className ? ` ${className}` : ""
+  }`
 
   return (
     <Component
