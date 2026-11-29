@@ -1,6 +1,6 @@
 import type { FeaturedProject } from "../types"
 import camFleaImage from "../../../project-assets/qa/camflea-qa.png"
-import scan2BorrowImage from "../../../project-assets/qa/scan2borrow-qa.jpg"
+import scan2BorrowImage from "../../../project-assets/qa/scan2borrow-qa.png"
 import shekinahImage from "../../../project-assets/qa/shekinah-qa.png"
 
 export const qaFeaturedProjects: FeaturedProject[] = [
