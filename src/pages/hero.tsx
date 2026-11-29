@@ -5,7 +5,15 @@ import ArrowIcon from "../components/ArrowIcon"
 import ExternalIcon from "../components/ExternalIcon"
 import ScrollFade from "../components/ScrollFade"
 import { activeResumeHref } from "../data/resume"
-import { buttonPrimary, buttonSecondary, statusDot } from "../styles/ui"
+import {
+  accentPillMap,
+  buttonPrimary,
+  buttonSecondary,
+  caseCloseButton,
+  eyebrowText,
+  glassSurface,
+  statusDot,
+} from "../styles/ui"
 
 export default function Hero() {
   const [portraitOpen, setPortraitOpen] = useState(false)
@@ -188,7 +196,7 @@ export default function Hero() {
         typeof document !== "undefined" &&
         createPortal(
           <div
-            className="portrait-modal-backdrop"
+            className="fixed inset-0 z-[95] flex animate-[case-backdrop-in_220ms_ease_forwards] items-center justify-center overscroll-contain bg-[rgba(34,28,25,0.56)] p-[20px] backdrop-blur-[12px] max-mobile:items-end max-mobile:p-0"
             role="dialog"
             aria-modal="true"
             aria-labelledby="portrait-modal-title"
@@ -198,24 +206,38 @@ export default function Hero() {
               }
             }}
           >
-            <div className="portrait-modal-frame glass">
-              <span className="portrait-corner corner-tl" aria-hidden="true" />
-              <span className="portrait-corner corner-tr" aria-hidden="true" />
-              <span className="portrait-corner corner-bl" aria-hidden="true" />
-              <span className="portrait-corner corner-br" aria-hidden="true" />
+            <div
+              className={`${glassSurface} relative flex max-h-[calc(100vh-40px)] w-full max-w-[920px] animate-[portrait-modal-in_280ms_cubic-bezier(0.22,1,0.36,1)_forwards] flex-col overflow-hidden rounded-[32px] border-[rgba(255,255,255,0.94)] bg-[radial-gradient(circle_at_12%_14%,rgba(229,234,220,0.55),transparent_32%),radial-gradient(circle_at_88%_82%,rgba(241,225,226,0.48),transparent_30%),linear-gradient(160deg,var(--color-paper),var(--color-cream))] shadow-[0_36px_96px_rgba(34,20,16,0.34),inset_0_0_0_1px_rgba(122,38,56,0.08)] max-mobile:max-h-[92vh] max-mobile:rounded-[28px_28px_0_0]`}
+            >
+              <span
+                className="pointer-events-none absolute top-[14px] left-[14px] z-[6] h-[18px] w-[18px] rounded-tl-[6px] border-t-2 border-r-0 border-b-0 border-l-2 border-solid border-[rgba(122,38,56,0.28)]"
+                aria-hidden="true"
+              />
+              <span
+                className="pointer-events-none absolute top-[14px] right-[14px] z-[6] h-[18px] w-[18px] rounded-tr-[6px] border-t-2 border-r-2 border-b-0 border-l-0 border-solid border-[rgba(122,38,56,0.28)]"
+                aria-hidden="true"
+              />
+              <span
+                className="pointer-events-none absolute bottom-[14px] left-[14px] z-[6] h-[18px] w-[18px] rounded-bl-[6px] border-t-0 border-r-0 border-b-2 border-l-2 border-solid border-[rgba(122,38,56,0.28)]"
+                aria-hidden="true"
+              />
+              <span
+                className="pointer-events-none absolute right-[14px] bottom-[14px] z-[6] h-[18px] w-[18px] rounded-br-[6px] border-t-0 border-r-2 border-b-2 border-l-0 border-solid border-[rgba(122,38,56,0.28)]"
+                aria-hidden="true"
+              />
 
-              <header className="portrait-modal-topbar">
-                <div className="portrait-modal-stamps">
-                  <span className="portrait-archive-pill">
+              <header className="flex shrink-0 flex-wrap items-center justify-between gap-[12px] border-b border-dashed border-[rgba(122,38,56,0.18)] bg-[rgba(255,253,248,0.88)] px-[28px] py-[18px] max-mobile:px-[18px] max-mobile:py-[14px]">
+                <div className="flex flex-wrap items-center gap-[12px]">
+                  <span className="rounded-full bg-wine px-[13px] py-[6px] text-[0.68rem] font-bold tracking-[0.14em] text-white uppercase">
                     Field Note / 001
                   </span>
-                  <span className="portrait-archive-code">
+                  <span className="text-[0.7rem] font-semibold tracking-[0.12em] text-muted uppercase tabular-nums max-mobile:hidden">
                     PLATE · AMD-2026 · 14°49′N 120°17′E
                   </span>
                 </div>
                 <button
                   type="button"
-                  className="case-close-btn"
+                  className={caseCloseButton}
                   onClick={() => setPortraitOpen(false)}
                   ref={closeBtnRef}
                   aria-label="Close portrait modal"
@@ -224,68 +246,89 @@ export default function Hero() {
                 </button>
               </header>
 
-              <div className="portrait-modal-body">
-                <div className="portrait-modal-showcase">
-                  <div className="portrait-showcase-mat">
-                    <span className="portrait-plate-tag">
+              <div className="grid min-h-0 flex-1 grid-cols-[0.94fr_1.06fr] items-center gap-[34px] overflow-x-hidden overflow-y-auto overscroll-contain px-[34px] pt-[32px] pb-[36px] max-tablet:grid-cols-1 max-tablet:gap-[24px] max-mobile:gap-[22px] max-mobile:px-[18px] max-mobile:pt-[20px] max-mobile:pb-[28px]">
+                <div className="relative">
+                  <div className="relative rounded-[24px] border border-[rgba(122,38,56,0.16)] bg-paper p-[14px] shadow-[0_24px_55px_rgba(58,38,30,0.14)]">
+                    <span className="absolute top-[26px] left-[26px] z-[2] rounded-full border border-line bg-[rgba(255,253,248,0.9)] px-[11px] py-[5px] text-[0.62rem] font-bold tracking-[0.14em] text-ink backdrop-blur-[8px]">
                       ARCHIVAL PRINT · 01 / 01
                     </span>
                     <img
                       src="/image.png"
                       alt="Adriaan M. Dimate full portrait"
-                      className="portrait-modal-image"
+                      className="block h-[440px] w-full rounded-[16px] object-cover object-[center_22%] max-tablet:h-[360px] max-mobile:h-[310px]"
                     />
                   </div>
                 </div>
 
-                <div className="portrait-modal-dossier">
-                  <p className="eyebrow">Personal Dossier · Flight & QA Log</p>
-                  <h2 id="portrait-modal-title">Adriaan M. Dimate</h2>
-                  <p className="portrait-dossier-quote">
+                <div className="flex min-w-0 flex-col">
+                  <p className={`${eyebrowText} mb-[8px]`}>
+                    Personal Dossier · Flight & QA Log
+                  </p>
+                  <h2
+                    id="portrait-modal-title"
+                    className="m-0 mb-[14px] text-[clamp(2.1rem,3.6vw,2.85rem)] tracking-[-0.035em] text-wine"
+                  >
+                    Adriaan M. Dimate
+                  </h2>
+                  <p className="m-0 mb-[20px] border-l-2 border-sage pl-[16px] font-serif text-[1.05rem] leading-[1.52] text-ink italic">
                     “Whether designing an automated regression suite or reading
                     a flight chart, the same discipline applies: understand the
                     system, respect the details, and prepare for edge cases.”
                   </p>
 
-                  <div className="portrait-dossier-badges">
-                    <span className="dossier-badge wine">
+                  <div className="mb-[22px] flex flex-wrap gap-[8px]">
+                    <span
+                      className={`rounded-full px-[12px] py-[6px] text-[0.7rem] font-bold tracking-[0.08em] uppercase ${accentPillMap.wine}`}
+                    >
                       QA Engineer & SDET
                     </span>
-                    <span className="dossier-badge sage">
+                    <span
+                      className={`rounded-full px-[12px] py-[6px] text-[0.7rem] font-bold tracking-[0.08em] uppercase ${accentPillMap.sage}`}
+                    >
                       BS Computer Science
                     </span>
-                    <span className="dossier-badge sand">
+                    <span
+                      className={`rounded-full px-[12px] py-[6px] text-[0.7rem] font-bold tracking-[0.08em] uppercase ${accentPillMap.sand}`}
+                    >
                       Future Commercial Pilot
                     </span>
                   </div>
 
-                  <dl className="portrait-spec-list">
-                    <div className="portrait-spec-row">
-                      <dt>01 · Test & Automation Craft</dt>
-                      <dd>
+                  <dl className="m-0 mb-[20px] flex flex-col gap-[12px] rounded-[20px] border border-line bg-[rgba(251,248,241,0.78)] px-[18px] py-[16px]">
+                    <div className="flex flex-col gap-[3px]">
+                      <dt className="text-[0.65rem] font-bold tracking-[0.14em] text-sage-dark uppercase">
+                        01 · Test & Automation Craft
+                      </dt>
+                      <dd className="m-0 text-[0.85rem] leading-[1.48] text-ink">
                         Playwright, Cypress, Vitest — deterministic E2E,
                         security, and regression gates.
                       </dd>
                     </div>
-                    <div className="portrait-spec-row">
-                      <dt>02 · Engineering Stack</dt>
-                      <dd>
+                    <div className="flex flex-col gap-[3px] border-t border-line pt-[11px]">
+                      <dt className="text-[0.65rem] font-bold tracking-[0.14em] text-sage-dark uppercase">
+                        02 · Engineering Stack
+                      </dt>
+                      <dd className="m-0 text-[0.85rem] leading-[1.48] text-ink">
                         React, TypeScript, Node.js, PHP, and SQL — built to hold
                         steady through turbulence.
                       </dd>
                     </div>
-                    <div className="portrait-spec-row">
-                      <dt>03 · Flight Status</dt>
-                      <dd className="spec-cleared">
-                        <span className="status-dot" aria-hidden="true" />
+                    <div className="flex flex-col gap-[3px] border-t border-line pt-[11px]">
+                      <dt className="text-[0.65rem] font-bold tracking-[0.14em] text-sage-dark uppercase">
+                        03 · Flight Status
+                      </dt>
+                      <dd className="m-0 inline-flex items-center gap-[8px] text-[0.85rem] leading-[1.48] font-semibold text-sage-dark">
+                        <span className={statusDot} aria-hidden="true" />
                         Cleared for Junior QA / SDET Roles (Full-Time & OJT)
                       </dd>
                     </div>
                   </dl>
 
-                  <footer className="portrait-dossier-footer">
+                  <footer className="flex flex-wrap items-center justify-between gap-[10px] border-t border-dashed border-[rgba(122,38,56,0.2)] pt-[14px] text-[0.76rem] text-muted">
                     <span>Olongapo City, Philippines</span>
-                    <em>Adriaan’s Journal · 2026 Edition</em>
+                    <em className="font-serif text-[0.88rem] text-wine">
+                      Adriaan’s Journal · 2026 Edition
+                    </em>
                   </footer>
                 </div>
               </div>
