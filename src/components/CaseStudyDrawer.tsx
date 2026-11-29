@@ -2,13 +2,32 @@ import { useEffect, useRef, useState } from "react"
 
 import { createPortal } from "react-dom"
 
-import type { CaseStudyProject } from "../data/projects/types"
-
+import type { CaseStudyProject, ProjectAccent } from "../data/projects/types"
+import {
+  accentGradientMap,
+  accentPillMap,
+  browserBar,
+  browserBarDot,
+  buttonPrimary,
+  buttonSecondary,
+  caseCloseButton,
+  eyebrowText,
+  glassSurface,
+  liveDemoDot,
+  tagList,
+  tagPill,
+} from "../styles/ui"
 import ArrowIcon from "./ArrowIcon"
 
 import CodebaseLinks from "./CodebaseLinks"
 
 import ExternalIcon from "./ExternalIcon"
+
+const takeawayAccentMap: Record<ProjectAccent, string> = {
+  wine: "bg-wine-soft text-wine",
+  sage: "bg-sage-soft text-sage-dark",
+  sand: "bg-sand-soft text-[#6e4924]",
+}
 
 export default function CaseStudyDrawer({
   project,
@@ -159,9 +178,11 @@ export default function CaseStudyDrawer({
     }
   }
 
+  const ctaLinkClass = "gap-[8px] px-[18px] py-[10px] text-[0.82rem]"
+
   return createPortal(
     <div
-      className="case-modal-backdrop"
+      className="fixed inset-0 z-[90] flex animate-[case-backdrop-in_220ms_ease_forwards] items-stretch justify-end overscroll-contain bg-[rgba(41,41,37,0.42)] p-[16px] backdrop-blur-[10px] max-mobile:items-end max-mobile:p-0"
       role="dialog"
       aria-modal="true"
       aria-labelledby="case-study-title"
@@ -171,23 +192,27 @@ export default function CaseStudyDrawer({
         }
       }}
     >
-      <aside className={`case-modal-drawer glass accent-${project.accent}`}>
-        <header className="case-modal-topbar">
-          <div className="case-modal-badges">
-            <span className={`case-track-pill ${project.accent}`}>
+      <aside
+        className={`${glassSurface} flex h-[calc(100vh-32px)] max-h-[calc(100vh-32px)] w-full max-w-[820px] animate-[case-drawer-in_320ms_cubic-bezier(0.22,1,0.36,1)_forwards] flex-col overflow-hidden rounded-[30px] border-[rgba(255,255,255,0.92)] bg-[radial-gradient(circle_at_12%_8%,rgba(229,234,220,0.48),transparent_28%),radial-gradient(circle_at_88%_22%,rgba(241,225,226,0.42),transparent_26%),var(--color-paper)] shadow-[0_32px_90px_rgba(41,28,22,0.26)] max-mobile:h-[92vh] max-mobile:max-h-[92vh] max-mobile:max-w-none max-mobile:rounded-[26px_26px_0_0]`}
+      >
+        <header className="relative z-[5] flex shrink-0 flex-wrap items-center justify-between gap-[12px] border-b border-line bg-[rgba(255,253,248,0.88)] px-[28px] py-[16px] backdrop-blur-[16px] max-mobile:px-[18px] max-mobile:py-[14px]">
+          <div className="flex items-center gap-[12px]">
+            <span
+              className={`rounded-full px-[13px] py-[6px] text-[0.7rem] font-bold tracking-[0.12em] uppercase ${accentPillMap[project.accent]}`}
+            >
               {caseStudy.track === "qa"
                 ? "QA Case Study"
                 : "Engineering Case Study"}
             </span>
-            <span className="case-index-counter">
+            <span className="text-[0.74rem] font-semibold tracking-[0.1em] text-muted tabular-nums">
               {String(effectiveIndex + 1).padStart(2, "0")} /{" "}
               {String(Math.max(1, allProjects.length)).padStart(2, "0")}
             </span>
           </div>
-          <div className="case-modal-actions">
+          <div className="flex items-center gap-[8px]">
             <button
               type="button"
-              className="case-action-btn"
+              className="inline-flex cursor-pointer items-center gap-[6px] rounded-full border border-line bg-[rgba(251,248,241,0.9)] px-[15px] py-[8px] text-[0.78rem] font-semibold text-muted transition-[background,color,border-color] duration-180 ease-out hover:border-[rgba(122,38,56,0.25)] hover:text-wine"
               onClick={handleCopyLink}
               aria-label="Copy direct link to this case study"
             >
@@ -195,7 +220,7 @@ export default function CaseStudyDrawer({
             </button>
             <button
               type="button"
-              className="case-close-btn"
+              className={caseCloseButton}
               onClick={onClose}
               ref={closeButtonRef}
               aria-label="Close case study"
@@ -205,36 +230,58 @@ export default function CaseStudyDrawer({
           </div>
         </header>
 
-        <div className="case-modal-body" ref={scrollContainerRef}>
-          <div className="case-hero">
-            <p className="eyebrow">{project.eyebrow}</p>
-            <h2 id="case-study-title">{project.title}</h2>
-            <p className="case-subtitle">{caseStudy.subtitle}</p>
+        <div
+          className="flex min-h-0 flex-1 flex-col gap-[32px] overflow-x-hidden overflow-y-auto overscroll-contain px-[36px] pt-[34px] pb-[40px] max-mobile:gap-[24px] max-mobile:px-[20px] max-mobile:pt-[24px] max-mobile:pb-[32px]"
+          ref={scrollContainerRef}
+        >
+          <div>
+            <p className={`${eyebrowText} mb-[10px]`}>{project.eyebrow}</p>
+            <h2
+              id="case-study-title"
+              className="m-0 mb-[14px] text-[clamp(2.1rem,4vw,3.1rem)] leading-[1.08] tracking-[-0.035em] text-wine"
+            >
+              {project.title}
+            </h2>
+            <p className="m-0 mb-[24px] font-serif text-[1.2rem] leading-[1.48] text-ink max-mobile:text-[1.06rem]">
+              {caseStudy.subtitle}
+            </p>
 
-            <div className="case-meta-grid">
-              <div className="case-meta-item">
-                <span>Role</span>
-                <strong>{caseStudy.role}</strong>
+            <div className="grid grid-cols-3 gap-[16px] rounded-[20px] border border-line bg-[rgba(251,248,241,0.78)] px-[20px] py-[18px] max-mobile:grid-cols-1">
+              <div className="flex min-w-0 flex-col gap-[4px]">
+                <span className="text-[0.66rem] font-semibold tracking-[0.14em] text-muted uppercase">
+                  Role
+                </span>
+                <strong className="text-[0.86rem] leading-[1.4] font-semibold text-ink">
+                  {caseStudy.role}
+                </strong>
               </div>
-              <div className="case-meta-item">
-                <span>Context</span>
-                <strong>{caseStudy.context}</strong>
+              <div className="flex min-w-0 flex-col gap-[4px]">
+                <span className="text-[0.66rem] font-semibold tracking-[0.14em] text-muted uppercase">
+                  Context
+                </span>
+                <strong className="text-[0.86rem] leading-[1.4] font-semibold text-ink">
+                  {caseStudy.context}
+                </strong>
               </div>
-              <div className="case-meta-item">
-                <span>Focus area</span>
-                <strong>{caseStudy.focus}</strong>
+              <div className="flex min-w-0 flex-col gap-[4px]">
+                <span className="text-[0.66rem] font-semibold tracking-[0.14em] text-muted uppercase">
+                  Focus area
+                </span>
+                <strong className="text-[0.86rem] leading-[1.4] font-semibold text-ink">
+                  {caseStudy.focus}
+                </strong>
               </div>
             </div>
 
-            <div className="case-hero-links">
+            <div className="mt-[20px] flex flex-wrap gap-[10px]">
               {liveDemoUrl && (
                 <a
                   href={liveDemoUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="button primary case-cta-link"
+                  className={`${buttonPrimary} ${ctaLinkClass}`}
                 >
-                  <span className="live-demo-dot" aria-hidden="true" />
+                  <span className={liveDemoDot} aria-hidden="true" />
                   {projectUrl ? "Live demo" : "Visit live site"}{" "}
                   <ExternalIcon />
                 </a>
@@ -244,7 +291,7 @@ export default function CaseStudyDrawer({
                   href={project.paperLink}
                   target="_blank"
                   rel="noreferrer"
-                  className="button secondary case-cta-link"
+                  className={`${buttonSecondary} ${ctaLinkClass}`}
                 >
                   Research paper <ExternalIcon />
                 </a>
@@ -261,65 +308,90 @@ export default function CaseStudyDrawer({
             </div>
           </div>
 
-          <div className={`case-visual-frame ${project.accent}`}>
-            <div className="browser-bar">
-              <span />
-              <span />
-              <span />
+          <div
+            className={`relative overflow-hidden rounded-[22px] border border-line ${accentGradientMap[project.accent]}`}
+          >
+            <div className={browserBar}>
+              <span className={browserBarDot} />
+              <span className={browserBarDot} />
+              <span className={browserBarDot} />
             </div>
             <img
               src={project.image}
               alt={`${project.title} screenshot`}
-              className="case-visual-image"
+              className="block max-h-[360px] w-full object-cover object-top"
             />
           </div>
 
-          <div className="case-metrics-grid" aria-label="Case study highlights">
+          <div
+            className="grid grid-cols-3 gap-[14px] max-mobile:grid-cols-1"
+            aria-label="Case study highlights"
+          >
             {caseStudy.metrics.map((metric) => (
-              <div className="case-metric-card" key={metric.label}>
-                <strong>{metric.value}</strong>
-                <span>{metric.label}</span>
+              <div
+                className="flex flex-col gap-[6px] rounded-[20px] border border-line bg-[rgba(251,248,241,0.85)] px-[20px] py-[18px]"
+                key={metric.label}
+              >
+                <strong className="font-serif text-[1.5rem] leading-[1.15] text-wine">
+                  {metric.value}
+                </strong>
+                <span className="text-[0.78rem] leading-[1.45] text-muted">
+                  {metric.label}
+                </span>
               </div>
             ))}
           </div>
 
-          <div className="case-sections">
+          <div className="flex flex-col gap-[28px]">
             {caseStudy.sections.map((section) => (
-              <section className="case-section-block" key={section.eyebrow}>
-                <p className="eyebrow">{section.eyebrow}</p>
-                <h3>{section.title}</h3>
-                <p>{section.body}</p>
+              <section
+                className="border-t border-line pt-[24px]"
+                key={section.eyebrow}
+              >
+                <p className={`${eyebrowText} mb-[8px] text-[0.66rem]`}>
+                  {section.eyebrow}
+                </p>
+                <h3 className="m-0 mb-[12px] text-[1.4rem] leading-[1.25] text-wine">
+                  {section.title}
+                </h3>
+                <p className="m-0 text-[0.93rem] leading-[1.68] text-muted">
+                  {section.body}
+                </p>
                 {section.image && (
-                  <figure className="case-section-figure">
-                    <div className={`case-section-frame ${project.accent}`}>
+                  <figure className="mt-[16px] mr-0 mb-0 ml-0">
+                    <div
+                      className={`overflow-hidden rounded-[18px] border border-line ${accentGradientMap[project.accent]}`}
+                    >
                       <img
                         src={section.image}
                         alt={section.imageAlt ?? section.title}
-                        className="case-section-image"
+                        className="block max-h-[300px] w-full object-cover object-top"
                         loading="lazy"
                       />
                     </div>
                     {section.imageCaption && (
-                      <figcaption className="case-section-caption">
+                      <figcaption className="mt-[8px] text-[0.78rem] leading-[1.5] text-muted">
                         {section.imageCaption}
                       </figcaption>
                     )}
                   </figure>
                 )}
                 {section.gallery && section.gallery.length > 0 && (
-                  <div className="case-section-gallery">
+                  <div className="mt-[16px] grid grid-cols-2 gap-[14px] max-mobile:grid-cols-1">
                     {section.gallery.map((item) => (
-                      <figure className="case-section-figure" key={item.src}>
-                        <div className={`case-section-frame ${project.accent}`}>
+                      <figure className="m-0" key={item.src}>
+                        <div
+                          className={`overflow-hidden rounded-[18px] border border-line ${accentGradientMap[project.accent]}`}
+                        >
                           <img
                             src={item.src}
                             alt={item.alt}
-                            className="case-section-image case-section-proof-image"
+                            className="block h-auto max-h-none w-full object-contain"
                             loading="lazy"
                           />
                         </div>
                         {item.caption && (
-                          <figcaption className="case-section-caption">
+                          <figcaption className="mt-[8px] text-[0.78rem] leading-[1.5] text-muted">
                             {item.caption}
                           </figcaption>
                         )}
@@ -328,9 +400,14 @@ export default function CaseStudyDrawer({
                   </div>
                 )}
                 {section.bullets && section.bullets.length > 0 && (
-                  <ul className="case-section-bullets">
+                  <ul className="mt-[14px] mr-0 mb-0 ml-0 flex list-none flex-col gap-[10px] p-0 text-[0.89rem] text-ink">
                     {section.bullets.map((bullet) => (
-                      <li key={bullet}>{bullet}</li>
+                      <li
+                        key={bullet}
+                        className="relative pl-[20px] leading-[1.58] before:absolute before:top-[9px] before:left-0 before:h-[7px] before:w-[7px] before:rounded-full before:bg-sage before:content-['']"
+                      >
+                        {bullet}
+                      </li>
                     ))}
                   </ul>
                 )}
@@ -338,44 +415,67 @@ export default function CaseStudyDrawer({
             ))}
           </div>
 
-          <div className="case-stack-block">
-            <p className="eyebrow">Tools & technologies used</p>
-            <div className="tags">
+          <div className="border-t border-line pt-[22px]">
+            <p className={`${eyebrowText} mb-[12px] text-[0.66rem]`}>
+              Tools & technologies used
+            </p>
+            <div className={tagList}>
               {project.tags.map((tag) => (
-                <span key={tag}>{tag}</span>
+                <span key={tag} className={tagPill}>
+                  {tag}
+                </span>
               ))}
             </div>
           </div>
 
-          <aside className={`case-takeaway-card ${project.accent}`}>
-            <span>Key takeaway</span>
-            <strong>“{caseStudy.takeaway}”</strong>
+          <aside
+            className={`flex flex-col gap-[8px] rounded-[22px] px-[26px] py-[24px] max-mobile:p-[20px] ${takeawayAccentMap[project.accent]}`}
+          >
+            <span className="text-[0.68rem] font-bold tracking-[0.14em] uppercase">
+              Key takeaway
+            </span>
+            <strong className="font-serif text-[1.22rem] leading-[1.45] italic max-mobile:text-[1.08rem]">
+              “{caseStudy.takeaway}”
+            </strong>
           </aside>
 
           {(prevProject || nextProject) && (
-            <nav className="case-footer-nav" aria-label="Other case studies">
+            <nav
+              className="grid grid-cols-2 gap-[14px] border-t border-line pt-[24px] max-mobile:grid-cols-1"
+              aria-label="Other case studies"
+            >
               {prevProject && (
                 <button
                   type="button"
-                  className="case-nav-card prev"
+                  className="flex cursor-pointer flex-col gap-[4px] rounded-[18px] border border-line bg-[rgba(251,248,241,0.72)] px-[18px] py-[16px] text-left transition-[background,border-color,transform] duration-180 ease-out hover:-translate-y-[2px] hover:border-[rgba(122,38,56,0.26)] hover:bg-white"
                   onClick={() => onSelectProject(prevProject.slug)}
                 >
-                  <span className="case-nav-dir">← Previous case study</span>
-                  <strong>{prevProject.title}</strong>
-                  <small>{prevProject.eyebrow}</small>
+                  <span className="inline-flex items-center gap-[6px] text-[0.68rem] font-bold tracking-[0.12em] text-sage-dark uppercase">
+                    ← Previous case study
+                  </span>
+                  <strong className="font-serif text-[1.12rem] text-wine">
+                    {prevProject.title}
+                  </strong>
+                  <small className="text-[0.72rem] text-muted">
+                    {prevProject.eyebrow}
+                  </small>
                 </button>
               )}
               {nextProject && (
                 <button
                   type="button"
-                  className="case-nav-card next"
+                  className="flex cursor-pointer flex-col items-end gap-[4px] rounded-[18px] border border-line bg-[rgba(251,248,241,0.72)] px-[18px] py-[16px] text-right transition-[background,border-color,transform] duration-180 ease-out hover:-translate-y-[2px] hover:border-[rgba(122,38,56,0.26)] hover:bg-white max-mobile:items-start max-mobile:text-left"
                   onClick={() => onSelectProject(nextProject.slug)}
                 >
-                  <span className="case-nav-dir">
+                  <span className="inline-flex items-center gap-[6px] text-[0.68rem] font-bold tracking-[0.12em] text-sage-dark uppercase">
                     Next case study <ArrowIcon />
                   </span>
-                  <strong>{nextProject.title}</strong>
-                  <small>{nextProject.eyebrow}</small>
+                  <strong className="font-serif text-[1.12rem] text-wine">
+                    {nextProject.title}
+                  </strong>
+                  <small className="text-[0.72rem] text-muted">
+                    {nextProject.eyebrow}
+                  </small>
                 </button>
               )}
             </nav>
