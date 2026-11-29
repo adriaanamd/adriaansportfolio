@@ -2,19 +2,28 @@ import { useState } from "react"
 
 import ScrollFade from "../components/ScrollFade"
 import { stack, type StackItem } from "../data/stack/stack"
+import {
+  eyebrowText,
+  glassSurface,
+  sectionHeadingTitle,
+  sectionShell,
+} from "../styles/ui"
 
 function StackIcon({ item }: { item: StackItem }) {
   const [hasError, setHasError] = useState(false)
 
   return (
     <span
-      className="stack-icon"
+      className="flex h-[30px] w-[30px] shrink-0 basis-[30px] items-center justify-center overflow-hidden rounded-[9px]"
       style={{
         backgroundColor: item.iconBackground ?? "rgba(229, 234, 220, 0.72)",
       }}
     >
       {hasError ? (
-        <span className="stack-icon-fallback" aria-hidden="true">
+        <span
+          className="text-[0.58rem] font-bold tracking-[-0.04em] text-sage-dark uppercase"
+          aria-hidden="true"
+        >
           {item.name.slice(0, 2)}
         </span>
       ) : (
@@ -23,6 +32,7 @@ function StackIcon({ item }: { item: StackItem }) {
           alt=""
           aria-hidden="true"
           loading="lazy"
+          className="h-[19px] w-[19px] object-contain"
           onError={() => setHasError(true)}
         />
       )}
@@ -37,35 +47,57 @@ export default function Stack() {
   )
 
   return (
-    <ScrollFade as="section" className="section stack-section" id="stack">
-      <div className="hero-orb stack-orb-one" aria-hidden="true" />
-      <div className="hero-orb stack-orb-two" aria-hidden="true" />
+    <ScrollFade as="section" className={`${sectionShell} relative`} id="stack">
+      <div
+        className="pointer-events-none absolute top-[90px] -left-[260px] -z-[1] h-[440px] w-[440px] rounded-full bg-sage-soft opacity-[0.48] blur-[5px]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -right-[270px] bottom-[110px] -z-[1] h-[390px] w-[390px] rounded-full bg-wine-soft opacity-[0.48] blur-[5px]"
+        aria-hidden="true"
+      />
 
-      <div className="stack-intro">
+      <div className="mx-auto flex max-w-[1144px] items-end justify-between max-mobile:flex-col max-mobile:items-start max-mobile:gap-[20px]">
         <div>
-          <p className="eyebrow">03 · Tech stack</p>
-          <h2>
-            What I <em>work with</em>
+          <p className={eyebrowText}>03 · Tech stack</p>
+          <h2 className={sectionHeadingTitle}>
+            What I <em className="font-semibold text-sage-dark">work with</em>
           </h2>
         </div>
-        <p className="stack-summary">
-          <strong>{toolCount}</strong> tools across{" "}
-          <strong>{stack.length}</strong> working disciplines.
+        <p className="m-0 mb-[8px] max-w-[210px] text-right text-[0.78rem] leading-[1.5] text-muted max-mobile:m-0 max-mobile:max-w-[270px] max-mobile:text-left">
+          <strong className="font-serif text-[1.15rem] text-wine">
+            {toolCount}
+          </strong>{" "}
+          tools across{" "}
+          <strong className="font-serif text-[1.15rem] text-wine">
+            {stack.length}
+          </strong>{" "}
+          working disciplines.
         </p>
       </div>
 
-      <div className="stack-grid">
+      <div className="mx-auto mt-[55px] mb-0 grid max-w-[1144px] grid-cols-12 gap-[18px] max-tablet:grid-cols-6 max-mobile:grid-cols-1">
         {stack.map((group, index) => (
-          <article className="stack-card glass" key={group.group}>
-            <div className="stack-card-heading">
-              <span className="stack-index">0{index + 1}</span>
-              <h3>{group.group}</h3>
+          <article
+            className={`${glassSurface} col-span-4 min-h-[264px] rounded-[24px] p-[24px] transition-[box-shadow,transform] duration-[220ms] ease-out hover:-translate-y-[4px] hover:shadow-[0_28px_70px_rgba(74,51,41,0.14)] max-tablet:col-span-3 max-mobile:col-span-full max-mobile:p-[20px]`}
+            key={group.group}
+          >
+            <div className="flex items-start gap-[16px]">
+              <span className="pt-[7px] text-[0.66rem] font-semibold tracking-[0.15em] text-sage">
+                0{index + 1}
+              </span>
+              <h3 className="mt-[4px] mb-[26px] font-sans text-[0.77rem] leading-[1.4] tracking-[0.11em] text-wine uppercase">
+                {group.group}
+              </h3>
             </div>
-            <div className="stack-list">
+            <div className="grid grid-cols-2 gap-[9px]">
               {group.items.map((item) => (
-                <div className="stack-item" key={item.name}>
+                <div
+                  className="flex min-h-[48px] min-w-0 items-center gap-[9px] rounded-[14px] border border-[rgba(70,62,49,0.09)] bg-[rgba(255,253,248,0.62)] px-[9px] py-[7px] text-[0.72rem] text-ink transition-[background,border-color] duration-180 ease-out hover:border-[rgba(122,38,56,0.2)] hover:bg-[rgba(255,255,255,0.92)]"
+                  key={item.name}
+                >
                   <StackIcon item={item} />
-                  <span>{item.name}</span>
+                  <span className="min-w-0 break-words">{item.name}</span>
                 </div>
               ))}
             </div>
