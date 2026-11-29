@@ -137,6 +137,10 @@ export default function CaseStudyDrawer({
 
   const liveDemoUrl = isFeatured ? project.liveDemo : project.liveUrl
 
+  const liveDemoLabel = isFeatured ? undefined : project.liveLabel
+
+  const liveStatusNote = isFeatured ? undefined : project.liveStatusNote
+
   const projectUrl = isFeatured ? project.link : project.repoUrl
 
   const projectLinkLabel = isFeatured ? project.linkLabel : project.repoLabel
@@ -270,7 +274,7 @@ export default function CaseStudyDrawer({
               </div>
             </div>
 
-            <div className="mt-[20px] flex flex-wrap gap-[10px]">
+            <div className="mt-[20px] flex flex-wrap items-center gap-[10px]">
               {liveDemoUrl && (
                 <a
                   href={liveDemoUrl}
@@ -279,7 +283,8 @@ export default function CaseStudyDrawer({
                   className={buttonPrimaryCompact}
                 >
                   <span className={liveDemoDot} aria-hidden="true" />
-                  {projectUrl ? "Live demo" : "Visit live site"}{" "}
+                  {liveDemoLabel ??
+                    (projectUrl ? "Live demo" : "Visit live site")}{" "}
                   <ExternalIcon />
                 </a>
               )}
@@ -302,6 +307,11 @@ export default function CaseStudyDrawer({
                 extraLinks={project.extraLinks}
                 variant="drawer"
               />
+              {liveStatusNote && (
+                <span className="inline-flex items-center rounded-full border border-line bg-[rgba(251,248,241,0.85)] px-[14px] py-[8px] text-[0.78rem] font-medium text-muted">
+                  {liveStatusNote}
+                </span>
+              )}
             </div>
           </div>
 

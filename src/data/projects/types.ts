@@ -109,6 +109,10 @@ export type ArchiveProject = {
 
   liveUrl?: string
 
+  liveLabel?: string
+
+  liveStatusNote?: string
+
   paperLink?: string
 
   extraLinks?: ProjectLink[]

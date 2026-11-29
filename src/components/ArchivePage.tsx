@@ -206,7 +206,10 @@ export function ArchivePage({ projects }: { projects: ArchiveProject[] }) {
                       className={archiveLinkClass}
                     >
                       <span className={liveDemoDot} aria-hidden="true" />
-                      {project.repoUrl ? "Live demo" : "Visit live site"}{" "}
+                      {project.liveLabel ??
+                        (project.repoUrl
+                          ? "Live demo"
+                          : "Visit live site")}{" "}
                       <ExternalIcon />
                     </a>
                   )}
@@ -238,6 +241,11 @@ export function ArchivePage({ projects }: { projects: ArchiveProject[] }) {
                       )
                     }
                   />
+                  {project.liveStatusNote && (
+                    <span className="text-[0.76rem] font-medium text-muted">
+                      {project.liveStatusNote}
+                    </span>
+                  )}
                 </div>
               </article>
             )
