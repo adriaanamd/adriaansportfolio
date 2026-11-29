@@ -5,6 +5,14 @@ import ArrowIcon from "../components/ArrowIcon"
 import CaseStudyDrawer from "../components/CaseStudyDrawer"
 import ProjectCard from "../components/ProjectCard"
 import ScrollFade from "../components/ScrollFade"
+import {
+  buttonPrimary,
+  eyebrowText,
+  sectionHeadingTitle,
+  sectionShell,
+  splitHeading,
+  splitHeadingLead,
+} from "../styles/ui"
 import { significantArchiveProjects } from "../data/projects/archive"
 import { qaFeaturedProjects } from "../data/projects/qa/qa-featured"
 import { engineeringFeaturedProjects } from "../data/projects/swe/se-featured"
@@ -59,24 +67,27 @@ export default function Projects() {
     [allCaseStudyProjects, activeCaseSlug],
   )
 
+  const projectsGridClass =
+    "mt-[55px] grid grid-cols-3 gap-[22px] max-tablet:grid-cols-2 max-tablet:[&>*:last-child]:col-span-full max-tablet:[&>*:last-child]:max-w-[calc(50%-11px)] max-mobile:grid-cols-1 max-mobile:[&>*:last-child]:col-auto max-mobile:[&>*:last-child]:max-w-none"
+
   return (
-    <section className="section work-section" id="work">
+    <section className={sectionShell} id="work">
       <ScrollFade>
-        <div className="section-heading split-heading">
+        <div className={splitHeading}>
           <div>
-            <p className="eyebrow">01 · Selected work</p>
-            <h2>
+            <p className={eyebrowText}>01 · Selected work</p>
+            <h2 className={sectionHeadingTitle}>
               Quality assurance,
               <br />
               as a practice.
             </h2>
           </div>
-          <p>
+          <p className={splitHeadingLead}>
             Not just finding bugs—understanding risk, protecting the user
             journey, and giving a team the confidence to release.
           </p>
         </div>
-        <div className="projects-grid">
+        <div className={projectsGridClass}>
           {qaFeaturedProjects.map((project, index) => (
             <ProjectCard
               project={project}
@@ -89,21 +100,21 @@ export default function Projects() {
       </ScrollFade>
 
       <ScrollFade>
-        <div className="section-heading split-heading engineering-heading">
+        <div className={`${splitHeading} mt-[140px] max-mobile:mt-[100px]`}>
           <div>
-            <p className="eyebrow">02 · Selected work</p>
-            <h2>
+            <p className={eyebrowText}>02 · Selected work</p>
+            <h2 className={sectionHeadingTitle}>
               Software engineering,
               <br />
               built to be useful.
             </h2>
           </div>
-          <p>
+          <p className={splitHeadingLead}>
             Product-minded applications shaped around clear problems,
             maintainable systems, and interfaces people can understand.
           </p>
         </div>
-        <div className="projects-grid">
+        <div className={projectsGridClass}>
           {engineeringFeaturedProjects.map((project, index) => (
             <ProjectCard
               project={project}
@@ -113,12 +124,12 @@ export default function Projects() {
             />
           ))}
         </div>
-        <div className="dump-cta">
-          <p>
+        <div className="mt-[32px] flex items-center justify-between border-b border-line px-[2px] pt-[4px] pb-[36px] max-mobile:flex-col max-mobile:items-start max-mobile:gap-[18px]">
+          <p className="m-0 text-[0.84rem] text-muted">
             Explore additional significant builds and live QA engagements—from
             cryptographic PDF signing to multiplayer beta testing.
           </p>
-          <Link to="/" search={{ page: "archive" }} className="button primary">
+          <Link to="/" search={{ page: "archive" }} className={buttonPrimary}>
             View project archive <ArrowIcon />
           </Link>
         </div>

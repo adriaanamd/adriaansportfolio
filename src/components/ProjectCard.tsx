@@ -1,5 +1,16 @@
 import { useState } from "react"
 import type { FeaturedProject } from "../data/projects/types"
+import {
+  caseStudyTrigger,
+  eyebrowText,
+  glassSurface,
+  liveDemoDot,
+  projectCaseBadge,
+  projectTitleButton,
+  projectVisualTrigger,
+  tagList,
+  tagPill,
+} from "../styles/ui"
 import ArrowIcon from "./ArrowIcon"
 import CodebaseLinks from "./CodebaseLinks"
 import ExternalIcon from "./ExternalIcon"
@@ -15,10 +26,17 @@ export default function ProjectCard({
 }) {
   const [menuOpen, setMenuOpen] = useState(false)
 
+  const projectLinkClass =
+    "mt-0 inline-flex items-center gap-[6px] text-[0.82rem] font-semibold text-wine"
+
   return (
-    <article className={`project-card glass${menuOpen ? " is-menu-open" : ""}`}>
+    <article
+      className={`${glassSurface} flex flex-col overflow-visible rounded-[24px] transition-[transform,box-shadow] duration-[220ms] ease-out hover:-translate-y-[5px] hover:shadow-[0_28px_70px_rgba(74,51,41,0.13)]${
+        menuOpen ? " relative z-[30]" : ""
+      }`}
+    >
       <div
-        className="project-visual-trigger"
+        className={projectVisualTrigger}
         role="button"
         tabIndex={0}
         aria-label={`Read mini case study for ${project.title}`}
@@ -31,44 +49,50 @@ export default function ProjectCard({
         }}
       >
         <ProjectVisual project={project} />
-        <span className="project-case-badge">
+        <span className={projectCaseBadge}>
           Read case study <ArrowIcon />
         </span>
       </div>
-      <div className="project-copy">
-        <p className="eyebrow">{project.eyebrow}</p>
-        <h3>
+      <div className="flex flex-1 flex-col px-[24px] pt-[22px] pb-[27px]">
+        <p className={`${eyebrowText} mb-[10px] text-[0.61rem]`}>
+          {project.eyebrow}
+        </p>
+        <h3 className="m-0 mb-[12px] text-[1.6rem] text-wine">
           <button
             type="button"
-            className="project-title-button"
+            className={projectTitleButton}
             onClick={() => onOpenCaseStudy(project.slug)}
           >
             {project.title}
           </button>
         </h3>
-        <p>{project.description}</p>
-        <div className="tags">
+        <p className="min-h-[84px] text-[0.86rem] text-muted">
+          {project.description}
+        </p>
+        <div className={`${tagList} mb-[20px]`}>
           {project.tags.map((tag) => (
-            <span key={tag}>{tag}</span>
+            <span key={tag} className={tagPill}>
+              {tag}
+            </span>
           ))}
         </div>
-        <div className="project-card-footer">
+        <div className="mt-auto flex flex-col gap-[14px] border-t border-line pt-[18px]">
           <button
             type="button"
-            className="case-study-trigger"
+            className={caseStudyTrigger}
             onClick={() => onOpenCaseStudy(project.slug)}
           >
             Read mini case study <ArrowIcon />
           </button>
-          <div className="project-links">
+          <div className="relative mt-0 flex flex-wrap items-center gap-x-[14px] gap-y-[10px]">
             {project.liveDemo && (
               <a
                 href={project.liveDemo}
                 target="_blank"
                 rel="noreferrer"
-                className="text-link live-demo"
+                className={projectLinkClass}
               >
-                <span className="live-demo-dot" aria-hidden="true" />
+                <span className={liveDemoDot} aria-hidden="true" />
                 Live demo <ExternalIcon />
               </a>
             )}
@@ -77,7 +101,7 @@ export default function ProjectCard({
                 href={project.paperLink}
                 target="_blank"
                 rel="noreferrer"
-                className="text-link paper-link"
+                className={projectLinkClass}
               >
                 Research paper <ExternalIcon />
               </a>
