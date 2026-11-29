@@ -3,17 +3,34 @@ import type { ProjectAccent } from "../data/projects/types"
 export const glassSurface =
   "bg-[rgba(255,253,248,0.76)] border border-[rgba(255,255,255,0.82)] shadow-[0_20px_60px_rgba(71,52,41,0.08)] backdrop-blur-[18px]"
 
-export const eyebrowText =
-  "m-0 mb-[18px] text-[0.72rem] font-semibold tracking-[0.17em] text-wine uppercase"
+export const eyebrowBase = "m-0 font-semibold tracking-[0.17em] uppercase"
 
-export const buttonBase =
-  "inline-flex items-center justify-center gap-[10px] rounded-full border border-transparent px-[22px] py-[13px] text-[0.9rem] font-semibold transition-[transform,box-shadow,background,border-color] duration-180 ease-out hover:-translate-y-[2px]"
+export const eyebrowText = `${eyebrowBase} mb-[18px] text-[0.72rem] text-wine`
 
-export const buttonPrimary = `${buttonBase} bg-wine text-white shadow-[0_12px_28px_rgba(122,38,56,0.18)]`
+export const eyebrowTextSand = `${eyebrowBase} mb-[18px] text-[0.72rem] text-sand`
 
-export const buttonSecondary = `${buttonBase} border-line bg-[rgba(255,253,248,0.72)] text-wine hover:border-[rgba(122,38,56,0.28)] hover:bg-paper`
+const buttonShell =
+  "inline-flex items-center justify-center rounded-full border font-semibold transition-[transform,box-shadow,background,border-color] duration-180 ease-out hover:-translate-y-[2px]"
 
-export const buttonCream = `${buttonBase} bg-cream text-wine`
+const buttonDefaultSize = "gap-[10px] px-[22px] py-[13px] text-[0.9rem]"
+
+const buttonCompactSize = "gap-[8px] px-[18px] py-[10px] text-[0.82rem]"
+
+const buttonPrimarySurface =
+  "border-transparent bg-wine text-white shadow-[0_12px_28px_rgba(122,38,56,0.18)]"
+
+const buttonSecondarySurface =
+  "border-line bg-[rgba(255,253,248,0.72)] text-wine hover:border-[rgba(122,38,56,0.28)] hover:bg-paper"
+
+export const buttonPrimary = `${buttonShell} ${buttonDefaultSize} ${buttonPrimarySurface}`
+
+export const buttonPrimaryCompact = `${buttonShell} ${buttonCompactSize} ${buttonPrimarySurface}`
+
+export const buttonSecondary = `${buttonShell} ${buttonDefaultSize} ${buttonSecondarySurface}`
+
+export const buttonSecondaryCompact = `${buttonShell} ${buttonCompactSize} ${buttonSecondarySurface}`
+
+export const buttonCream = `${buttonShell} ${buttonDefaultSize} border-transparent bg-cream text-wine`
 
 export const textLink =
   "mt-[12px] inline-flex items-center gap-[8px] text-[0.85rem] font-semibold text-wine"
@@ -23,11 +40,17 @@ export const tagList = "flex flex-wrap gap-[7px]"
 export const tagPill =
   "rounded-full border border-line bg-[rgba(255,255,255,0.68)] px-[10px] py-[6px] text-[0.68rem] text-muted"
 
-export const sectionShell =
-  "mx-auto max-w-[1200px] px-[28px] py-[120px] max-mobile:px-[20px] max-mobile:py-[84px]"
+export const sectionContainer =
+  "mx-auto max-w-[1200px] px-[28px] max-mobile:px-[20px]"
 
-export const sectionHeadingTitle =
-  "m-0 text-[clamp(2.8rem,5vw,4.7rem)] tracking-[-0.04em] text-wine max-mobile:text-[clamp(2.15rem,9.5vw,2.75rem)] max-mobile:break-words"
+export const sectionShell = `${sectionContainer} py-[120px] max-mobile:py-[84px]`
+
+const sectionHeadingBase =
+  "m-0 text-[clamp(2.8rem,5vw,4.7rem)] tracking-[-0.04em] max-mobile:text-[clamp(2.15rem,9.5vw,2.75rem)] max-mobile:break-words"
+
+export const sectionHeadingTitle = `${sectionHeadingBase} text-wine`
+
+export const sectionHeadingTitleLight = `${sectionHeadingBase} text-white`
 
 export const splitHeading =
   "flex items-end justify-between max-mobile:flex-col max-mobile:items-start max-mobile:gap-[22px]"

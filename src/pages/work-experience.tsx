@@ -2,8 +2,8 @@ import ScrollFade from "../components/ScrollFade"
 import { experience } from "../data/experience/work-experience"
 import {
   eyebrowText,
+  sectionContainer,
   sectionHeadingTitle,
-  sectionShell,
   splitHeading,
   splitHeadingLead,
   tagList,
@@ -14,7 +14,7 @@ export default function WorkExperience() {
   return (
     <ScrollFade
       as="section"
-      className={`${sectionShell} pt-[100px] max-mobile:pt-[84px]`}
+      className={`${sectionContainer} pt-[100px] pb-[120px] max-mobile:py-[84px]`}
       id="experience"
     >
       <div className={splitHeading}>

@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react"
 
 import type { ProjectLink } from "../data/projects/types"
-import { buttonSecondary } from "../styles/ui"
+import { buttonSecondaryCompact } from "../styles/ui"
 import ArrowIcon from "./ArrowIcon"
 import ExternalIcon from "./ExternalIcon"
 
@@ -120,12 +120,13 @@ export default function CodebaseLinks({
     return null
   }
 
+  const linkColorClass = isOpen ? "text-wine-dark" : "text-wine"
   const singleClass =
     variant === "card"
-      ? "mt-0 inline-flex items-center gap-[6px] text-[0.82rem] font-semibold text-wine"
+      ? `mt-0 inline-flex items-center gap-[6px] text-[0.82rem] font-semibold ${linkColorClass}`
       : variant === "archive"
-        ? "inline-flex items-center gap-[8px] text-[0.8rem] font-semibold text-wine hover:text-wine-dark hover:underline hover:underline-offset-[4px]"
-        : `${buttonSecondary} gap-[8px] px-[18px] py-[10px] text-[0.82rem]`
+        ? `inline-flex items-center gap-[8px] text-[0.8rem] font-semibold ${linkColorClass} hover:text-wine-dark hover:underline hover:underline-offset-[4px]`
+        : buttonSecondaryCompact
 
   if (items.length === 1) {
     return (
@@ -150,8 +151,12 @@ export default function CodebaseLinks({
         ? "bottom-[calc(100%+10px)] left-0 w-full max-w-[340px]"
         : "top-[calc(100%+10px)] left-0 w-[min(320px,calc(100vw-64px))]"
   const triggerClass = `${singleClass} cursor-pointer${
-    variant === "drawer" ? "" : " border-0 bg-transparent p-0"
-  }${isOpen ? " text-wine-dark" : ""}`
+    variant === "drawer"
+      ? isOpen
+        ? " !text-wine-dark"
+        : ""
+      : " border-0 bg-transparent p-0"
+  }`
 
   return (
     <div ref={containerRef} className={`inline-flex ${wrapperPositionClass}`}>

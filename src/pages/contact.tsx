@@ -1,6 +1,10 @@
 import ArrowIcon from "../components/ArrowIcon"
 import ScrollFade from "../components/ScrollFade"
-import { buttonCream, eyebrowText, sectionHeadingTitle } from "../styles/ui"
+import {
+  buttonCream,
+  eyebrowTextSand,
+  sectionHeadingTitleLight,
+} from "../styles/ui"
 
 export default function Contact() {
   return (
@@ -10,8 +14,8 @@ export default function Contact() {
       id="contact"
     >
       <div className="relative z-[1] mx-auto max-w-[850px] text-center">
-        <p className={`${eyebrowText} text-sand`}>06 · Contact</p>
-        <h2 className={`${sectionHeadingTitle} text-white`}>
+        <p className={eyebrowTextSand}>06 · Contact</p>
+        <h2 className={sectionHeadingTitleLight}>
           Have a QA or SWE opportunity in mind?
           <br />
           <em className="font-semibold text-sand">Let’s make it fly.</em>

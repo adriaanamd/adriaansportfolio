@@ -2,7 +2,7 @@ import { useState } from "react"
 import type { FeaturedProject } from "../data/projects/types"
 import {
   caseStudyTrigger,
-  eyebrowText,
+  eyebrowBase,
   glassSurface,
   liveDemoDot,
   projectCaseBadge,
@@ -54,7 +54,7 @@ export default function ProjectCard({
         </span>
       </div>
       <div className="flex flex-1 flex-col px-[24px] pt-[22px] pb-[27px]">
-        <p className={`${eyebrowText} mb-[10px] text-[0.61rem]`}>
+        <p className={`${eyebrowBase} mb-[10px] text-[0.61rem] text-wine`}>
           {project.eyebrow}
         </p>
         <h3 className="m-0 mb-[12px] text-[1.6rem] text-wine">

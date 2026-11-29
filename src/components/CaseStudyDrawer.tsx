@@ -8,10 +8,10 @@ import {
   accentPillMap,
   browserBar,
   browserBarDot,
-  buttonPrimary,
-  buttonSecondary,
+  buttonPrimaryCompact,
+  buttonSecondaryCompact,
   caseCloseButton,
-  eyebrowText,
+  eyebrowBase,
   liveDemoDot,
   tagList,
   tagPill,
@@ -177,8 +177,6 @@ export default function CaseStudyDrawer({
     }
   }
 
-  const ctaLinkClass = "gap-[8px] px-[18px] py-[10px] text-[0.82rem]"
-
   return createPortal(
     <div
       className="fixed inset-0 z-[90] flex animate-[case-backdrop-in_220ms_ease_forwards] items-stretch justify-end overscroll-contain bg-[rgba(41,41,37,0.42)] p-[16px] backdrop-blur-[10px] max-mobile:items-end max-mobile:p-0"
@@ -232,7 +230,9 @@ export default function CaseStudyDrawer({
           ref={scrollContainerRef}
         >
           <div>
-            <p className={`${eyebrowText} mb-[10px]`}>{project.eyebrow}</p>
+            <p className={`${eyebrowBase} mb-[10px] text-[0.72rem] text-wine`}>
+              {project.eyebrow}
+            </p>
             <h2
               id="case-study-title"
               className="m-0 mb-[14px] text-[clamp(2.1rem,4vw,3.1rem)] leading-[1.08] tracking-[-0.035em] text-wine"
@@ -276,7 +276,7 @@ export default function CaseStudyDrawer({
                   href={liveDemoUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className={`${buttonPrimary} ${ctaLinkClass}`}
+                  className={buttonPrimaryCompact}
                 >
                   <span className={liveDemoDot} aria-hidden="true" />
                   {projectUrl ? "Live demo" : "Visit live site"}{" "}
@@ -288,7 +288,7 @@ export default function CaseStudyDrawer({
                   href={project.paperLink}
                   target="_blank"
                   rel="noreferrer"
-                  className={`${buttonSecondary} ${ctaLinkClass}`}
+                  className={buttonSecondaryCompact}
                 >
                   Research paper <ExternalIcon />
                 </a>
@@ -345,7 +345,9 @@ export default function CaseStudyDrawer({
                 className="border-t border-line pt-[24px]"
                 key={section.eyebrow}
               >
-                <p className={`${eyebrowText} mb-[8px] text-[0.66rem]`}>
+                <p
+                  className={`${eyebrowBase} mb-[8px] text-[0.66rem] text-wine`}
+                >
                   {section.eyebrow}
                 </p>
                 <h3 className="m-0 mb-[12px] text-[1.4rem] leading-[1.25] text-wine">
@@ -413,7 +415,7 @@ export default function CaseStudyDrawer({
           </div>
 
           <div className="border-t border-line pt-[22px]">
-            <p className={`${eyebrowText} mb-[12px] text-[0.66rem]`}>
+            <p className={`${eyebrowBase} mb-[12px] text-[0.66rem] text-wine`}>
               Tools & technologies used
             </p>
             <div className={tagList}>

@@ -10,7 +10,7 @@ import {
   buttonPrimary,
   buttonSecondary,
   caseCloseButton,
-  eyebrowText,
+  eyebrowBase,
   statusDot,
 } from "../styles/ui"
 
@@ -258,7 +258,9 @@ export default function Hero() {
                 </div>
 
                 <div className="flex min-w-0 flex-col">
-                  <p className={`${eyebrowText} mb-[8px]`}>
+                  <p
+                    className={`${eyebrowBase} mb-[8px] text-[0.72rem] text-wine`}
+                  >
                     Personal Dossier · Flight & QA Log
                   </p>
                   <h2
