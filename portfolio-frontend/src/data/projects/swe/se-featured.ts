@@ -12,7 +12,7 @@ import {
 export const engineeringFeaturedProjects: FeaturedProject[] = [
   {
     slug: "zippo",
-    title: "Zippo",
+    title: "Project Zippo",
     image: zippoImage,
     eyebrow: "Software engineering · Intelligent Gifting & Delivery",
     description:
