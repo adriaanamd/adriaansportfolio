@@ -31,10 +31,13 @@ export const engineeringFeaturedProjects: FeaturedProject[] = [
     ],
     link: "https://github.com/Thalanas110/zippo",
     linkLabel: "New repository",
-    liveDemo: "https://zippo-five.vercel.app/",
-    liveLabel: "Old site (prototype)",
-    liveStatusNote: "New site: upcoming",
+    liveDemo: "https://zippo-ecru.vercel.app/",
+    liveLabel: "Live site",
     extraLinks: [
+      {
+        label: "Old site (prototype)",
+        url: "https://zippo-five.vercel.app/",
+      },
       {
         label: "Old repository",
         url: "https://github.com/adriaanamd/zippo-old",

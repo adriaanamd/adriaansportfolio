@@ -56,13 +56,17 @@ describe("portfolio project data integrity", () => {
     expect(zippo?.linkLabel).toBe("New repository")
     expect(zippo?.extraLinks).toEqual([
       {
+        label: "Old site (prototype)",
+        url: "https://zippo-five.vercel.app/",
+      },
+      {
         label: "Old repository",
         url: "https://github.com/adriaanamd/zippo-old",
       },
     ])
-    expect(zippo?.liveDemo).toBe("https://zippo-five.vercel.app/")
-    expect(zippo?.liveLabel).toBe("Old site (prototype)")
-    expect(zippo?.liveStatusNote).toBe("New site: upcoming")
+    expect(zippo?.liveDemo).toBe("https://zippo-ecru.vercel.app/")
+    expect(zippo?.liveLabel).toBe("Live site")
+    expect(zippo?.liveStatusNote).toBeUndefined()
   })
 
   it("maintains unique slugs across all featured and archive projects", () => {
