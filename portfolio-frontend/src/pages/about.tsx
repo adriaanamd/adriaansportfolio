@@ -1,5 +1,7 @@
 import ArrowIcon from "../components/ArrowIcon"
+
 import ScrollFade from "../components/ScrollFade"
+
 import {
   eyebrowText,
   sectionHeadingTitle,
@@ -25,46 +27,60 @@ export default function About() {
             protecting product reliability and conquering the skies.
           </p>
           <p className="max-w-[650px] text-muted">
-            I merge aviation’s checklist rigor with software quality
-            engineering. Whether I’m designing an automated regression suite,
-            logging a reproducible bug report, or reading a flight chart, the
-            same discipline applies: understand the system, respect the details,
-            and prepare for edge cases.
+            I approach software engineering with the same discipline aviation
+            demands: rigorous validation, systematic problem-solving, and
+            preparation for unexpected conditions. My experience spans automated
+            testing, full-stack development, system architecture, performance
+            optimization, and production operations. From engineering
+            resource-efficient desktop applications to maintaining production
+            web platforms, I build systems with reliability in mind.
           </p>
           <p className="max-w-[650px] text-muted">
-            I’m currently pursuing a BS in Computer Science at Gordon College
-            while laying the groundwork for my commercial pilot license.
+            Beyond software engineering, I aspire to pursue commercial aviation,
+            bringing the same commitment to precision from the codebase to the
+            cockpit.
           </p>
           <a href="#contact" className={textLink}>
             Get to know me <ArrowIcon />
           </a>
         </div>
         <aside className="relative max-mobile:mt-[55px]">
-          <div className="mb-[18px] flex -rotate-1 flex-col rounded-[22px] bg-sage-soft p-[28px] text-sage-dark">
-            <span className="mb-[10px] text-[0.68rem] font-semibold tracking-[0.14em] uppercase">
-              Primary objective
+          <div className="relative mb-[18px] flex -rotate-1 flex-col overflow-hidden rounded-[22px] bg-sage-soft p-[28px] text-sage-dark">
+            <img
+              src="/gcccs-logo.jpg"
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-[22px] -bottom-[26px] h-[185px] w-[185px] rounded-full object-cover opacity-[0.12] mix-blend-multiply grayscale select-none"
+            />
+            <span className="relative z-[1] mb-[10px] text-[0.68rem] font-semibold tracking-[0.14em] uppercase">
+              Academic background
             </span>
-            <strong className="font-serif text-[1.3rem] leading-[1.4]">
-              Securing a Junior QA / SDET position (Full-time or OJT) to build
-              reliable automated tests.
+            <strong className="relative z-[1] font-serif text-[1.3rem] leading-[1.4]">
+              Bachelor of Science in Computer Science
             </strong>
+            <span className="relative z-[1] mt-[8px] text-[0.92rem] text-sage-dark/90">
+              Gordon College · 2023—2027
+            </span>
+            <span className="relative z-[1] mt-[4px] text-[0.8rem] text-sage-dark/80">
+              Expected graduation: June 2027
+            </span>
           </div>
           <div className="mb-[18px] ml-[28px] flex rotate-1 flex-col rounded-[22px] bg-wine-soft p-[28px] text-wine max-mobile:ml-0">
             <span className="mb-[10px] text-[0.68rem] font-semibold tracking-[0.14em] uppercase">
-              What I bring
+              Engineering philosophy
             </span>
             <strong className="font-serif text-[1.3rem] leading-[1.4]">
-              Pattern recognition, methodical edge-case analysis, and a
-              dependable test automation mindset.
+              Reliability by design, quality through validation, and precision
+              under pressure.
             </strong>
           </div>
           <div className="mt-[32px] grid grid-cols-2 gap-[12px]">
             <div className="flex flex-col border-t border-line pt-[12px]">
               <strong className="font-serif text-[1.6rem] text-wine">
-                2023—Now
+                205+
               </strong>
               <span className="text-[0.72rem] text-muted">
-                BS Computer Science
+                Automated tests developed
               </span>
             </div>
             <div className="flex flex-col border-t border-line pt-[12px]">
