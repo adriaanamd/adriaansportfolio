@@ -666,7 +666,7 @@ export const significantArchiveProjects: ArchiveProject[] = [
   {
     slug: "snapbooth",
 
-    title: "SnapBooth",
+    title: "Project SnapBooth",
 
     image: snapBoothImage,
 
