@@ -112,6 +112,14 @@ describe("portfolio project data integrity", () => {
       (project) => project.slug === "snapbooth",
     )
     expect(snapbooth).toBeDefined()
+    expect(snapbooth?.repoUrl).toBe("https://github.com/adriaanamd/snapbooth")
+    expect(snapbooth?.repoLabel).toBe("Main repository")
+    expect(snapbooth?.extraLinks).toEqual([
+      {
+        label: "Backend hosting repository",
+        url: "https://github.com/prettyaciee/snapbooth-prod",
+      },
+    ])
     expect(snapbooth?.caseStudy).toBeDefined()
     expect(snapbooth?.caseStudy?.teamLabel).toBe("Team · Project SnapBooth")
     expect(snapbooth?.caseStudy?.team).toEqual([

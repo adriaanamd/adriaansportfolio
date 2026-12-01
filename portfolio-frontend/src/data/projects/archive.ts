@@ -715,7 +715,16 @@ export const significantArchiveProjects: ArchiveProject[] = [
 
     repoUrl: "https://github.com/adriaanamd/snapbooth",
 
+    repoLabel: "Main repository",
+
     liveUrl: "https://snapbooth-main.netlify.app/",
+
+    extraLinks: [
+      {
+        label: "Backend hosting repository",
+        url: "https://github.com/prettyaciee/snapbooth-prod",
+      },
+    ],
 
     caseStudy: {
       track: "engineering",
