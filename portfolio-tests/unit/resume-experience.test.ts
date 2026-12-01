@@ -1,34 +1,37 @@
+import fs from "node:fs"
+import path from "node:path"
 import { describe, expect, it } from "vitest"
 
-import {
-  experience,
-  experienceByVariant,
-  primaryExperience,
-  secondaryExperience,
-} from "../../portfolio-frontend/src/data/experience/work-experience"
-import {
-  ACTIVE_RESUME_VARIANT,
-  RESUME_PDF_PATHS,
-  activeResumeHref,
-} from "../../portfolio-frontend/src/data/resume"
+import { experience } from "../../portfolio-frontend/src/data/experience/work-experience"
+import { activeResumeHref } from "../../portfolio-frontend/src/data/resume"
 import { stack } from "../../portfolio-frontend/src/data/stack/stack"
 
 describe("resume and experience data", () => {
-  it("resolves activeResumeHref from ACTIVE_RESUME_VARIANT", () => {
-    expect(activeResumeHref).toBe(RESUME_PDF_PATHS[ACTIVE_RESUME_VARIANT])
+  it("points activeResumeHref to an existing PDF in public/", () => {
     expect(activeResumeHref.startsWith("/")).toBe(true)
     expect(activeResumeHref.endsWith(".pdf")).toBe(true)
+
+    const publicPdfPath = path.resolve(
+      import.meta.dirname,
+      "../../portfolio-frontend/public",
+      activeResumeHref.slice(1),
+    )
+    expect(fs.existsSync(publicPdfPath)).toBe(true)
   })
 
-  it("selects work experience matching the active resume variant", () => {
-    expect(experience).toEqual(experienceByVariant[ACTIVE_RESUME_VARIANT])
-    expect(primaryExperience.length).toBeGreaterThan(0)
-    expect(secondaryExperience.length).toBeGreaterThan(0)
+  it("defines complete work experience entries matching the resume", () => {
+    expect(experience).toHaveLength(3)
+    expect(experience.map((item) => item.role)).toEqual([
+      "Volunteer Software Development Engineer in Test (SDET)",
+      "Volunteer Production Staff",
+      "Bookkeeper",
+    ])
 
-    for (const item of [...primaryExperience, ...secondaryExperience]) {
+    for (const item of experience) {
       expect(item.dates.trim().length).toBeGreaterThan(0)
       expect(item.role.trim().length).toBeGreaterThan(0)
       expect(item.company.trim().length).toBeGreaterThan(0)
+      expect(item.bullets?.length).toBeGreaterThan(0)
       expect(item.tags.length).toBeGreaterThan(0)
     }
   })
