@@ -282,6 +282,35 @@ export default function CaseStudyDrawer({
               </div>
             </div>
 
+            {caseStudy.team && caseStudy.team.length > 0 && (
+              <div className="mt-[16px] rounded-[20px] border border-line bg-[rgba(251,248,241,0.78)] px-[20px] py-[18px]">
+                <span className="text-[0.66rem] font-semibold tracking-[0.14em] text-muted uppercase">
+                  Team · Group AM-03
+                </span>
+                <ul className="m-0 mt-[10px] grid list-none grid-cols-2 gap-x-[16px] gap-y-[8px] p-0 max-mobile:grid-cols-1">
+                  {caseStudy.team.map((member) => (
+                    <li
+                      key={member.name}
+                      className="text-[0.86rem] leading-[1.4] text-ink"
+                    >
+                      <strong className="font-semibold">{member.name}</strong>
+                      <span className="text-muted"> — {member.role}</span>
+                    </li>
+                  ))}
+                </ul>
+                {caseStudy.advisor && (
+                  <p className="m-0 mt-[12px] border-t border-line pt-[10px] text-[0.86rem] leading-[1.4] text-ink">
+                    <span className="text-[0.66rem] font-semibold tracking-[0.14em] text-muted uppercase">
+                      {caseStudy.advisor.role}
+                    </span>{" "}
+                    <strong className="font-semibold">
+                      {caseStudy.advisor.name}
+                    </strong>
+                  </p>
+                )}
+              </div>
+            )}
+
             <div className="mt-[20px] flex flex-wrap items-center gap-[10px]">
               {liveDemoUrl && (
                 <a

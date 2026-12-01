@@ -37,6 +37,15 @@ export const engineeringFeaturedProjects: FeaturedProject[] = [
     accent: "wine",
     caseStudy: {
       track: "engineering",
+      team: [
+        { name: "Jennylyn Amplogio", role: "CEO" },
+        { name: "Mac Elroy Badar", role: "COO" },
+        { name: "Adriaan Dimate", role: "CTO" },
+        { name: "Chrysler Ivan Cacpal", role: "CFO" },
+        { name: "John Christian Boluntate", role: "CMO" },
+        { name: "Vincent Theodore Batallones", role: "Head of Design" },
+      ],
+      advisor: { name: "Michael John S. Rivera, MBAn", role: "Professor" },
       subtitle:
         '"Zip your pick. We make it quick." — Designing an intelligent local gifting and scheduled COD delivery platform for Olongapo City, from a 3-module academic capstone to a Next.js, FastAPI, and PostgreSQL-only production architecture.',
       role: "CTO & Lead Systems Architect (AM-03)",

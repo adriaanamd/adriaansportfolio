@@ -38,8 +38,18 @@ export type CaseStudySection = {
   gallery?: CaseStudyMedia[]
 }
 
+export type CaseStudyCredit = {
+  name: string
+
+  role: string
+}
+
 export type CaseStudy = {
   track: "qa" | "engineering"
+
+  team?: CaseStudyCredit[]
+
+  advisor?: CaseStudyCredit
 
   subtitle: string
 
