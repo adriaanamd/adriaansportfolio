@@ -816,7 +816,7 @@ export const significantArchiveProjects: ArchiveProject[] = [
 
       role: "Solo Software Developer",
 
-      context: "CS Practicum 1 · July 2025 – December 2026",
+      context: "CS Practicum 1 · July - August 2025",
 
       focus:
         "Full-Stack Foundations · Three Architectures · Legacy Modernization",
