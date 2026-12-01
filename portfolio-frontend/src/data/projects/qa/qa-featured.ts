@@ -17,7 +17,7 @@ export const qaFeaturedProjects: FeaturedProject[] = [
     eyebrow: "QA case study · Marketplace application",
 
     description:
-      "A flea marketplace application designed for students of institutions. This one's specifically done for a final project in 2025's Software Engineering 1 and 2. Rebuilt with a better architecture and a CBF recommendation algorithm, with heavy use of tests to preserve old application behavior.",
+      "A flea marketplace application designed for students of institutions. Originally built as a Software Engineering 1 and 2 project (final defense on December 9, 2025), then rebuilt in November 2026 with a better architecture and a CBF recommendation algorithm, with heavy use of tests to preserve old application behavior.",
 
     tags: [
       "Vitest",
@@ -73,7 +73,7 @@ export const qaFeaturedProjects: FeaturedProject[] = [
 
       role: "QA Lead & Full-Stack Engineer",
 
-      context: "Software Engineering 1 & 2 Rebuild (CamFlea-SE2)",
+      context: "SE1–SE2 Project (Defended Dec 9, 2025) → Nov 2026 Rebuild",
 
       focus: "5-Layer Vitest Suite · RLS Security · CBF Regression",
 
@@ -96,7 +96,7 @@ export const qaFeaturedProjects: FeaturedProject[] = [
           value: "CBF + Parity",
 
           label:
-            "Strict TDD compatibility contract preserving all legacy SE1 marketplace flows",
+            "Strict TDD compatibility contract preserving all legacy SE1–SE2 marketplace flows",
         },
       ],
 
@@ -107,7 +107,7 @@ export const qaFeaturedProjects: FeaturedProject[] = [
           title:
             "Rebuilding a monolithic student marketplace without breaking legacy contracts",
 
-          body: "In Software Engineering 2, CamFlea was rebuilt from its legacy SE1 codebase (camflea-legacy) into a modular TanStack Start + Supabase architecture with a Content-Based Filtering (CBF) recommendation engine. Furthermore, a security audit uncovered 36+ direct supabase.from() calls across 15 frontend files—exposing table schemas and risking Row-Level Security (RLS) bypasses.",
+          body: "Originally completed for Software Engineering 1 & 2 with its final defense on December 9, 2025, CamFlea was rebuilt in November 2026 from its legacy codebase (camflea-legacy) into a modular TanStack Start + Supabase architecture with a Content-Based Filtering (CBF) recommendation engine. Furthermore, a security audit uncovered 36+ direct supabase.from() calls across 15 frontend files—exposing table schemas and risking Row-Level Security (RLS) bypasses.",
         },
 
         {
@@ -150,7 +150,7 @@ export const qaFeaturedProjects: FeaturedProject[] = [
           title:
             "A hardened campus marketplace with provable parity and security boundaries",
 
-          body: "By treating legacy behavior as an executable test contract and enforcing strict TDD on every vertical slice, the SE2 rebuild shipped with clean domain separation, verified CBF discovery, and database-enforced authorization.",
+          body: "By treating legacy behavior as an executable test contract and enforcing strict TDD on every vertical slice, the November 2026 rebuild shipped with clean domain separation, verified CBF discovery, and database-enforced authorization.",
         },
       ],
 
