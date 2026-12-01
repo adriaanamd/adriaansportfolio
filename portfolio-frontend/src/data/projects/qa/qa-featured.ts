@@ -41,13 +41,15 @@ export const qaFeaturedProjects: FeaturedProject[] = [
 
     linkLabel: "New repository",
 
-    liveDemo: "https://camflea-newer2.vercel.app/",
+    liveDemo: "https://camflea-main.vercel.app/",
 
-    liveLabel: "Old site",
-
-    liveStatusNote: "New site: upcoming",
+    liveLabel: "Live site",
 
     extraLinks: [
+      {
+        label: "Old site",
+        url: "https://camflea-newer2.vercel.app/",
+      },
       {
         label: "Old repository",
         url: "https://github.com/adriaanamd/camflea-new",

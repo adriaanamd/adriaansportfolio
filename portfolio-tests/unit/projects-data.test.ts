@@ -40,13 +40,17 @@ describe("portfolio project data integrity", () => {
     expect(camflea?.linkLabel).toBe("New repository")
     expect(camflea?.extraLinks).toEqual([
       {
+        label: "Old site",
+        url: "https://camflea-newer2.vercel.app/",
+      },
+      {
         label: "Old repository",
         url: "https://github.com/adriaanamd/camflea-new",
       },
     ])
-    expect(camflea?.liveDemo).toBe("https://camflea-newer2.vercel.app/")
-    expect(camflea?.liveLabel).toBe("Old site")
-    expect(camflea?.liveStatusNote).toBe("New site: upcoming")
+    expect(camflea?.liveDemo).toBe("https://camflea-main.vercel.app/")
+    expect(camflea?.liveLabel).toBe("Live site")
+    expect(camflea?.liveStatusNote).toBeUndefined()
 
     const zippo = engineeringFeaturedProjects.find(
       (project) => project.slug === "zippo",
