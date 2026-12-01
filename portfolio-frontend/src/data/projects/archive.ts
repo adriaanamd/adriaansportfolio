@@ -13,6 +13,8 @@ import {
 
 import myLightDrugstoreImage from "../../project-assets/archive/mylightdrugstore-qa.png"
 
+import practicumVlogsiteImage from "../../project-assets/archive/practicum-vlogsite.jpg"
+
 import snapBoothImage from "../../project-assets/archive/snapbooth.png"
 
 import tahananImage from "../../project-assets/archive/tahanan.png"
@@ -745,5 +747,180 @@ export const significantArchiveProjects: ArchiveProject[] = [
     repoUrl: "https://github.com/adriaanamd/tahanan",
 
     liveUrl: "https://tahanan-drab.vercel.app/",
+  },
+
+  {
+    slug: "practicum-vlogsite",
+
+    title: "CSP131 Practicum Vlogsite",
+
+    image: practicumVlogsiteImage,
+
+    eyebrow: "Where It All Began · Full-Stack Web Application",
+
+    role: "Solo Software Developer",
+
+    description:
+      "A full-stack blogging and content management platform built to document my CS Practicum 1 experience. My first independently developed application, rebuilt across three architectures: vanilla JavaScript, React, and Next.js.",
+
+    highlights: [
+      "Built a custom CMS with an admin dashboard, YouTube and cover-image embeds, post reactions, comments with moderation, activity logging, and visitor analytics.",
+
+      "Modernized it twice: vanilla JS with Express in July 2025, React with Supabase and Row Level Security in March 2026, then server-rendered Next.js in December 2026.",
+
+      "Added Vitest, React Testing Library, and Playwright coverage during the modernization, while preserving the original practicum content across all three stacks.",
+    ],
+
+    tags: [
+      "Next.js",
+
+      "React",
+
+      "TypeScript",
+
+      "Supabase",
+
+      "PostgreSQL",
+
+      "Tailwind CSS",
+
+      "Vitest",
+
+      "Playwright",
+    ],
+
+    accent: "sage",
+
+    repoUrl: "https://github.com/adriaanamd/ojtblogsitenew",
+
+    repoLabel: "Modernized source code",
+
+    liveUrl: "https://practicumoneblogsite.vercel.app/",
+
+    extraLinks: [
+      {
+        label: "Original source code",
+        url: "https://github.com/zionren/OJTblogsite",
+      },
+      {
+        label: "Original live site",
+        url: "https://oldpracticumoneblogsite.vercel.app/",
+      },
+    ],
+
+    caseStudy: {
+      track: "engineering",
+
+      subtitle:
+        "My first independently built application, evolved from vanilla JavaScript and Express into a React and Supabase system, then a server-rendered Next.js platform.",
+
+      role: "Solo Software Developer",
+
+      context: "CS Practicum 1 · July 2025 – December 2026",
+
+      focus:
+        "Full-Stack Foundations · Three Architectures · Legacy Modernization",
+
+      metrics: [
+        {
+          value: "3 Versions",
+
+          label:
+            "Vanilla JS and Express, React and Supabase, then Next.js with server-side rendering",
+        },
+
+        {
+          value: "RLS",
+
+          label:
+            "Supabase Row Level Security protecting administrative operations at the database level",
+        },
+
+        {
+          value: "Vitest + Playwright",
+
+          label:
+            "Unit, component, and end-to-end testing introduced during the modernization",
+        },
+      ],
+
+      sections: [
+        {
+          eyebrow: "01 · The Problem",
+
+          title:
+            "Video and a written report had no home for practicum experiences",
+
+          body: "CS Practicum 1 required video documentation and a written narrative report. Both met the requirement, but neither gave me a centralized, interactive place for entries, multimedia, and reflections. I wanted an independently managed platform with a readable public experience, administrative control, and visitor engagement.",
+        },
+
+        {
+          eyebrow: "02 · The Solution",
+
+          title: "A custom CMS instead of an off-the-shelf blogging platform",
+
+          body: "I built the platform myself to get hands-on experience in frontend, backend, database, authentication, and production deployment.",
+
+          bullets: [
+            "Content management: create, edit, publish, pin, and organize entries, with search and pagination for readers.",
+
+            "Multimedia: embedded YouTube videos, cover images, and formatted written content.",
+
+            "Engagement and analytics: reactions, comments with moderation, page views, video playback, and content performance.",
+
+            "Administration: a dashboard, activity logging, and authenticated access backed by database-level authorization.",
+
+            "Responsive design with light and dark themes across desktop and mobile.",
+          ],
+        },
+
+        {
+          eyebrow: "03 · Architectural Evolution",
+
+          title:
+            "Three major iterations, each reflecting where I was as an engineer",
+
+          body: "Each version kept the practicum content and existing features while replacing the underlying architecture:",
+
+          bullets: [
+            "Version 1 (July 2025): HTML, CSS, and JavaScript with a Node.js, Express, and PostgreSQL backend, JWT authentication, and Chart.js analytics.",
+
+            "Version 2 (March 2026): React, TypeScript, and Vite with Supabase replacing the Express backend, adding reusable UI components, Row Level Security, and automated testing.",
+
+            "Version 3 (December 2026): migration to a unified Next.js full-stack architecture with server-side rendering, framework-native routing, server-side data management, and a clearer client and server split.",
+          ],
+        },
+
+        {
+          eyebrow: "04 · Engineering Challenges",
+
+          title:
+            "Integration, production parity, security, and backward compatibility",
+
+          body: "Building the first version taught me where local development and production diverge, and later versions taught me how to modernize without losing history:",
+
+          bullets: [
+            "Full-stack integration: connecting the interface, backend services, authentication, and persistent storage for the first time.",
+
+            "Production deployment: resolving routing, environment configuration, cross-origin requests, and authentication initialization issues.",
+
+            "Security: moving from basic protection to improved authentication, input validation, database-level authorization, and vulnerability remediation.",
+
+            "Backward compatibility: preserving the original practicum posts and features while swapping the underlying stack.",
+          ],
+        },
+
+        {
+          eyebrow: "05 · Quality Assurance",
+
+          title: "My later QA experience, applied to my earliest project",
+
+          body: "The later versions use Vitest and React Testing Library for unit and component tests, Playwright for end-to-end checks of administrative and public features, security vulnerability assessment, and regression testing during the architecture migrations.",
+        },
+      ],
+
+      takeaway:
+        "It is not my most complex or accomplished system. It is the project that started everything, and revisiting it let me measure how far my engineering has come.",
+    },
   },
 ]
