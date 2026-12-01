@@ -2,7 +2,11 @@ import { useEffect, useRef, useState } from "react"
 
 import { createPortal } from "react-dom"
 
-import type { CaseStudyProject, ProjectAccent } from "../data/projects/types"
+import type {
+  CaseStudyCredit,
+  CaseStudyProject,
+  ProjectAccent,
+} from "../data/projects/types"
 
 import {
   accentGradientMap,
@@ -34,6 +38,24 @@ const takeawayAccentMap: Record<ProjectAccent, string> = {
   sage: "bg-sage-soft text-sage-dark",
 
   sand: "bg-sand-soft text-[#6e4924]",
+}
+
+function CreditName({ credit }: { credit: CaseStudyCredit }) {
+  if (credit.url) {
+    return (
+      <a
+        href={credit.url}
+        target="_blank"
+        rel="noreferrer"
+        className="inline-flex items-center gap-[5px] font-semibold text-wine underline decoration-[rgba(122,38,56,0.35)] decoration-[1px] underline-offset-[3px] transition-colors duration-180 ease-out hover:text-wine-dark hover:decoration-wine-dark"
+      >
+        {credit.name}
+        <ExternalIcon />
+      </a>
+    )
+  }
+
+  return <strong className="font-semibold">{credit.name}</strong>
 }
 
 export default function CaseStudyDrawer({
@@ -297,7 +319,7 @@ export default function CaseStudyDrawer({
                       key={member.name}
                       className="text-[0.86rem] leading-[1.4] text-ink"
                     >
-                      <strong className="font-semibold">{member.name}</strong>
+                      <CreditName credit={member} />
                       <span className="text-muted"> — {member.role}</span>
                     </li>
                   ))}
@@ -307,9 +329,7 @@ export default function CaseStudyDrawer({
                     <span className="text-[0.66rem] font-semibold tracking-[0.14em] text-muted uppercase">
                       {caseStudy.advisor.role}
                     </span>{" "}
-                    <strong className="font-semibold">
-                      {caseStudy.advisor.name}
-                    </strong>
+                    <CreditName credit={caseStudy.advisor} />
                   </p>
                 )}
               </div>
@@ -326,7 +346,7 @@ export default function CaseStudyDrawer({
                       key={examiner.name}
                       className="text-[0.86rem] leading-[1.4] text-ink"
                     >
-                      <strong className="font-semibold">{examiner.name}</strong>
+                      <CreditName credit={examiner} />
                       <span className="text-muted"> — {examiner.role}</span>
                     </li>
                   ))}

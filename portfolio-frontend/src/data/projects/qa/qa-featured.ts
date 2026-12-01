@@ -61,6 +61,13 @@ export const qaFeaturedProjects: FeaturedProject[] = [
     caseStudy: {
       track: "qa",
 
+      teamLabel: "Team · Project CamFlea",
+
+      team: [
+        { name: "Adriaan Dimate", role: "Full-Stack Engineer" },
+        { name: "James Lawrence Dela Cruz", role: "Full-Stack Engineer" },
+      ],
+
       subtitle:
         "Enforcing legacy behavioral parity, zero direct frontend DB queries, and CBF recommendation accuracy across a 5-layer test architecture.",
 
@@ -305,7 +312,7 @@ export const qaFeaturedProjects: FeaturedProject[] = [
     eyebrow: "QA & refactor case study · Library system",
 
     description:
-      "A full-scale refactor and QA overhaul of a legacy 2009-style procedural PHP school library system, built in collaboration with a friend—modernized into a framework-free PHP 8.5 modular monolith and vanilla ES-module frontend guarded by PHPUnit, PHPStan Level 9, and Node contract tests.",
+      "A full-scale refactor and QA overhaul of a legacy 2009-style procedural PHP school library system, built in collaboration with Jenina Margaret Vargas—modernized into a framework-free PHP 8.5 modular monolith and vanilla ES-module frontend guarded by PHPUnit, PHPStan Level 9, and Node contract tests.",
 
     tags: [
       "PHPUnit",
@@ -332,12 +339,23 @@ export const qaFeaturedProjects: FeaturedProject[] = [
     caseStudy: {
       track: "qa",
 
+      teamLabel: "Team · Project Scan2Borrow",
+
+      team: [
+        { name: "Adriaan Dimate", role: "Full-Stack Engineer" },
+        {
+          name: "Jenina Margaret Vargas",
+          role: "Full-Stack Engineer",
+          url: "https://jenina-portfolio.netlify.app/",
+        },
+      ],
+
       subtitle:
         "Refactoring a 2009-style procedural PHP library system into a framework-free PHP 8.5.12+ modular monolith and feature-owned ES-module frontend under strict automated QA.",
 
       role: "QA Architect & Co-Refactoring Engineer",
 
-      context: "School Library System · Collab with a Friend",
+      context: "School Library System · Collab with Jenina Margaret Vargas",
 
       focus:
         "Legacy 2009 Refactor · 139 PHPUnit + 54 Node Suites · PHPStan Level 9",
@@ -372,7 +390,7 @@ export const qaFeaturedProjects: FeaturedProject[] = [
           title:
             "Untangling a 2009-style procedural PHP library codebase built with a collaborator",
 
-          body: "Developed in collaboration with a friend for a school library, Project Scan2Borrow began as 72 files (11,008 lines) of classic 2009-style procedural root PHP scripts—mixed HTML/SQL entry points like adboard.php, adstud.php, books_api.php, guest_*.php, and a 1,024-line includes/functions.php—paired with duplicate frontend trees. Executing a full-scale refactor in place risked breaking active library circulation, physical barcode scanning, and existing MySQL data.",
+          body: "Developed in collaboration with Jenina Margaret Vargas for a school library, Project Scan2Borrow began as 72 files (11,008 lines) of classic 2009-style procedural root PHP scripts—mixed HTML/SQL entry points like adboard.php, adstud.php, books_api.php, guest_*.php, and a 1,024-line includes/functions.php—paired with duplicate frontend trees. Executing a full-scale refactor in place risked breaking active library circulation, physical barcode scanning, and existing MySQL data.",
         },
 
         {

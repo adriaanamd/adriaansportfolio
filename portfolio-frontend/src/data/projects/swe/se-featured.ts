@@ -29,7 +29,7 @@ export const engineeringFeaturedProjects: FeaturedProject[] = [
       "Tailwind CSS",
       "Docker",
     ],
-    link: "https://github.com/Thalanas110/zippo",
+    link: "https://github.com/adriaanamd/zippo",
     linkLabel: "New repository",
     liveDemo: "https://zippo-ecru.vercel.app/",
     liveLabel: "Live site",

@@ -51,12 +51,36 @@ describe("portfolio project data integrity", () => {
     expect(camflea?.liveDemo).toBe("https://camflea-main.vercel.app/")
     expect(camflea?.liveLabel).toBe("Live site")
     expect(camflea?.liveStatusNote).toBeUndefined()
+    expect(camflea?.caseStudy.teamLabel).toBe("Team · Project CamFlea")
+    expect(camflea?.caseStudy.team).toEqual([
+      { name: "Adriaan Dimate", role: "Full-Stack Engineer" },
+      { name: "James Lawrence Dela Cruz", role: "Full-Stack Engineer" },
+    ])
+
+    const scan2borrow = qaFeaturedProjects.find(
+      (project) => project.slug === "scan2borrow-qa",
+    )
+    expect(scan2borrow).toBeDefined()
+    expect(scan2borrow?.caseStudy.teamLabel).toBe("Team · Project Scan2Borrow")
+    expect(scan2borrow?.caseStudy.team).toEqual([
+      { name: "Adriaan Dimate", role: "Full-Stack Engineer" },
+      {
+        name: "Jenina Margaret Vargas",
+        role: "Full-Stack Engineer",
+        url: "https://jenina-portfolio.netlify.app/",
+      },
+    ])
+
+    const shekinah = qaFeaturedProjects.find(
+      (project) => project.slug === "shekinah-qa",
+    )
+    expect(shekinah?.caseStudy.team).toBeUndefined()
 
     const zippo = engineeringFeaturedProjects.find(
       (project) => project.slug === "zippo",
     )
     expect(zippo).toBeDefined()
-    expect(zippo?.link).toBe("https://github.com/Thalanas110/zippo")
+    expect(zippo?.link).toBe("https://github.com/adriaanamd/zippo")
     expect(zippo?.linkLabel).toBe("New repository")
     expect(zippo?.extraLinks).toEqual([
       {
@@ -105,6 +129,17 @@ describe("portfolio project data integrity", () => {
       expect(project.caseStudy.metrics.length).toBeGreaterThan(0)
       expect(project.caseStudy.sections.length).toBeGreaterThan(0)
       expect(project.caseStudy.takeaway.trim().length).toBeGreaterThan(0)
+
+      const credits = [
+        ...(project.caseStudy.team ?? []),
+        ...(project.caseStudy.advisor ? [project.caseStudy.advisor] : []),
+        ...(project.caseStudy.panel ?? []),
+      ]
+      for (const credit of credits) {
+        expect(credit.name.trim().length).toBeGreaterThan(0)
+        expect(credit.role.trim().length).toBeGreaterThan(0)
+        if (credit.url) assertValidHttpUrl(credit.url)
+      }
     }
   })
 

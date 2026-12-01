@@ -42,6 +42,8 @@ export type CaseStudyCredit = {
   name: string
 
   role: string
+
+  url?: string
 }
 
 export type CaseStudy = {
