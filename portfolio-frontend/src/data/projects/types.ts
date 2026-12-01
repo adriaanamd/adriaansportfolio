@@ -49,7 +49,11 @@ export type CaseStudy = {
 
   team?: CaseStudyCredit[]
 
+  teamLabel?: string
+
   advisor?: CaseStudyCredit
+
+  panel?: CaseStudyCredit[]
 
   subtitle: string
 

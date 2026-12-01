@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 
 import type { CaseStudyProject, ProjectAccent } from "../data/projects/types"
+
 import {
   accentGradientMap,
   accentPillMap,
@@ -18,6 +19,7 @@ import {
   tagList,
   tagPill,
 } from "../styles/ui"
+
 import ArrowIcon from "./ArrowIcon"
 
 import CodebaseLinks from "./CodebaseLinks"
@@ -28,7 +30,9 @@ import ImageLightbox, { type LightboxImage } from "./ImageLightbox"
 
 const takeawayAccentMap: Record<ProjectAccent, string> = {
   wine: "bg-wine-soft text-wine",
+
   sage: "bg-sage-soft text-sage-dark",
+
   sand: "bg-sand-soft text-[#6e4924]",
 }
 
@@ -285,7 +289,7 @@ export default function CaseStudyDrawer({
             {caseStudy.team && caseStudy.team.length > 0 && (
               <div className="mt-[16px] rounded-[20px] border border-line bg-[rgba(251,248,241,0.78)] px-[20px] py-[18px]">
                 <span className="text-[0.66rem] font-semibold tracking-[0.14em] text-muted uppercase">
-                  Team · Group AM-03
+                  {caseStudy.teamLabel ?? "Team · Group AM-03"}
                 </span>
                 <ul className="m-0 mt-[10px] grid list-none grid-cols-2 gap-x-[16px] gap-y-[8px] p-0 max-mobile:grid-cols-1">
                   {caseStudy.team.map((member) => (
@@ -308,6 +312,25 @@ export default function CaseStudyDrawer({
                     </strong>
                   </p>
                 )}
+              </div>
+            )}
+
+            {caseStudy.panel && caseStudy.panel.length > 0 && (
+              <div className="mt-[16px] rounded-[20px] border border-line bg-[rgba(251,248,241,0.78)] px-[20px] py-[18px]">
+                <span className="text-[0.66rem] font-semibold tracking-[0.14em] text-muted uppercase">
+                  Panel of Examiners
+                </span>
+                <ul className="m-0 mt-[10px] grid list-none grid-cols-2 gap-x-[16px] gap-y-[8px] p-0 max-mobile:grid-cols-1">
+                  {caseStudy.panel.map((examiner) => (
+                    <li
+                      key={examiner.name}
+                      className="text-[0.86rem] leading-[1.4] text-ink"
+                    >
+                      <strong className="font-semibold">{examiner.name}</strong>
+                      <span className="text-muted"> — {examiner.role}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             )}
 
@@ -360,20 +383,29 @@ export default function CaseStudyDrawer({
             onClick={() =>
               setLightboxImage({
                 src: project.image,
+
                 alt: `${project.title} screenshot`,
+
                 title: project.title,
+
                 eyebrow: project.eyebrow,
+
                 accent: project.accent,
               })
             }
             onKeyDown={(event) => {
               if (event.key === "Enter" || event.key === " ") {
                 event.preventDefault()
+
                 setLightboxImage({
                   src: project.image,
+
                   alt: `${project.title} screenshot`,
+
                   title: project.title,
+
                   eyebrow: project.eyebrow,
+
                   accent: project.accent,
                 })
               }
@@ -439,10 +471,15 @@ export default function CaseStudyDrawer({
                       onClick={() =>
                         setLightboxImage({
                           src: section.image!,
+
                           alt: section.imageAlt ?? section.title,
+
                           title: section.title,
+
                           eyebrow: section.eyebrow,
+
                           caption: section.imageCaption,
+
                           accent: project.accent,
                         })
                       }
@@ -477,10 +514,15 @@ export default function CaseStudyDrawer({
                           onClick={() =>
                             setLightboxImage({
                               src: item.src,
+
                               alt: item.alt,
+
                               title: section.title,
+
                               eyebrow: section.eyebrow,
+
                               caption: item.caption,
+
                               accent: project.accent,
                             })
                           }

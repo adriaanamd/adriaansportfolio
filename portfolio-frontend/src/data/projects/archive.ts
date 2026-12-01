@@ -4,6 +4,13 @@ import inkwellImage from "../../project-assets/archive/inkwell.png"
 
 import meatLensImage from "../../project-assets/qa/meatlens-qa.png"
 
+import {
+  meatLensAdvisor,
+  meatLensPanel,
+  meatLensTeam,
+  meatLensTeamLabel,
+} from "./meatlens-credits"
+
 import myLightDrugstoreImage from "../../project-assets/archive/mylightdrugstore-qa.png"
 
 import snapBoothImage from "../../project-assets/archive/snapbooth.png"
@@ -202,6 +209,14 @@ export const significantArchiveProjects: ArchiveProject[] = [
 
     caseStudy: {
       track: "qa",
+
+      team: meatLensTeam,
+
+      teamLabel: meatLensTeamLabel,
+
+      advisor: meatLensAdvisor,
+
+      panel: meatLensPanel,
 
       subtitle:
         "Validating a 5-tier pork freshness CNN, pre-scan DTI compliance gates, and 4-sharded Playwright + Android CI pipelines.",

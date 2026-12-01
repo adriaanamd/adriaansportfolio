@@ -2,6 +2,12 @@ import type { FeaturedProject } from "../types"
 import zippoImage from "../../../project-assets/archive/zippo.jpg"
 import mathVentureImage from "../../../project-assets/swe/mathventure-swe.png"
 import meatLensImage from "../../../project-assets/swe/meatlens-swe.png"
+import {
+  meatLensAdvisor,
+  meatLensPanel,
+  meatLensTeam,
+  meatLensTeamLabel,
+} from "../meatlens-credits"
 
 export const engineeringFeaturedProjects: FeaturedProject[] = [
   {
@@ -155,6 +161,10 @@ export const engineeringFeaturedProjects: FeaturedProject[] = [
     accent: "sage",
     caseStudy: {
       track: "engineering",
+      team: meatLensTeam,
+      teamLabel: meatLensTeamLabel,
+      advisor: meatLensAdvisor,
+      panel: meatLensPanel,
       subtitle:
         "CNN-based pork meat freshness classification and decision-support system for the Ikot Palengke program in Olongapo wet markets.",
       role: "Project Leader & Lead Software Engineer",
