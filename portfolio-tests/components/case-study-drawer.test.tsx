@@ -48,4 +48,26 @@ describe("CaseStudyDrawer", () => {
     expect(jeninaLink).toHaveAttribute("target", "_blank")
     expect(jeninaLink).toHaveAttribute("rel", "noreferrer")
   })
+
+  it("renders paperStatusNote without a Research paper link when paperLink is omitted", () => {
+    const project = makeFeaturedProject({
+      slug: "meatlens-swe",
+      title: "Project MeatLens",
+      paperStatusNote: "Research paper: coming soon",
+    })
+
+    render(
+      <CaseStudyDrawer
+        project={project}
+        allProjects={[project]}
+        onSelectProject={vi.fn()}
+        onClose={vi.fn()}
+      />,
+    )
+
+    expect(screen.getByText("Research paper: coming soon")).toBeInTheDocument()
+    expect(
+      screen.queryByRole("link", { name: /Research paper/i }),
+    ).not.toBeInTheDocument()
+  })
 })

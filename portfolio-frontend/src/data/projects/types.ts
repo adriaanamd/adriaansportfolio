@@ -97,6 +97,8 @@ export type FeaturedProject = {
 
   paperLink?: string
 
+  paperStatusNote?: string
+
   extraLinks?: ProjectLink[]
 
   accent: ProjectAccent
@@ -134,6 +136,8 @@ export type ArchiveProject = {
   liveStatusNote?: string
 
   paperLink?: string
+
+  paperStatusNote?: string
 
   extraLinks?: ProjectLink[]
 

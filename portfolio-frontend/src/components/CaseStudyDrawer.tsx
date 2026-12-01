@@ -175,6 +175,8 @@ export default function CaseStudyDrawer({
 
   const liveStatusNote = project.liveStatusNote
 
+  const paperStatusNote = project.paperStatusNote
+
   const projectUrl = isFeatured ? project.link : project.repoUrl
 
   const projectLinkLabel = isFeatured ? project.linkLabel : project.repoLabel
@@ -387,11 +389,16 @@ export default function CaseStudyDrawer({
                 extraLinks={project.extraLinks}
                 variant="drawer"
               />
-              {liveStatusNote && (
-                <span className="inline-flex items-center rounded-full border border-line bg-[rgba(251,248,241,0.85)] px-[14px] py-[8px] text-[0.78rem] font-medium text-muted">
-                  {liveStatusNote}
-                </span>
-              )}
+              {[liveStatusNote, paperStatusNote]
+                .filter((note): note is string => Boolean(note))
+                .map((note) => (
+                  <span
+                    key={note}
+                    className="inline-flex items-center rounded-full border border-line bg-[rgba(251,248,241,0.85)] px-[14px] py-[8px] text-[0.78rem] font-medium text-muted"
+                  >
+                    {note}
+                  </span>
+                ))}
             </div>
           </div>
 

@@ -196,7 +196,7 @@ export const significantArchiveProjects: ArchiveProject[] = [
 
     liveUrl: "https://meatlensv2.netlify.app",
 
-    paperLink: "/meatlens-research-paper.pdf",
+    paperStatusNote: "Research paper: coming soon",
 
     extraLinks: [
       {
@@ -670,31 +670,43 @@ export const significantArchiveProjects: ArchiveProject[] = [
 
     image: snapBoothImage,
 
-    eyebrow: "Real-Time WebSockets · Cross-Browser Camera QA",
+    eyebrow: "Real-Time WebSockets & AR · Collaborative Photo Booth",
 
     role: "Full-Stack Engineering & Release QA",
 
     description:
-      "A real-time collaborative web photobooth pairing a React and MediaPipe Vision frontend with an Express 5 and WebSocket backend so couples and friends can capture synchronized photo strips together.",
+      "A real-time collaborative web photo booth built in collaboration with Annah Claire M. Bongabong—combining WebSockets, REST APIs, synchronized capture, and client-side Augmented Reality facial landmark overlays so remote users can create shared photo strips together. Initially built as a personal project and later used as an academic output for Augmented and Virtual Reality.",
 
     highlights: [
-      "Synchronized room phases, countdown timers, live camera capture, and accessory state across connected clients over WebSockets.",
+      "Synchronized room phases, countdown timers, live camera capture, and accessory state across geographically separated clients over WebSockets and REST APIs.",
 
-      "Engineered face-tracked accessory overlays with MediaPipe Tasks Vision and custom downloadable strip layouts.",
+      "Engineered client-side facial landmark tracking and virtual accessory overlays with MediaPipe Tasks Vision and WebRTC Media Capture API, plus filters and custom downloadable photostrip layouts.",
 
-      "Backed by 17 automated frontend and backend contract test suites validating room stores, capture pipelines, and mobile layout parity.",
+      "Backed by 17 automated frontend and backend contract test suites validating room stores, capture pipelines, session isolation, and responsive mobile-to-desktop parity.",
     ],
 
     tags: [
+      "React",
+
       "TypeScript",
 
-      "React",
+      "TanStack Start",
+
+      "Node.js",
+
+      "Express 5",
 
       "WebSockets",
 
+      "REST API",
+
+      "WebRTC Media Capture API",
+
       "MediaPipe Vision",
 
-      "Express 5",
+      "Augmented Reality",
+
+      "Netlify",
 
       "Contract Testing",
     ],
@@ -704,6 +716,131 @@ export const significantArchiveProjects: ArchiveProject[] = [
     repoUrl: "https://github.com/adriaanamd/snapbooth",
 
     liveUrl: "https://snapbooth-main.netlify.app/",
+
+    caseStudy: {
+      track: "engineering",
+
+      teamLabel: "Team · Project SnapBooth",
+
+      team: [
+        {
+          name: "Adriaan Dimate",
+          role: "Co-Creator & Full-Stack Engineer",
+        },
+        {
+          name: "Annah Claire M. Bongabong",
+          role: "Co-Creator & Full-Stack Engineer",
+          url: "https://annahportfolio.netlify.app/",
+        },
+      ],
+
+      subtitle:
+        "Real-Time Collaborative Photo Booth with Augmented Reality — enabling geographically separated users to capture synchronized photostrips and AR overlays together in the browser.",
+
+      role: "Full-Stack Engineering & Release QA",
+
+      context:
+        "Collab with Annah Claire M. Bongabong · Augmented & Virtual Reality Output",
+
+      focus: "Hybrid WebSockets + REST · Client-Side AR · Synchronized Capture",
+
+      metrics: [
+        {
+          value: "WebSockets + REST",
+
+          label:
+            "Hybrid communication architecture synchronizing room state and capture triggers across remote clients",
+        },
+
+        {
+          value: "Client AR",
+
+          label:
+            "Browser-side facial landmark tracking, virtual accessories, filters, and photostrip rendering",
+        },
+
+        {
+          value: "17 Suites",
+
+          label:
+            "Automated frontend and backend contract tests validating room isolation, capture flows, and layout parity",
+        },
+      ],
+
+      sections: [
+        {
+          eyebrow: "01 · Project Overview & Challenge",
+
+          title:
+            "Bringing shared photo booth sessions to geographically separated users",
+
+          body: "Traditional digital photo booth applications operate on a single device, limiting participation to people physically standing in the same place. Developed initially as a personal collaborative project with Annah Claire M. Bongabong and later utilized as an academic output for Augmented and Virtual Reality, SnapBooth tackles the challenge of letting remote users share a live browser session with synchronized state, isolated rooms, responsive camera interactions, and consistent image processing.",
+        },
+
+        {
+          eyebrow: "02 · Solution & Technical Architecture",
+
+          title:
+            "Hybrid WebSocket and REST coordination paired with client-side AR processing",
+
+          body: "SnapBooth pairs a React and TanStack Start frontend with a Node.js (Express 5) backend designed for low-latency session coordination and minimal server compute overhead:",
+
+          bullets: [
+            "Hybrid WebSocket + REST Communication: WebSockets drive continuous state synchronization—room phases, countdown timers, capture triggers, and accessory changes—while REST APIs handle conventional request-response operations.",
+
+            "Room-Based Session Isolation: A unique code-based room management system creates and isolates concurrent collaborative sessions so independent groups never interfere with one another.",
+
+            "Client-Side Camera & AR Pipeline: Camera capture via the WebRTC Media Capture API, facial landmark tracking via MediaPipe Vision, and image compositing all run in the browser to keep server computational overhead low.",
+          ],
+        },
+
+        {
+          eyebrow: "03 · Key Features",
+
+          title:
+            "Real-time collaboration, AR overlays, and custom photostrip composition",
+
+          body: "Every workflow was built so remote participants experience a cohesive, responsive booth across desktop and mobile browsers:",
+
+          bullets: [
+            "Real-Time Collaboration & Synchronized Capture: Coordinates live session state and timed shutter capture across connected clients so remote participants pose and shoot together.",
+
+            "Augmented Reality Overlays: Applies virtual accessories anchored to real-time facial landmark tracking directly over the live camera feed.",
+
+            "Image Processing & Photostrip Generation: Supports photographic filters, multi-frame image composition, and downloadable photostrip layouts across desktop and mobile viewports.",
+          ],
+        },
+
+        {
+          eyebrow: "04 · Engineering Challenges",
+
+          title:
+            "Taming network latency, browser camera quirks, and real-time AR responsiveness",
+
+          body: "Delivering synchronized camera and AR workflows inside standard web browsers required solving six intertwined engineering problems:",
+
+          bullets: [
+            "State consistency & latency-resilient capture: Keeping room state aligned across geographically separated clients and coordinating synchronized shutter triggers despite network latency.",
+
+            "Browser camera permissions & compatibility: Handling varying Media Capture API permission flows, aspect ratios, and camera constraints across desktop and mobile devices.",
+
+            "Stable AR tracking & frontend performance: Maintaining steady facial landmark tracking and accessory alignment while balancing real-time image processing with smooth UI responsiveness and strict concurrent session isolation.",
+          ],
+        },
+
+        {
+          eyebrow: "05 · Project Outcome",
+
+          title:
+            "Publicly deployed on Netlify and reusable as an AR camera foundation",
+
+          body: "Deployed live on Netlify and backed by 17 automated frontend and backend contract test suites, SnapBooth demonstrates the practical integration of real-time web communication, isolated collaborative sessions, browser-based image processing, and augmented reality—establishing a reusable technical foundation for future camera-based and AR applications.",
+        },
+      ],
+
+      takeaway:
+        "Combining hybrid WebSocket + REST coordination with client-side AR keeps remote photo booth sessions responsive, scalable, and personal—turning distance into a shared creative experience.",
+    },
   },
 
   {

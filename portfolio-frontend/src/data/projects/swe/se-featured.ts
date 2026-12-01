@@ -150,7 +150,7 @@ export const engineeringFeaturedProjects: FeaturedProject[] = [
     link: "https://github.com/MeatLens-Freshness-Inspector/meatlens-application",
     linkLabel: "Main application",
     liveDemo: "https://meatlensv2.netlify.app",
-    paperLink: "/meatlens-research-paper.pdf",
+    paperStatusNote: "Research paper: coming soon",
     extraLinks: [
       {
         label: "Main model training",

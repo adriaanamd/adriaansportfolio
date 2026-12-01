@@ -35,11 +35,12 @@ describe("ProjectCard", () => {
     ).toHaveAttribute("href", "https://example.com/paper.pdf")
   })
 
-  it("renders custom liveLabel and liveStatusNote when provided", () => {
+  it("renders custom liveLabel, liveStatusNote, and paperStatusNote when provided", () => {
     const project = makeFeaturedProject({
       liveDemo: "https://example.com/prototype",
       liveLabel: "Old site (prototype)",
       liveStatusNote: "New site: to follow",
+      paperStatusNote: "Research paper: coming soon",
     })
 
     render(
@@ -50,6 +51,10 @@ describe("ProjectCard", () => {
       screen.getByRole("link", { name: /Old site \(prototype\)/i }),
     ).toHaveAttribute("href", "https://example.com/prototype")
     expect(screen.getByText("New site: to follow")).toBeInTheDocument()
+    expect(screen.getByText("Research paper: coming soon")).toBeInTheDocument()
+    expect(
+      screen.queryByRole("link", { name: /Research paper/i }),
+    ).not.toBeInTheDocument()
   })
 
   it("triggers onOpenCaseStudy from title/button and onViewPicture from the visual preview", async () => {

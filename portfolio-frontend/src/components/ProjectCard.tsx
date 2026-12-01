@@ -101,11 +101,16 @@ export default function ProjectCard({
               variant="card"
               onOpenChange={setMenuOpen}
             />
-            {project.liveStatusNote && (
-              <span className="text-[0.76rem] font-medium text-muted">
-                {project.liveStatusNote}
-              </span>
-            )}
+            {[project.liveStatusNote, project.paperStatusNote]
+              .filter((note): note is string => Boolean(note))
+              .map((note) => (
+                <span
+                  key={note}
+                  className="text-[0.76rem] font-medium text-muted"
+                >
+                  {note}
+                </span>
+              ))}
           </div>
         </div>
       </div>

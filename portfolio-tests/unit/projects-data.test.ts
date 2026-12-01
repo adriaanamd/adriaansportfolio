@@ -95,6 +95,36 @@ describe("portfolio project data integrity", () => {
     expect(zippo?.liveDemo).toBe("https://zippo-ecru.vercel.app/")
     expect(zippo?.liveLabel).toBe("Live site")
     expect(zippo?.liveStatusNote).toBeUndefined()
+
+    const meatlensSwe = engineeringFeaturedProjects.find(
+      (project) => project.slug === "meatlens-swe",
+    )
+    expect(meatlensSwe?.paperLink).toBeUndefined()
+    expect(meatlensSwe?.paperStatusNote).toBe("Research paper: coming soon")
+
+    const meatlensQa = significantArchiveProjects.find(
+      (project) => project.slug === "meatlens-qa",
+    )
+    expect(meatlensQa?.paperLink).toBeUndefined()
+    expect(meatlensQa?.paperStatusNote).toBe("Research paper: coming soon")
+
+    const snapbooth = significantArchiveProjects.find(
+      (project) => project.slug === "snapbooth",
+    )
+    expect(snapbooth).toBeDefined()
+    expect(snapbooth?.caseStudy).toBeDefined()
+    expect(snapbooth?.caseStudy?.teamLabel).toBe("Team · Project SnapBooth")
+    expect(snapbooth?.caseStudy?.team).toEqual([
+      {
+        name: "Adriaan Dimate",
+        role: "Co-Creator & Full-Stack Engineer",
+      },
+      {
+        name: "Annah Claire M. Bongabong",
+        role: "Co-Creator & Full-Stack Engineer",
+        url: "https://annahportfolio.netlify.app/",
+      },
+    ])
   })
 
   it("maintains unique slugs across all featured and archive projects", () => {
@@ -158,6 +188,25 @@ describe("portfolio project data integrity", () => {
       for (const extra of project.extraLinks ?? []) {
         expect(extra.label.trim().length).toBeGreaterThan(0)
         assertValidHttpUrl(extra.url)
+      }
+
+      if (project.caseStudy) {
+        expect(["qa", "engineering"]).toContain(project.caseStudy.track)
+        expect(project.caseStudy.subtitle.trim().length).toBeGreaterThan(0)
+        expect(project.caseStudy.metrics.length).toBeGreaterThan(0)
+        expect(project.caseStudy.sections.length).toBeGreaterThan(0)
+        expect(project.caseStudy.takeaway.trim().length).toBeGreaterThan(0)
+
+        const credits = [
+          ...(project.caseStudy.team ?? []),
+          ...(project.caseStudy.advisor ? [project.caseStudy.advisor] : []),
+          ...(project.caseStudy.panel ?? []),
+        ]
+        for (const credit of credits) {
+          expect(credit.name.trim().length).toBeGreaterThan(0)
+          expect(credit.role.trim().length).toBeGreaterThan(0)
+          if (credit.url) assertValidHttpUrl(credit.url)
+        }
       }
     }
   })
