@@ -51,41 +51,68 @@ describe("resume and experience data", () => {
     }
   })
 
-  it("defines unique tech stack groups with valid icon URLs", () => {
-    const groupNames = stack.map((entry) => entry.group)
+  it("defines unique tech stack disciplines with non-empty subgroups and items", () => {
+    const ids = stack.map((entry) => entry.id)
+    const titles = stack.map((entry) => entry.title)
 
-    expect(new Set(groupNames).size).toBe(groupNames.length)
+    expect(new Set(ids).size).toBe(ids.length)
+    expect(new Set(titles).size).toBe(titles.length)
+    expect(titles).toEqual([
+      "Quality Engineering",
+      "Software Engineering",
+      "DevOps & Infrastructure",
+      "AI-Assisted Engineering",
+      "Broadcast & Production Technology",
+      "Design & Collaboration",
+    ])
 
-    for (const group of stack) {
-      expect(group.items.length).toBeGreaterThan(0)
+    const allItems: string[] = []
+    for (const discipline of stack) {
+      expect(discipline.id.trim().length).toBeGreaterThan(0)
+      expect(discipline.title.trim().length).toBeGreaterThan(0)
+      expect(discipline.subgroups.length).toBeGreaterThan(0)
 
-      for (const item of group.items) {
-        expect(item.name.trim().length).toBeGreaterThan(0)
-
-        const parsed = new URL(item.icon)
-
-        expect(parsed.protocol).toBe("https:")
+      for (const subgroup of discipline.subgroups) {
+        expect(subgroup.items.length).toBeGreaterThan(0)
+        for (const item of subgroup.items) {
+          expect(item.name.trim().length).toBeGreaterThan(0)
+          if (item.icon) {
+            const parsed = new URL(item.icon)
+            expect(parsed.protocol).toBe("https:")
+          } else {
+            expect(item.glyph).toBeTruthy()
+          }
+          allItems.push(item.name)
+        }
       }
     }
 
-    const frontend = stack.find((entry) => entry.group === "FRONTEND")
+    expect(allItems.some((item) => /manual testing/i.test(item))).toBe(false)
 
-    const backend = stack.find((entry) => entry.group === "BACKEND")
+    const quality = stack.find((entry) => entry.id === "quality-engineering")
+    expect(quality?.badge).toBe("Primary specialization")
 
-    expect(frontend?.items.some((item) => item.name === "Next.js")).toBe(true)
-
-    expect(frontend?.items.some((item) => item.name === "TanStack Start")).toBe(
-      true,
+    const software = stack.find((entry) => entry.id === "software-engineering")
+    expect(software?.subgroups.map((subgroup) => subgroup.label)).toEqual([
+      "Languages & frameworks",
+      "Data & persistence",
+    ])
+    expect(software?.subgroups[0]?.items.map((item) => item.name)).toEqual(
+      expect.arrayContaining(["Next.js", "TanStack Start", "FastAPI"]),
+    )
+    expect(software?.subgroups[0]?.items.map((item) => item.name)).not.toEqual(
+      expect.arrayContaining(["TanStack Query", "Angular"]),
     )
 
-    expect(frontend?.items.some((item) => item.name === "TanStack Query")).toBe(
-      false,
+    const designCollab = stack.find(
+      (entry) => entry.id === "design-collaboration",
     )
-
-    expect(frontend?.items.some((item) => item.name === "Angular")).toBe(false)
-
-    expect(backend?.items).toHaveLength(7)
-
-    expect(backend?.items.some((item) => item.name === "FastAPI")).toBe(true)
+    expect(designCollab?.subgroups[0]?.items.map((item) => item.name)).toEqual([
+      "Figma",
+      "Photoshop",
+      "GIMP",
+      "Trello",
+      "Jira",
+    ])
   })
 })
