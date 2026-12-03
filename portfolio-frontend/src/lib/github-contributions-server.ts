@@ -129,7 +129,7 @@ export async function handleGitHubContributionsRequest(
     const { data, cacheStatus } = await fetchGitHubContributions(year, deps)
     return jsonResponse(data, 200, {
       "Cache-Control":
-        "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400",
+        "public, max-age=300, s-maxage=86400, stale-while-revalidate=604800",
       "X-GitHub-Cache": cacheStatus,
     })
   } catch {

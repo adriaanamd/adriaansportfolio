@@ -44,7 +44,7 @@ describe("handleGitHubContributionsRequest", () => {
 
     expect(first.status).toBe(200)
     expect(first.headers.get("X-GitHub-Cache")).toBe("miss")
-    expect(first.headers.get("Cache-Control")).toContain("s-maxage=3600")
+    expect(first.headers.get("Cache-Control")).toContain("s-maxage=86400")
     const firstJson = await first.json()
     expect(firstJson.totalContributions).toBe(15)
     expect(firstJson.year).toBe(2026)
