@@ -5,7 +5,7 @@ import { stack } from "../../portfolio-frontend/src/data/stack/stack"
 import Stack from "../../portfolio-frontend/src/pages/stack"
 
 describe("Stack", () => {
-  it("renders the technical expertise heading, summary counts, icons, and all disciplines", () => {
+  it("renders the technical expertise heading, lead description, icons, and all disciplines without summary counts", () => {
     render(<Stack />)
 
     expect(
@@ -21,17 +21,9 @@ describe("Stack", () => {
       ),
     ).toBeInTheDocument()
 
-    const totalItems = stack.reduce(
-      (total, discipline) =>
-        total +
-        discipline.subgroups.reduce(
-          (subgroupTotal, subgroup) => subgroupTotal + subgroup.items.length,
-          0,
-        ),
-      0,
-    )
-    expect(screen.getByText(String(totalItems))).toBeInTheDocument()
-    expect(screen.getByText(String(stack.length))).toBeInTheDocument()
+    expect(
+      screen.queryByText(/tools & practices across/i),
+    ).not.toBeInTheDocument()
 
     expect(screen.getByText("Primary specialization")).toBeInTheDocument()
     expect(

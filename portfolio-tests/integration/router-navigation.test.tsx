@@ -8,7 +8,7 @@ import {
   Outlet,
   RouterProvider,
 } from "@tanstack/react-router"
-import { describe, expect, it } from "vitest"
+import { beforeEach, describe, expect, it, vi } from "vitest"
 
 import App from "../../portfolio-frontend/src/App"
 import { getRouter } from "../../portfolio-frontend/src/router"
@@ -36,6 +36,43 @@ function createAppTestRouter(initialEntry: string) {
 }
 
 describe("application routing and 404 handling", () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
+  it("disables automatic router and browser scroll restoration", () => {
+    window.history.scrollRestoration = "auto"
+    const router = getRouter()
+
+    expect(router.options.scrollRestoration).toBe(false)
+    expect(window.history.scrollRestoration).toBe("manual")
+  })
+
+  it("scrolls to the top on initial load without a hash, and scrolls to the section when a hash is present", async () => {
+    const homeRouter = createAppTestRouter("/")
+    await homeRouter.load()
+
+    const { unmount } = render(<RouterProvider router={homeRouter} />)
+    expect(window.scrollTo).toHaveBeenCalledWith({
+      top: 0,
+      behavior: "instant",
+    })
+    unmount()
+
+    vi.clearAllMocks()
+
+    const hashRouter = createAppTestRouter("/#stack")
+    await hashRouter.load()
+
+    render(<RouterProvider router={hashRouter} />)
+    const stackSection = document.getElementById("stack")
+    expect(stackSection).not.toBeNull()
+    expect(stackSection?.scrollIntoView).toHaveBeenCalledWith({
+      behavior: "instant",
+    })
+    expect(window.scrollTo).not.toHaveBeenCalled()
+  })
+
   it("registers NotFound as the root route notFoundComponent", () => {
     const router = getRouter()
 

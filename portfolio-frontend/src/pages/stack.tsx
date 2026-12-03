@@ -9,6 +9,7 @@ import {
   sectionHeadingTitle,
   sectionShell,
   splitHeading,
+  splitHeadingLead,
 } from "../styles/ui"
 
 const glyphPaths: Record<StackGlyph, ReactNode> = {
@@ -113,16 +114,6 @@ function StackIcon({ item }: { item: StackItem }) {
 }
 
 export default function Stack() {
-  const itemCount = stack.reduce(
-    (total, discipline) =>
-      total +
-      discipline.subgroups.reduce(
-        (subgroupTotal, subgroup) => subgroupTotal + subgroup.items.length,
-        0,
-      ),
-    0,
-  )
-
   return (
     <ScrollFade as="section" className={`${sectionShell} relative`} id="stack">
       <div
@@ -141,20 +132,10 @@ export default function Stack() {
             Technical{" "}
             <em className="font-semibold text-sage-dark">expertise</em>
           </h2>
-          <p className="mt-[14px] mb-0 max-w-[540px] text-[1rem] leading-[1.6] text-muted">
-            Technologies and practices behind the systems I build, test, and
-            maintain.
-          </p>
         </div>
-        <p className="m-0 mb-[8px] max-w-[240px] text-right text-[0.82rem] leading-[1.5] text-muted max-mobile:m-0 max-mobile:max-w-[280px] max-mobile:text-left">
-          <strong className="font-serif text-[1.2rem] text-wine">
-            {itemCount}
-          </strong>{" "}
-          tools & practices across{" "}
-          <strong className="font-serif text-[1.2rem] text-wine">
-            {stack.length}
-          </strong>{" "}
-          disciplines.
+        <p className={splitHeadingLead}>
+          Technologies and practices behind the systems I build, test, and
+          maintain.
         </p>
       </div>
 

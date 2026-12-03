@@ -14,12 +14,22 @@ import WorkExperience from "./pages/work-experience"
 export default function App() {
   const { searchStr, hash } = useLocation()
   const page = new URLSearchParams(searchStr).get("page")
+  const hasHandledInitialScrollRef = useRef(false)
   const prevPageRef = useRef(page)
 
   useEffect(() => {
-    if (prevPageRef.current === page) {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual"
+    }
+
+    const isInitialLoad = !hasHandledInitialScrollRef.current
+    const didPageChange = prevPageRef.current !== page
+
+    if (!isInitialLoad && !didPageChange) {
       return
     }
+
+    hasHandledInitialScrollRef.current = true
     prevPageRef.current = page
 
     const targetId = hash.replace(/^#/, "")
