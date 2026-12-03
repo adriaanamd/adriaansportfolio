@@ -1,10 +1,17 @@
-import { useEffect, useRef, useState } from "react"
+import { useCallback, useRef, useState } from "react"
+
 import { createPortal } from "react-dom"
 
 import ArrowIcon from "../components/ArrowIcon"
-import ExternalIcon from "../components/ExternalIcon"
+
+import ResumeModal from "../components/ResumeModal"
+
 import ScrollFade from "../components/ScrollFade"
+
 import { activeResumeHref } from "../data/resume"
+
+import { useDialogEffects } from "../lib/use-dialog-effects"
+
 import {
   accentPillMap,
   buttonPrimary,
@@ -14,46 +21,33 @@ import {
   statusDot,
 } from "../styles/ui"
 
+function ResumeIcon() {
+  return (
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M6 2.5h5.5L15 6v11.5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-14a1 1 0 0 1 1-1Z" />
+      <path d="M11 2.5V6h4M7.5 10.5h5M7.5 13.5h5" />
+    </svg>
+  )
+}
+
 export default function Hero() {
   const [portraitOpen, setPortraitOpen] = useState(false)
+
+  const [resumeOpen, setResumeOpen] = useState(false)
+
   const closeBtnRef = useRef<HTMLButtonElement | null>(null)
 
-  useEffect(() => {
-    if (!portraitOpen) {
-      return
-    }
+  const closePortrait = useCallback(() => setPortraitOpen(false), [])
 
-    const html = document.documentElement
-    const body = document.body
-    const scrollY = window.scrollY
-    const prevHtmlOverflowY = html.style.overflowY
-    const prevBodyPaddingRight = body.style.paddingRight
+  const closeResume = useCallback(() => setResumeOpen(false), [])
 
-    const scrollbarWidth = window.innerWidth - html.clientWidth
-    html.style.overflowY = "hidden"
-    if (scrollbarWidth > 0) {
-      body.style.paddingRight = `${scrollbarWidth}px`
-    }
+  useDialogEffects({
+    isOpen: portraitOpen,
 
-    closeBtnRef.current?.focus({ preventScroll: true })
+    onClose: closePortrait,
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setPortraitOpen(false)
-      }
-    }
-
-    window.addEventListener("keydown", handleKeyDown)
-
-    return () => {
-      html.style.overflowY = prevHtmlOverflowY
-      body.style.paddingRight = prevBodyPaddingRight
-      window.removeEventListener("keydown", handleKeyDown)
-      if (window.scrollY !== scrollY) {
-        window.scrollTo({ top: scrollY, behavior: "instant" })
-      }
-    }
-  }, [portraitOpen])
+    initialFocusRef: closeBtnRef,
+  })
 
   return (
     <ScrollFade
@@ -99,14 +93,13 @@ export default function Hero() {
               Explore my work <ArrowIcon />
             </a>
             <div className="flex flex-wrap gap-[12px] max-mobile:grid max-mobile:w-full max-mobile:grid-cols-2 max-mobile:gap-[10px]">
-              <a
-                href={activeResumeHref}
-                target="_blank"
-                rel="noreferrer"
-                className={`${buttonSecondary} max-mobile:px-[14px] max-mobile:py-[12px] max-mobile:text-[0.84rem]`}
+              <button
+                type="button"
+                onClick={() => setResumeOpen(true)}
+                className={`${buttonSecondary} cursor-pointer max-mobile:px-[14px] max-mobile:py-[12px] max-mobile:text-[0.84rem]`}
               >
-                View resume <ExternalIcon />
-              </a>
+                View resume <ResumeIcon />
+              </button>
               <a
                 href="#about"
                 className={`${buttonSecondary} max-mobile:px-[14px] max-mobile:py-[12px] max-mobile:text-[0.84rem]`}
@@ -333,8 +326,14 @@ export default function Hero() {
               </div>
             </div>
           </div>,
+
           document.body,
         )}
+      <ResumeModal
+        open={resumeOpen}
+        resumeHref={activeResumeHref}
+        onClose={closeResume}
+      />
     </ScrollFade>
   )
 }
