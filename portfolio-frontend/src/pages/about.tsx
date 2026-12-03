@@ -1,5 +1,5 @@
 import ArrowIcon from "../components/ArrowIcon"
-
+import GitHubContributions from "../components/GitHubContributions"
 import ScrollFade from "../components/ScrollFade"
 
 import {
@@ -94,6 +94,7 @@ export default function About() {
           </div>
         </aside>
       </div>
+      <GitHubContributions />
     </ScrollFade>
   )
 }
