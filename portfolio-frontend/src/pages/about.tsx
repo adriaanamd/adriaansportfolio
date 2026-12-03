@@ -77,7 +77,7 @@ export default function About() {
           <div className="mt-[32px] grid grid-cols-2 gap-[12px]">
             <div className="flex flex-col border-t border-line pt-[12px]">
               <strong className="font-serif text-[1.6rem] text-wine">
-                205+
+                390+
               </strong>
               <span className="text-[0.72rem] text-muted">
                 Automated tests developed
