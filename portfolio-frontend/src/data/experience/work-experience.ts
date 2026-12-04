@@ -28,6 +28,8 @@ export const experience: ExperienceItem[] = [
       "Engineered a cross-platform OBS and ProPresenter control system using Electron, Capacitor, and WebSockets, reducing livestream misclicks by 20% through automated camera monitoring.",
 
       "Architected an open-source C++20/Qt presentation system using TDD and modular design, achieving 42.6 MB peak RAM usage on Intel Celeron N4000 hardware, 85.8% below its memory ceiling.",
+
+      "Integrated OpenAI Codex, Google Antigravity, and GitHub Copilot into AI-assisted engineering workflows for software development, test automation, architectural refactoring, and defect resolution.",
     ],
 
     tags: [
