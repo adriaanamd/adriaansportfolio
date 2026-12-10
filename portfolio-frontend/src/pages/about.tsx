@@ -59,7 +59,13 @@ export default function About() {
           </a>
         </div>
         <aside className="relative max-mobile:mt-[55px]">
-          <div className="relative mb-[18px] flex -rotate-1 flex-col overflow-hidden rounded-[22px] bg-sage-soft p-[28px] text-sage-dark">
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            aria-expanded={academicDetailsOpen}
+            onClick={() => setAcademicDetailsOpen(true)}
+            className="group relative mb-[18px] flex w-full -rotate-1 cursor-pointer flex-col overflow-hidden rounded-[22px] border border-transparent bg-sage-soft p-[28px] text-left text-sage-dark shadow-[0_10px_28px_rgba(82,101,64,0.06)] transition-[transform,box-shadow] duration-240 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[4px] hover:shadow-[0_20px_42px_rgba(82,101,64,0.16)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wine"
+          >
             <img
               src="/gcccs-logo.jpg"
               alt=""
@@ -75,19 +81,13 @@ export default function About() {
             <span className="relative z-[1] mt-[8px] text-[0.92rem] text-sage-dark/90">
               Gordon College · 2023—2027
             </span>
-            <span className="relative z-[1] mt-[4px] text-[0.8rem] text-sage-dark/80">
-              Expected graduation: June 2027
+            <span className="relative z-[1] mt-[4px] flex flex-wrap items-center justify-between gap-x-[12px] gap-y-[10px] text-[0.8rem] text-sage-dark/80">
+              <span>Expected graduation: June 2027</span>
+              <span className="inline-flex items-center gap-[7px] rounded-full border border-[rgba(82,101,64,0.22)] bg-[rgba(255,253,248,0.74)] px-[13px] py-[7px] text-[0.76rem] font-semibold text-sage-dark transition-[transform,background,box-shadow] duration-180 ease-out group-hover:-translate-y-[1px] group-hover:bg-paper group-hover:shadow-[0_8px_18px_rgba(41,41,37,0.08)]">
+                More details <ArrowIcon />
+              </span>
             </span>
-            <button
-              type="button"
-              aria-haspopup="dialog"
-              aria-expanded={academicDetailsOpen}
-              className="relative z-[1] mt-[14px] inline-flex w-fit cursor-pointer items-center gap-[7px] rounded-full border border-[rgba(82,101,64,0.22)] bg-[rgba(255,253,248,0.74)] px-[13px] py-[7px] text-[0.76rem] font-semibold text-sage-dark transition-[transform,background,box-shadow] duration-180 ease-out hover:-translate-y-[1px] hover:bg-paper hover:shadow-[0_8px_18px_rgba(41,41,37,0.08)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine"
-              onClick={() => setAcademicDetailsOpen(true)}
-            >
-              More details <ArrowIcon />
-            </button>
-          </div>
+          </button>
           <div className="mb-[18px] ml-[28px] flex rotate-1 flex-col rounded-[22px] bg-wine-soft p-[28px] text-wine max-mobile:ml-0">
             <span className="mb-[10px] text-[0.68rem] font-semibold tracking-[0.14em] uppercase">
               Engineering philosophy
