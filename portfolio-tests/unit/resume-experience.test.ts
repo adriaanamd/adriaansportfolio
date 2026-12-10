@@ -42,7 +42,18 @@ describe("resume and experience data", () => {
       )
 
       expect(fs.existsSync(publicPdfPath)).toBe(true)
+      expect(fs.readFileSync(publicPdfPath).subarray(0, 5).toString()).toBe(
+        "%PDF-",
+      )
     }
+
+    const gitattributesPath = path.resolve(
+      import.meta.dirname,
+      "../../.gitattributes",
+    )
+    expect(fs.readFileSync(gitattributesPath, "utf8")).toContain(
+      "/portfolio-frontend/public/**/* -filter -diff -merge -text",
+    )
   })
 
   it("defines complete work experience entries matching the resume", () => {
