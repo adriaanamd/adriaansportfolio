@@ -1,5 +1,11 @@
+import { useCallback, useState } from "react"
+
+import AcademicDetailsModal from "../components/AcademicDetailsModal"
+
 import ArrowIcon from "../components/ArrowIcon"
+
 import GitHubContributions from "../components/GitHubContributions"
+
 import ScrollFade from "../components/ScrollFade"
 
 import {
@@ -10,6 +16,14 @@ import {
 } from "../styles/ui"
 
 export default function About() {
+  const [academicDetailsOpen, setAcademicDetailsOpen] = useState(false)
+
+  const closeAcademicDetails = useCallback(
+    () => setAcademicDetailsOpen(false),
+
+    [],
+  )
+
   return (
     <ScrollFade as="section" className={sectionShell} id="about">
       <div>
@@ -64,6 +78,15 @@ export default function About() {
             <span className="relative z-[1] mt-[4px] text-[0.8rem] text-sage-dark/80">
               Expected graduation: June 2027
             </span>
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              aria-expanded={academicDetailsOpen}
+              className="relative z-[1] mt-[14px] inline-flex w-fit cursor-pointer items-center gap-[7px] rounded-full border border-[rgba(82,101,64,0.22)] bg-[rgba(255,253,248,0.74)] px-[13px] py-[7px] text-[0.76rem] font-semibold text-sage-dark transition-[transform,background,box-shadow] duration-180 ease-out hover:-translate-y-[1px] hover:bg-paper hover:shadow-[0_8px_18px_rgba(41,41,37,0.08)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine"
+              onClick={() => setAcademicDetailsOpen(true)}
+            >
+              More details <ArrowIcon />
+            </button>
           </div>
           <div className="mb-[18px] ml-[28px] flex rotate-1 flex-col rounded-[22px] bg-wine-soft p-[28px] text-wine max-mobile:ml-0">
             <span className="mb-[10px] text-[0.68rem] font-semibold tracking-[0.14em] uppercase">
@@ -95,6 +118,10 @@ export default function About() {
         </aside>
       </div>
       <GitHubContributions />
+      <AcademicDetailsModal
+        open={academicDetailsOpen}
+        onClose={closeAcademicDetails}
+      />
     </ScrollFade>
   )
 }
