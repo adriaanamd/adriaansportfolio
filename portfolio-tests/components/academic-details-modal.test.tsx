@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
 
 import AcademicDetailsModal from "../../portfolio-frontend/src/components/AcademicDetailsModal"
+import { characterReferences } from "../../portfolio-frontend/src/data/academic/character-references"
 import { courseCertifications } from "../../portfolio-frontend/src/data/academic/course-certifications"
 
 describe("AcademicDetailsModal", () => {
@@ -101,9 +102,25 @@ describe("AcademicDetailsModal", () => {
 
     expect(refreshedReferencesTab).toHaveAttribute("aria-selected", "true")
     expect(refreshedCourseTab).toHaveAttribute("aria-selected", "false")
-    expect(
-      screen.getByRole("tabpanel", { name: "Character references" }),
-    ).toHaveTextContent("Details coming soon.")
+    const referencesPanel = screen.getByRole("tabpanel", {
+      name: "Character references",
+    })
+
+    for (const reference of characterReferences) {
+      const heading = within(referencesPanel).getByRole("heading", {
+        level: 3,
+        name: reference.name,
+      })
+      const card = heading.closest("li")
+      expect(card).not.toBeNull()
+
+      if (card) {
+        expect(within(card).getByText(reference.role)).toBeInTheDocument()
+        expect(
+          within(card).getByRole("link", { name: reference.email }),
+        ).toHaveAttribute("href", `mailto:${reference.email}`)
+      }
+    }
 
     await user.keyboard("{ArrowLeft}")
     expect(refreshedCourseTab).toHaveAttribute("aria-selected", "true")

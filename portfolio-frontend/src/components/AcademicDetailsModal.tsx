@@ -1,10 +1,17 @@
-import { type KeyboardEvent, useCallback, useEffect, useRef, useState } from "react"
+import {
+  type KeyboardEvent,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react"
 import { createPortal } from "react-dom"
 
 import {
   type CourseCertification,
   courseCertifications,
 } from "../data/academic/course-certifications"
+import { characterReferences } from "../data/academic/character-references"
 import { useDialogEffects } from "../lib/use-dialog-effects"
 import {
   buttonPrimaryCompact,
@@ -329,9 +336,29 @@ export default function AcademicDetailsModal({
                       ))}
                     </ul>
                   ) : (
-                    <p className="m-0 font-serif text-[1.22rem] leading-[1.4] text-ink">
-                      Details coming soon.
-                    </p>
+                    <ul className="m-0 mt-[14px] flex list-none flex-col gap-[12px] p-0">
+                      {characterReferences.map((reference) => (
+                        <li
+                          key={reference.email}
+                          className="rounded-[16px] border border-line bg-[rgba(255,255,255,0.72)] px-[18px] py-[15px] max-mobile:px-[14px] max-mobile:py-[13px]"
+                        >
+                          <h3 className="m-0 font-serif text-[1.15rem] leading-[1.3] text-wine">
+                            {reference.name}
+                          </h3>
+                          <p className="mt-[4px] mb-0 text-[0.82rem] font-medium text-ink">
+                            {reference.role}
+                          </p>
+                          <div className="mt-[10px] flex flex-wrap items-center gap-[8px]">
+                            <a
+                              href={`mailto:${reference.email}`}
+                              className="inline-flex max-w-full items-center gap-[6px] rounded-full border border-line bg-[rgba(255,253,248,0.86)] px-[12px] py-[6px] text-[0.76rem] font-semibold break-all text-sage-dark transition-[background,border-color,color] duration-180 ease-out hover:border-[rgba(122,38,56,0.24)] hover:bg-wine-soft hover:text-wine"
+                            >
+                              {reference.email}
+                            </a>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
                   )}
                 </section>
               ))}
