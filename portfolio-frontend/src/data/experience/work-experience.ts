@@ -21,15 +21,15 @@ export const experience: ExperienceItem[] = [
     company: "I Care Center · Olongapo City, Philippines",
 
     bullets: [
-      "Developed 390 automated tests using Deno, Cypress, Catch2, and Qt Test, plus 30 Playwright test plans, with GitHub Actions quality gates for regression, security, and build validation.",
+      "Developed 390 automated tests using Deno, Cypress, Catch2, and Qt Test, plus 30 Playwright test plans, implementing GitHub Actions quality gates for regression, security, and build validation.",
 
       "Modernized a legacy Weebly website into a containerized Next.js SSR platform using TypeScript, Supabase, and PostgreSQL, serving 7 ministries and 3 user roles through domain-driven architecture.",
 
-      "Engineered a cross-platform OBS and ProPresenter control system using Electron, Capacitor, and WebSockets, reducing livestream misclicks by 20% through automated camera monitoring.",
+      "Engineered real-time OBS and REAPER remote-control systems with a camera-monitoring agent and remote audio streaming, reducing livestream misclicks by 20% and peak audio jitter by 66.7% during testing.",
 
-      "Architected an open-source C++20/Qt presentation system using TDD and modular design, achieving 42.6 MB peak RAM usage on Intel Celeron N4000 hardware, 85.8% below its memory ceiling.",
+      "Architected an open-source C++20/Qt presentation system using TDD and modular design, achieving 42.6 MB peak RAM usage on Intel Celeron N4000 hardware.",
 
-      "Integrated OpenAI Codex, Google Antigravity, and GitHub Copilot into AI-assisted engineering workflows for software development, test automation, architectural refactoring, and defect resolution.",
+      "Integrated OpenAI Codex, Google Antigravity, and GitHub Copilot across the SDLC for software development, test automation, architectural refactoring, and defect resolution.",
     ],
 
     tags: [
@@ -79,9 +79,7 @@ export const experience: ExperienceItem[] = [
     company: "TDA Car Rental · Olongapo City, Philippines",
 
     bullets: [
-      "Prepared 250+ client billings and maintained financial records, including receipts, billing statements, and customer rates.",
-
-      "Processed 15 percentage and income tax returns via BIR eBIRForms and handled 100+ customer inquiries via email.",
+      "Prepared and processed 250+ billings and quotations, 15 BIR tax returns, and 100+ email customer inquiries.",
     ],
 
     tags: [
