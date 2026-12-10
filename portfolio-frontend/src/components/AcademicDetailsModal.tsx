@@ -1,6 +1,7 @@
 import { type KeyboardEvent, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 
+import { courseCertifications } from "../data/academic/course-certifications"
 import { useDialogEffects } from "../lib/use-dialog-effects"
 import { caseCloseButton, eyebrowBase } from "../styles/ui"
 
@@ -9,7 +10,7 @@ type AcademicDetailsTab = "certifications" | "references"
 const tabs: AcademicDetailsTab[] = ["certifications", "references"]
 
 const tabLabels: Record<AcademicDetailsTab, string> = {
-  certifications: "Certifications",
+  certifications: "Course certifications",
   references: "Character references",
 }
 
@@ -169,9 +170,38 @@ export default function AcademicDetailsModal({
               <p className="m-0 mb-[7px] text-[0.66rem] font-bold tracking-[0.14em] text-sage-dark uppercase">
                 {tabLabels[tab]}
               </p>
-              <p className="m-0 font-serif text-[1.22rem] leading-[1.4] text-ink">
-                Details coming soon.
-              </p>
+              {tab === "certifications" ? (
+                <ul className="m-0 mt-[14px] flex list-none flex-col gap-[12px] p-0">
+                  {courseCertifications.map((certification) => (
+                    <li
+                      key={certification.title}
+                      className="rounded-[16px] border border-line bg-[rgba(255,255,255,0.72)] px-[18px] py-[15px] max-mobile:px-[14px] max-mobile:py-[13px]"
+                    >
+                      <div className="flex flex-wrap items-start justify-between gap-[10px]">
+                        <div className="min-w-0">
+                          <h3 className="m-0 font-serif text-[1.15rem] leading-[1.3] text-wine">
+                            {certification.title}
+                          </h3>
+                          <p className="mt-[4px] mb-0 text-[0.82rem] font-medium text-ink">
+                            {certification.program} · Offered by{" "}
+                            {certification.offeredBy}
+                          </p>
+                        </div>
+                        <span className="shrink-0 rounded-full bg-sage-soft px-[11px] py-[4px] text-[0.72rem] font-semibold whitespace-nowrap text-sage-dark">
+                          {certification.completedDate}
+                        </span>
+                      </div>
+                      <p className="mt-[8px] mb-0 text-[0.76rem] text-muted">
+                        Signed by {certification.signatory}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="m-0 font-serif text-[1.22rem] leading-[1.4] text-ink">
+                  Details coming soon.
+                </p>
+              )}
             </section>
           ))}
         </div>
