@@ -4,6 +4,7 @@ export type CourseCertification = {
   offeredBy: string
   signatory: string
   completedDate: string
+  pdfHref: string
 }
 
 export const courseCertifications: CourseCertification[] = [
@@ -13,6 +14,7 @@ export const courseCertifications: CourseCertification[] = [
     offeredBy: "Networking Academy",
     signatory: "Lynn Bloomer, Director · Cisco Networking Academy",
     completedDate: "16 Oct 2025",
+    pdfHref: "/certificates/introduction-to-data-science.pdf",
   },
   {
     title: "Ethical Hacker",
@@ -20,6 +22,7 @@ export const courseCertifications: CourseCertification[] = [
     offeredBy: "Networking Academy",
     signatory: "Lynn Bloomer, Director · Cisco Networking Academy",
     completedDate: "15 Sep 2025",
+    pdfHref: "/certificates/ethical-hacker.pdf",
   },
   {
     title: "Cyber Threat Management",
@@ -27,5 +30,6 @@ export const courseCertifications: CourseCertification[] = [
     offeredBy: "Gordon College",
     signatory: "Paul Vincent Corsina, Instructor · Gordon College",
     completedDate: "01 Sep 2025",
+    pdfHref: "/certificates/cyber-threat-management.pdf",
   },
 ]

@@ -12,7 +12,7 @@ describe("AcademicDetailsModal", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
   })
 
-  it("shows Cisco Networking Academy course certifications and Character references tabs", async () => {
+  it("shows course certifications with viewable PDFs and Character references tabs", async () => {
     const user = userEvent.setup()
     const onClose = vi.fn()
 
@@ -34,6 +34,7 @@ describe("AcademicDetailsModal", () => {
     const coursePanel = screen.getByRole("tabpanel", {
       name: "Course certifications",
     })
+
     for (const certification of courseCertifications) {
       const heading = within(coursePanel).getByRole("heading", {
         level: 3,
@@ -54,20 +55,59 @@ describe("AcademicDetailsModal", () => {
         expect(
           within(card).getByText(`Signed by ${certification.signatory}`),
         ).toBeInTheDocument()
+        expect(
+          within(card).getByRole("button", { name: /View PDF/i }),
+        ).toBeInTheDocument()
+        expect(
+          within(card).getByRole("link", { name: /Open in new tab/i }),
+        ).toHaveAttribute("href", certification.pdfHref)
       }
     }
 
-    await user.click(referencesTab)
+    const firstCertification = courseCertifications[0]!
+    const firstCard = within(coursePanel)
+      .getByRole("heading", { level: 3, name: firstCertification.title })
+      .closest("li")!
 
-    expect(referencesTab).toHaveAttribute("aria-selected", "true")
-    expect(courseTab).toHaveAttribute("aria-selected", "false")
+    await user.click(
+      within(firstCard).getByRole("button", { name: /View PDF/i }),
+    )
+
+    expect(
+      screen.getByTitle(`${firstCertification.title} certificate PDF preview`),
+    ).toHaveAttribute("src", firstCertification.pdfHref)
+    expect(screen.getByRole("link", { name: /Download PDF/i })).toHaveAttribute(
+      "download",
+      "introduction-to-data-science.pdf",
+    )
+    expect(
+      screen.getByRole("link", { name: /Open in new tab/i }),
+    ).toHaveAttribute("href", firstCertification.pdfHref)
+
+    await user.keyboard("{Escape}")
+    expect(onClose).not.toHaveBeenCalled()
+    expect(
+      screen.getByRole("tabpanel", { name: "Course certifications" }),
+    ).toBeInTheDocument()
+
+    const refreshedCourseTab = screen.getByRole("tab", {
+      name: "Course certifications",
+    })
+    const refreshedReferencesTab = screen.getByRole("tab", {
+      name: "Character references",
+    })
+
+    await user.click(refreshedReferencesTab)
+
+    expect(refreshedReferencesTab).toHaveAttribute("aria-selected", "true")
+    expect(refreshedCourseTab).toHaveAttribute("aria-selected", "false")
     expect(
       screen.getByRole("tabpanel", { name: "Character references" }),
     ).toHaveTextContent("Details coming soon.")
 
     await user.keyboard("{ArrowLeft}")
-    expect(courseTab).toHaveAttribute("aria-selected", "true")
-    expect(courseTab).toHaveFocus()
+    expect(refreshedCourseTab).toHaveAttribute("aria-selected", "true")
+    expect(refreshedCourseTab).toHaveFocus()
 
     await user.click(
       screen.getByRole("button", { name: "Close academic details" }),
