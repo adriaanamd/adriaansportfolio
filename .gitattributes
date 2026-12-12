@@ -154,3 +154,4 @@
 /portfolio-frontend/src/project-assets/swe/*.jpg -filter -diff -merge -text
 /portfolio-frontend/src/project-assets/swe/*.png -filter -diff -merge -text
 /portfolio-frontend/public/* -filter -diff -merge -text
+/portfolio-frontend/public/**/* -filter -diff -merge -text

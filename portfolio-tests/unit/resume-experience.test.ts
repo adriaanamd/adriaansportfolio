@@ -4,6 +4,7 @@ import path from "node:path"
 
 import { describe, expect, it } from "vitest"
 
+import { courseCertifications } from "../../portfolio-frontend/src/data/academic/course-certifications"
 import { experience } from "../../portfolio-frontend/src/data/experience/work-experience"
 
 import { activeResumeHref } from "../../portfolio-frontend/src/data/resume"
@@ -25,6 +26,34 @@ describe("resume and experience data", () => {
     )
 
     expect(fs.existsSync(publicPdfPath)).toBe(true)
+  })
+
+  it("points every course certification pdfHref to an existing PDF in public/certificates/", () => {
+    expect(courseCertifications.length).toBeGreaterThan(0)
+
+    for (const certification of courseCertifications) {
+      expect(certification.pdfHref.startsWith("/certificates/")).toBe(true)
+      expect(certification.pdfHref.endsWith(".pdf")).toBe(true)
+
+      const publicPdfPath = path.resolve(
+        import.meta.dirname,
+        "../../portfolio-frontend/public",
+        certification.pdfHref.slice(1),
+      )
+
+      expect(fs.existsSync(publicPdfPath)).toBe(true)
+      expect(fs.readFileSync(publicPdfPath).subarray(0, 5).toString()).toBe(
+        "%PDF-",
+      )
+    }
+
+    const gitattributesPath = path.resolve(
+      import.meta.dirname,
+      "../../.gitattributes",
+    )
+    expect(fs.readFileSync(gitattributesPath, "utf8")).toContain(
+      "/portfolio-frontend/public/**/* -filter -diff -merge -text",
+    )
   })
 
   it("defines complete work experience entries matching the resume", () => {
