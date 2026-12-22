@@ -1,4 +1,13 @@
-export type StackGlyph = "api" | "automation" | "catch2" | "cicd" | "ndi" | "reaper" | "regression" | "tdd"
+export type StackGlyph =
+  | "api"
+  | "automation"
+  | "budgets"
+  | "catch2"
+  | "cicd"
+  | "ndi"
+  | "reaper"
+  | "regression"
+  | "tdd"
 
 export type StackItem = {
   name: string
@@ -31,6 +40,11 @@ const customIcons = {
   aitum: "https://aitum.tv/logo.svg",
   antigravity:
     "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/antigravity-color.svg",
+  aws: "https://api.iconify.design/simple-icons/amazonaws.svg?color=%23526540",
+  awsCloudFormation: "https://api.iconify.design/logos/aws-cloudformation.svg",
+  awsIam: "https://api.iconify.design/logos/aws-iam.svg",
+  awsLightsail: "https://api.iconify.design/logos/aws-lightsail.svg",
+  awsS3: "https://api.iconify.design/logos/aws-s3.svg",
   codex:
     "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/codex-color.svg",
   photoshop:
@@ -102,9 +116,37 @@ export const stack: StackDiscipline[] = [
   },
   {
     id: "devops-infrastructure",
-    title: "DevOps & Infrastructure",
+    title: "Cloud, DevOps & Infrastructure",
     subgroups: [
       {
+        label: "Cloud (AWS)",
+        items: [
+          { name: "AWS", icon: customIcons.aws },
+          {
+            name: "AWS Lightsail",
+            icon: customIcons.awsLightsail,
+            iconBackground: "#ffffff",
+          },
+          {
+            name: "AWS S3",
+            icon: customIcons.awsS3,
+            iconBackground: "#ffffff",
+          },
+          {
+            name: "AWS IAM",
+            icon: customIcons.awsIam,
+            iconBackground: "#ffffff",
+          },
+          {
+            name: "AWS CloudFormation",
+            icon: customIcons.awsCloudFormation,
+            iconBackground: "#ffffff",
+          },
+          { name: "AWS Budgets", glyph: "budgets" },
+        ],
+      },
+      {
+        label: "DevOps & deployment",
         items: [
           { name: "Docker", icon: simpleIcon("docker") },
           { name: "Git", icon: simpleIcon("git") },

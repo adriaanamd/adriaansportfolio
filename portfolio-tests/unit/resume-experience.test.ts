@@ -89,7 +89,7 @@ describe("resume and experience data", () => {
     expect(titles).toEqual([
       "Quality Engineering",
       "Software Engineering",
-      "DevOps & Infrastructure",
+      "Cloud, DevOps & Infrastructure",
       "AI-Assisted Engineering",
       "Broadcast & Production Technology",
       "Design & Collaboration",
@@ -132,6 +132,22 @@ describe("resume and experience data", () => {
     expect(software?.subgroups[0]?.items.map((item) => item.name)).not.toEqual(
       expect.arrayContaining(["TanStack Query", "Angular"]),
     )
+
+    const cloudDevOps = stack.find(
+      (entry) => entry.id === "devops-infrastructure",
+    )
+    expect(cloudDevOps?.subgroups.map((subgroup) => subgroup.label)).toEqual([
+      "Cloud (AWS)",
+      "DevOps & deployment",
+    ])
+    expect(cloudDevOps?.subgroups[0]?.items.map((item) => item.name)).toEqual([
+      "AWS",
+      "AWS Lightsail",
+      "AWS S3",
+      "AWS IAM",
+      "AWS CloudFormation",
+      "AWS Budgets",
+    ])
 
     const designCollab = stack.find(
       (entry) => entry.id === "design-collaboration",

@@ -82,7 +82,7 @@ export default function About() {
               Gordon College · 2023—2027
             </span>
             <span className="relative z-[1] mt-[4px] flex flex-wrap items-center justify-between gap-x-[12px] gap-y-[10px] text-[0.8rem] text-sage-dark/80">
-              <span>Expected graduation: June 2027</span>
+              <span>Expected graduation: July 2027</span>
               <span className="inline-flex items-center gap-[7px] rounded-full border border-[rgba(82,101,64,0.22)] bg-[rgba(255,253,248,0.74)] px-[13px] py-[7px] text-[0.76rem] font-semibold text-sage-dark transition-[transform,background,box-shadow] duration-180 ease-out group-hover:-translate-y-[1px] group-hover:bg-paper group-hover:shadow-[0_8px_18px_rgba(41,41,37,0.08)]">
                 More details <ArrowIcon />
               </span>

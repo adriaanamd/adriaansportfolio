@@ -26,6 +26,13 @@ const glyphPaths: Record<StackGlyph, ReactNode> = {
       <path d="m8.5 7.5 4 2.5-4 2.5V7.5Z" />
     </>
   ),
+  budgets: (
+    <>
+      <rect x="3" y="5" width="14" height="10" rx="2" />
+      <path d="M3 8.5h14" />
+      <path d="M7 12h3" />
+    </>
+  ),
   catch2: (
     <>
       <path d="M6.5 4.5H4.5v11h2" />
