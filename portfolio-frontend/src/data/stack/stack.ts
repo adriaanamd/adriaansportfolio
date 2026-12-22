@@ -47,6 +47,12 @@ const customIcons = {
   awsS3: "https://api.iconify.design/logos/aws-s3.svg",
   codex:
     "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/codex-color.svg",
+  ibmCloud: "https://api.iconify.design/carbon/ibm-cloud.svg?color=%23526540",
+  ibmCodeEngine:
+    "https://api.iconify.design/carbon/ibm-cloud-code-engine.svg?color=%23526540",
+  ibmContainerRegistry:
+    "https://api.iconify.design/carbon/container-registry.svg?color=%23526540",
+  ibmIam: "https://api.iconify.design/carbon/user-access.svg?color=%23526540",
   photoshop:
     "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/photoshop/photoshop-plain.svg",
   playwright:
@@ -143,6 +149,18 @@ export const stack: StackDiscipline[] = [
             iconBackground: "#ffffff",
           },
           { name: "AWS Budgets", glyph: "budgets" },
+        ],
+      },
+      {
+        label: "Cloud (IBM Cloud)",
+        items: [
+          { name: "IBM Cloud", icon: customIcons.ibmCloud },
+          { name: "IBM Cloud Code Engine", icon: customIcons.ibmCodeEngine },
+          {
+            name: "IBM Cloud Container Registry",
+            icon: customIcons.ibmContainerRegistry,
+          },
+          { name: "IBM Cloud IAM", icon: customIcons.ibmIam },
         ],
       },
       {

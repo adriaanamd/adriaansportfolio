@@ -138,6 +138,7 @@ describe("resume and experience data", () => {
     )
     expect(cloudDevOps?.subgroups.map((subgroup) => subgroup.label)).toEqual([
       "Cloud (AWS)",
+      "Cloud (IBM Cloud)",
       "DevOps & deployment",
     ])
     expect(cloudDevOps?.subgroups[0]?.items.map((item) => item.name)).toEqual([
@@ -147,6 +148,12 @@ describe("resume and experience data", () => {
       "AWS IAM",
       "AWS CloudFormation",
       "AWS Budgets",
+    ])
+    expect(cloudDevOps?.subgroups[1]?.items.map((item) => item.name)).toEqual([
+      "IBM Cloud",
+      "IBM Cloud Code Engine",
+      "IBM Cloud Container Registry",
+      "IBM Cloud IAM",
     ])
 
     const designCollab = stack.find(
