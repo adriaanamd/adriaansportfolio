@@ -16,18 +16,21 @@ export const engineeringFeaturedProjects: FeaturedProject[] = [
     image: zippoImage,
     eyebrow: "Software engineering · Intelligent Gifting & Delivery",
     description:
-      "An intelligent local gifting and scheduled Cash-on-Delivery (COD) marketplace for Olongapo City and Zambales—combining a 3-module constraint-satisfaction, pgvector recommendation, and VRPTW dispatch pipeline across Next.js, FastAPI, and PostgreSQL.",
+      "An intelligent local gifting and scheduled Cash-on-Delivery (COD) marketplace for Olongapo City and Zambales—combining a 3-module constraint-satisfaction, pgvector recommendation, and VRPTW dispatch pipeline across Next.js 16, a 3-service FastAPI backend behind Caddy, PostgreSQL 17, and AWS Lightsail + S3.",
     tags: [
       "Next.js",
       "FastAPI",
+      "Microservices",
       "PostgreSQL",
       "PostGIS",
       "pgvector",
+      "Caddy",
+      "AWS Lightsail",
+      "Amazon S3",
+      "Docker",
       "TypeScript",
-      "TanStack Start",
       "Python",
       "Tailwind CSS",
-      "Docker",
     ],
     link: "https://github.com/adriaanamd/zippo",
     linkLabel: "New repository",
@@ -56,17 +59,17 @@ export const engineeringFeaturedProjects: FeaturedProject[] = [
       ],
       advisor: { name: "Michael John S. Rivera, MBAn", role: "Professor" },
       subtitle:
-        '"Zip your pick. We make it quick." — Designing an intelligent local gifting and scheduled COD delivery platform for Olongapo City, from a 3-module academic capstone to a Next.js, FastAPI, and PostgreSQL-only production architecture.',
+        '"Zip your pick. We make it quick." — Evolving an intelligent local gifting and scheduled COD delivery platform for Olongapo City from a CSP323 capstone into a 3-service FastAPI microservice architecture with Caddy, PostgreSQL 17, and AWS Lightsail + S3.',
       role: "CTO & Lead Systems Architect (AM-03)",
       context:
-        "CSP323 Intelligent Systems (Gordon College) → v1.0 Production PRD",
+        "CSP323 Intelligent Systems (Gordon College) → Zippo V2 Rebuild",
       focus:
-        "M1/M2/M3 Intelligence Pipeline · Next.js + FastAPI + PostgreSQL · COD Ledger",
+        "M1/M2/M3 Pipeline · 3-Service FastAPI + Caddy · Lightsail + S3 · COD Ledger",
       metrics: [
         {
-          value: "3 Modules",
+          value: "3 Services",
           label:
-            "Sequential M1 filter (O(N)), M2 pgvector recommender (O(N×F)), and M3 VRPTW optimizer (O(D²))",
+            "Physically split core-api, mobility-api, and worker packages with isolated Postgres schemas & roles",
         },
         {
           value: "0 Violations",
@@ -74,9 +77,9 @@ export const engineeringFeaturedProjects: FeaturedProject[] = [
             "Hard price ≤ budget invariant enforced in SQL and verified across 100k randomized test cases",
         },
         {
-          value: "Postgres-Only",
+          value: "33 Suites",
           label:
-            "Single datastore unifying PostGIS, pgvector, FTS, SKIP LOCKED jobs, RLS, and LISTEN/NOTIFY",
+            "Automated pytest suites covering unit, API, E2E harness, 100k invariants, CloudFormation & infra",
         },
       ],
       sections: [
@@ -84,13 +87,13 @@ export const engineeringFeaturedProjects: FeaturedProject[] = [
           eyebrow: "01 · Context & Market Gap",
           title:
             "Solving Olongapo City's gifting, budget, and local vendor gap",
-          body: "General-purpose couriers like Grab and Lalamove handle parcel transport in Olongapo City, but offer zero gift intelligence, personalization, or local catalog curation—leaving buyers to figure out what to give and where to source it before booking delivery. Meanwhile, Metro Manila platforms like Pickaroo focus on luxury merchants, overlooking students, families, professionals, and corporate buyers across everyday budgets as well as independent bakeries, pasalubong shops, and small food producers in Zambales. Originating as Group AM-03's CSP323 Intelligent Systems capstone at Gordon College and formalized into a v1.0 Production PRD, Zippo pairs intelligent gift decision support with scheduled local fulfillment under a warm burgundy editorial storefront.",
+          body: "General-purpose couriers like Grab and Lalamove handle parcel transport in Olongapo City, but offer zero gift intelligence, personalization, or local catalog curation—leaving buyers to figure out what to give and where to source it before booking delivery. Meanwhile, Metro Manila platforms like Pickaroo focus on luxury merchants, overlooking students, families, professionals, and corporate buyers across everyday budgets as well as independent bakeries, pasalubong shops, and small food producers in Zambales. Originating as Group AM-03's CSP323 Intelligent Systems capstone at Gordon College and now rebuilt as Zippo V2, the platform pairs intelligent gift decision support with scheduled local fulfillment under a warm burgundy editorial storefront.",
         },
         {
           eyebrow: "02 · The 3-Module Intelligent Pipeline",
           title:
             "Sequential M1 → M2 → M3 decisioning with fairness and promise-time guards",
-          body: "Because personalization depends on budget-viable stock and dispatch depends on confirmed orders, Zippo runs a traceable sequential pipeline with strict invariants and documented fallbacks:",
+          body: "Because personalization depends on budget-viable stock and dispatch depends on confirmed orders, Zippo runs a traceable sequential pipeline inside mobility-api with strict invariants and documented fallbacks:",
           bullets: [
             "M1 — Gift Intelligence Filter (Weighted Scoring, O(N)): Runs SQL-first indexed predicates in PostgreSQL followed by configurable soft scoring across occasion, recipient profile (age band, gender, relationship), tier fit, freshness, and a local Zambales vendor bonus (+0.15 in prototype). Strictly enforces price ≤ budget_max with zero violations, relaxing only occasion or recipient soft criteria if fewer than three items qualify.",
             "M2 — Personalized Recommendation Engine (Content-Based Filtering, O(N×F)): Uses cosine similarity via pgvector HNSW between item feature vectors and request/user preference vectors so recommendations work from Day 1 without collaborative cold-start history. Enforces a fairness layer—spanning at least 2 categories and 2 vendors in the top 3 picks, exposure balancing, and a 10% exploration slot—to prevent popularity bias against smaller local shops.",
@@ -98,30 +101,31 @@ export const engineeringFeaturedProjects: FeaturedProject[] = [
           ],
         },
         {
-          eyebrow: "03 · Prototype-to-Production Architecture",
+          eyebrow: "03 · V2 Microservice & AWS Architecture",
           title:
-            "Migrating from React + Vite + Supabase/CSV to Next.js, FastAPI, and PostgreSQL",
-          body: "While the CSP323 defense prototype validated the pipeline using a React + Vite SPA, FastAPI, Supabase Auth/RLS, and a portable four-CSV data layer (products.csv, orders.csv, riders.csv, users.csv), the v1.0 Production PRD consolidates operations onto a boring, owned stack:",
+            "Physical 3-service FastAPI split behind Caddy, PostgreSQL 17, and Lightsail + S3",
+          body: "Replacing the legacy modular monolith, Zippo V2 runs independently packaged Python services with zero cross-service imports, paired with a Next.js 16 storefront on Vercel (sin1) and a cost-conscious AWS production stack:",
           bullets: [
-            "Next.js (App Router) + TanStack Start: Provides SSR/ISR catalog SEO for local discovery across buyer, vendor portal, and admin route groups alongside a rider PWA, TypeScript strict mode, Tailwind CSS, bilingual English/Filipino UI, and an OpenAPI-generated client.",
-            "FastAPI Modular Monolith (Python 3.12+): Houses identity, catalog, intelligence, orders, cash settlement, dispatch, notifications, and admin domains behind versioned /v1 contracts, Argon2id hashing, httpOnly rotating refresh tokens, and SSE order tracking.",
-            "PostgreSQL as the Single Datastore: Replaces Supabase BaaS, Redis, and external brokers with native Postgres capabilities—PostGIS geography polygons, pgvector embeddings, tsvector + pg_trgm search, FOR UPDATE SKIP LOCKED job workers, LISTEN/NOTIFY realtime fan-out, and defense-in-depth Row-Level Security.",
+            "Next.js 16 (App Router) + React 19: Serves buyer, vendor, rider, and admin route groups with TypeScript strict mode, Tailwind CSS v4, Leaflet maps, and a server-side API proxy that injects ZIPPO_API_KEY without exposing backend secrets to the browser.",
+            "3-Service FastAPI + Caddy Gateway: Splits domains into core-api (:8001 — identity, catalog, orders, cash, admin), mobility-api (:8002 — intelligence M1–M3, dispatch), and worker (notifications, outbox relay, expiry/late-risk sweeps). Caddy 2.11 handles short-lived Let's Encrypt ACME IP TLS certificates and blocks /internal/* publicly with HTTP 403 while internal calls require constant-time X-Internal-Service-Key verification.",
+            "Isolated PostgreSQL 17 Schemas & Outbox: Keeps PostGIS, pgvector, and Alembic migrations (0001–0007) on one Postgres 17 instance partitioned into core, mobility, and worker schemas with least-privilege roles (zippo_core, zippo_mobility, zippo_worker). Domain events drain from worker.outbox_events via FOR UPDATE SKIP LOCKED—avoiding Redis or RabbitMQ memory overhead.",
+            "AWS Lightsail + Private S3 & CI Gates: Packages the full stack via Docker Compose for a $7/mo Lightsail VM (1 GB RAM, 2 GB swap) with uploads stored in a CloudFormation-managed private S3 bucket (AES-256, 180-day expiry, prefix-scoped IAM user) and AWS Budgets alerts. GitHub Actions runs ruff, 33 pytest suites (including AWS template and microservice config checks), and Compose/shell validation.",
           ],
         },
         {
-          eyebrow: "04 · COD Operations, Ethics & Governance",
+          eyebrow: "04 · COD Operations, Security & Governance",
           title:
-            "Double-entry Cash on Delivery (COD), location privacy, and honest scope",
-          body: "Because v1 operates 100% Cash on Delivery with no payment gateway, Zippo treats cash reconciliation, fairness, and Philippine Data Privacy Act (RA 10173) compliance as core engineering requirements:",
+            "Double-entry Cash on Delivery (COD), least-privilege isolation, and honest scope",
+          body: "Because v1 operates 100% Cash on Delivery with no payment gateway, Zippo treats cash reconciliation, security boundaries, and Philippine Data Privacy Act (RA 10173) compliance as core engineering requirements:",
           bullets: [
             "Double-Entry COD Cash Ledger: Models buyer-at-drop-off, pay-first pre-pickup collection, and recipient-pays flows in integer centavos (bigint) with a balanced ledger, ₱5,000 rider cash carry caps, end-of-shift remittance checks, OTP verification, and repeat-refusal strike limits.",
-            "Privacy & Location Controls: Restricts live rider coordinates to post-pickup active jobs, masks precise recipient addresses after delivery completion, enforces 90-day retention aggregation, and audits every admin action and address read.",
-            "Honest Prototype Reflection: Explicitly documents CSP323 limitations—synthetic datasets, stored vs. live GPS, and prototype scope creep—and translates them into production launch gates including ≥92% on-time delivery, 100k-request budget invariant suites, and quarterly backup restore drills.",
+            "Hardened Auth & Privacy Controls: Removed hardcoded demo login flows from the client, enforces Argon2id password/OTP hashing with rotating refresh tokens, restricts live rider coordinates to post-pickup active jobs, masks precise recipient addresses post-delivery, and audits every admin action.",
+            "Honest Scope & Verification: Documents prototype limitations—synthetic catalog/role data, single-VM availability, and single-snapshot SSE handlers—while enforcing automated tests for the 100k-request M1 budget invariant, Caddy route blocking, per-service schema boundaries, and private S3 IAM policies.",
           ],
         },
       ],
       takeaway:
-        "Intelligent systems in local commerce succeed when algorithmic fairness, strict budget and time invariants, and pragmatic operational infrastructure—like Next.js, FastAPI, and a single PostgreSQL backbone—work together without hand-waving real-world constraints.",
+        "Intelligent systems in local commerce succeed when algorithmic fairness, strict budget invariants, and right-sized production engineering—physically isolated FastAPI services, least-privilege PostgreSQL schemas, Caddy TLS, and a $7/mo Lightsail + S3 footprint—work together without unnecessary infrastructure bloat.",
     },
   },
   {
