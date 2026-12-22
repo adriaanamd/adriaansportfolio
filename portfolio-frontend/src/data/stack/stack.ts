@@ -51,8 +51,8 @@ const customIcons = {
   ibmCodeEngine:
     "https://api.iconify.design/carbon/ibm-cloud-code-engine.svg?color=%23526540",
   ibmContainerRegistry:
-    "https://api.iconify.design/carbon/container-registry.svg?color=%23526540",
-  ibmIam: "https://api.iconify.design/carbon/user-access.svg?color=%23526540",
+    "https://api.iconify.design/carbon/cloud-registry.svg?color=%23526540",
+  ibmIam: "https://api.iconify.design/carbon/id-management.svg?color=%23526540",
   photoshop:
     "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/photoshop/photoshop-plain.svg",
   playwright:

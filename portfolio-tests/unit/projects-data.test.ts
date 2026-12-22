@@ -26,11 +26,11 @@ describe("portfolio project data integrity", () => {
     expect(
       engineeringFeaturedProjects.some((project) => project.slug === "zippo"),
     ).toBe(true)
-    expect(
-      significantArchiveProjects.some(
-        (project) => project.slug === "examhub-swe",
-      ),
-    ).toBe(true)
+    const examhub = significantArchiveProjects.find(
+      (project) => project.slug === "examhub-swe",
+    )
+    expect(examhub).toBeDefined()
+    expect(examhub?.title).toBe("Project ExamHub")
 
     const camflea = qaFeaturedProjects.find(
       (project) => project.slug === "camflea-qa",

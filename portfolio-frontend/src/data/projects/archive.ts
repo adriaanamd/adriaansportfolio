@@ -33,7 +33,7 @@ export const significantArchiveProjects: ArchiveProject[] = [
   {
     slug: "examhub-swe",
 
-    title: "ExamHub",
+    title: "Project ExamHub",
 
     image: examHubImage,
 
@@ -42,28 +42,36 @@ export const significantArchiveProjects: ArchiveProject[] = [
     role: "Full-Stack Developer & QA",
 
     description:
-      "An automated Exam Management System designed for modern classrooms. Includes real-time monitoring, anti-cheat countermeasures, and a centralized dashboard for student performance analytics. Created as the final requirement for Frontend and Backend Electives.",
+      "An automated Exam Management System designed for modern classrooms, refactored into a domain-driven 4-microservice PHP 8.5 backend behind an Nginx API gateway with real-time monitoring, anti-cheat countermeasures, and student performance analytics. Created as the final requirement for Frontend and Backend Electives.",
 
     highlights: [
-      "Enforced Feature-Sliced Design (FSD) boundaries across React + TanStack Start with automated boundary and source-size gate scripts, paired with a Vanilla PHP 8.5.12+ modular monolith.",
+      "Refactored the backend into 4 coarse-grained DDD microservices (identity, assessment, analytics, integrity) behind an Nginx API gateway, paired with a Feature-Sliced Design React + TanStack + TypeScript SPA enforced by automated FSD boundary and source-size checks.",
 
-      "Implemented split AES-256-GCM field encryption (ciphertext/IV/tag) for answers, feedback, PII, and accommodations alongside ordered MySQL stored-routine migrations (app_001–app_008, logs_001–logs_005).",
+      "Implemented split AES-256-GCM field encryption (AesGcmCrypto / EncryptedFieldDecoder), hybrid local HS256 JWT + REST session introspection, and ordered MySQL/MariaDB stored-routine migrations (app_001–app_008, logs_001–logs_005).",
 
-      "Verified anti-cheat violation case tracking, per-student accommodation windows, and read-path tuning across a 5,701-user seeded dataset using Playwright E2E suites and Docker.",
+      "Protected by 4 GitHub Actions CI/CD workflows—running 13 backend microservice & MariaDB test suites, FSD architecture checks, 7 Playwright E2E specs, a 7-container Docker Compose smoke test, and GHCR / IBM Cloud Code Engine / Netlify / Render / Vercel deployment.",
     ],
 
     tags: [
       "TypeScript",
 
-      "Playwright",
-
       "React",
 
-      "Tanstack Start",
+      "TanStack Router",
 
-      "PHP Vanilla",
+      "Playwright",
 
-      "MySQL",
+      "PHP 8.5",
+
+      "Microservices",
+
+      "Nginx",
+
+      "MySQL / MariaDB",
+
+      "Docker",
+
+      "IBM Cloud Code Engine",
     ],
 
     accent: "wine",
@@ -74,34 +82,35 @@ export const significantArchiveProjects: ArchiveProject[] = [
       track: "engineering",
 
       subtitle:
-        "Containerized online examination platform with FSD frontend boundaries, AES-256-GCM answer encryption, and MySQL stored-routine analytics.",
+        "Containerized online examination platform with a 4-microservice PHP 8.5 backend, Nginx API gateway, FSD React SPA, and AES-256-GCM field encryption.",
 
       role: "Full-Stack Developer & QA",
 
       context: "Frontend & Backend Electives Final Project",
 
-      focus: "FSD Architecture · AES-256-GCM Security · Violation Telemetry",
+      focus:
+        "4-Service DDD Architecture · Nginx Gateway · AES-256-GCM · IBM Cloud & Docker CI/CD",
 
       metrics: [
         {
-          value: "5,701 Users",
+          value: "4 Services",
 
           label:
-            "Seeded scale dataset (5,000 students, 700 professors, 1 admin) for read-path tuning",
+            "Coarse-grained Identity, Assessment, Analytics, and Integrity PHP 8.5 services behind Nginx",
         },
 
         {
-          value: "AES-256-GCM",
+          value: "13 Suites",
 
           label:
-            "Split ciphertext/IV/tag encryption for exam answers, feedback, PII, and accommodations",
+            "Backend microservice, DDD boundary, route parity, security, resilience & MariaDB suites",
         },
 
         {
-          value: "Playwright",
+          value: "7 Containers",
 
           label:
-            "E2E verification across auth, timed exam taking, grading, and violation logs",
+            "Docker Compose stack (gateway, 4 services, jobs, frontend) with IBM Cloud Code Engine CD",
         },
       ],
 
@@ -110,57 +119,57 @@ export const significantArchiveProjects: ArchiveProject[] = [
           eyebrow: "01 · The Problem",
 
           title:
-            "Making digital classroom assessments fair, observable, and fast to grade",
+            "Making digital classroom assessments fair, observable, and resilient",
 
-          body: "Digital classroom exams often fail at one of two extremes: unmonitored browser forms where tab-switching and schedule tampering go undetected, or rigid tools that cannot handle per-student accommodations and item-level analytics. ExamHub was built to give instructors live violation tracking, strict server-side timing enforcement, and instant cohort performance breakdowns.",
+          body: "Digital classroom exams often fail at one of two extremes: unmonitored browser forms where tab-switching and fullscreen exits go undetected, or rigid monoliths that tie hot-path HTTP requests to database seeding, log pruning, and inflexible accommodations. Project ExamHub was built—and subsequently decomposed into a coarse-grained microservice architecture—to enforce live anti-cheat violation tracking, strict server-side timing and accommodations, and fast cohort performance analytics.",
         },
 
         {
           eyebrow: "02 · System Architecture",
 
           title:
-            "Feature-Sliced React frontend paired with a Vanilla PHP 8.5.12+ modular monolith",
+            "4-microservice PHP 8.5 backend behind an Nginx API gateway + FSD React SPA",
 
-          body: "Built across both Frontend and Backend Electives, the stack enforces strict architectural boundaries in code and in the database:",
+          body: "Guided by explicit Architecture Decision Records (ADRs 001–004), the platform isolates bounded contexts while preserving the relational MySQL/MariaDB database:",
 
           bullets: [
-            "Frontend (React + TanStack Start): Organized under Feature-Sliced Design (FSD) with automated boundary and source-size gate scripts (check-fsd-boundaries.mjs).",
+            "Backend Microservices & Shared Kernel: Splits Identity (auth, users, seed), Assessment (classes, exams, accommodations, results), Analytics (reports, data, docs), and Integrity (violations, logging, admin audit) over a shared kernel (Config, Database, Security, Http, Events, Runtime) and canonical GatewayRouteCatalog.",
 
-            "Backend (Vanilla PHP 8.5.12+): Custom modular monolith with JWT + persisted token sessions and split AES-256-GCM field encryption isolated in dedicated backend utilities.",
+            "Nginx API Gateway & Internal Isolation: Routes public /api/* traffic while blocking /internal/* and /api/internal/* externally with HTTP 403; internal calls require constant-time hash_equals() verification on X-Internal-Service-Token.",
 
-            "Database (MySQL/MariaDB): Powered by ordered schema and stored-routine migrations (app_001–app_008) plus a dedicated fail-open logging and violation database (logs_001–logs_005).",
+            "Frontend SPA (React + TanStack + Vite): Organized under Feature-Sliced Design (FSD) with automated boundary and source-size gate scripts (check-fsd-boundaries.mjs, check-source-size.mjs) and a preserved MySQL/MariaDB stored-routine layer (app_001–app_008, logs_001–logs_005).",
           ],
         },
 
         {
-          eyebrow: "03 · Core Features & Engineering",
+          eyebrow: "03 · Security, Accommodations & Performance",
 
           title:
-            "Anti-cheat violation cases, student accommodations, and SQL-scoped analytics",
+            "AES-256-GCM field encryption, hybrid JWT introspection, and hot-path cleanup",
 
-          body: "Every workflow was engineered for real academic constraints and high-concurrency read paths:",
+          body: "Every workflow balances cryptographic data protection, role-based access control, and measurable runtime responsiveness:",
 
           bullets: [
-            "Violation tracking & case management: Logs exam violations and groups them into reviewable violation cases via dedicated MySQL stored procedures.",
+            "Split AES-256-GCM encryption: Encrypts exam answers, feedback, PII, and accommodations via AesGcmCrypto and EncryptedFieldDecoder (keeping legacy gcmv1:... compatibility) without ever exposing APP_ENCRYPTION_KEY to the frontend.",
 
-            "Per-student exam accommodations: Supports extraTimeMinutes, alternate schedule windows, custom attemptLimits, and encrypted accessibilityPreferences enforced at attempt start and submit time.",
+            "Hybrid JWT & Session Revocation: Rejects invalid or expired HS256 JWTs locally in under 1 ms before verifying active sessions via Identity's POST /internal/auth/introspect, alongside RBAC and object-level ownership checks.",
 
-            "In-database read optimization: Applies role-scoped authorization predicates and question-level analytics directly in MySQL stored routines before rows cross the PHP boundary.",
+            "Hot-Path Decoupling & Accommodations: Moved database seeding and log retention out of HTTP request paths into dedicated CLI job containers (including a daily 00:00 UTC retention cron), dropping GET /api/health latency from 36.69 ms to 6.21 ms avg while enforcing per-student extraTimeMinutes, custom attemptLimits, and fullscreen anti-cheat policies.",
           ],
         },
 
         {
-          eyebrow: "04 · Impact & Quality Built-In",
+          eyebrow: "04 · CI/CD & Cloud Deployment",
 
           title:
-            "Containerized with Docker and verified end-to-end with Playwright",
+            "4 GitHub Actions pipelines with Docker Compose, IBM Cloud Code Engine, and Netlify",
 
-          body: "Deployed across Vercel, Render, and Aiven MySQL (with automated daily log-retention cron jobs), ExamHub is guarded by Playwright E2E suites covering student exam-taking, teacher grading, violation review, and admin API verification.",
+          body: "Protected across four CI/CD workflows—Frontend CI (typecheck, FSD gates, build, 7 Playwright E2E specs), Backend CI (13 suites against MariaDB 11.4), Docker Stack CI (7-container Compose health, 403 gateway isolation, and auth/summary smoke checks), and CD Publish & Deploy—publishing 7 container images to GHCR with automated deployment support for IBM Cloud Code Engine (public gateway, 4 private service apps, and batch/cron jobs), Netlify, Render, and Vercel.",
         },
       ],
 
       takeaway:
-        "Good assessment software pairs strict server-side integrity—encrypted answers, enforced time windows, and violation logs—with thoughtful flexibility for students who need accommodations.",
+        "Good assessment software pairs strict server-side integrity—split AES-256-GCM encryption, fail-closed Nginx gateway boundaries, and enforced accommodations—with clean bounded contexts that scale cleanly from local XAMPP to containerized cloud runtimes.",
     },
   },
   {
