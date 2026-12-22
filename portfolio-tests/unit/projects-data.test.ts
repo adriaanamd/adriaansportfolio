@@ -31,6 +31,7 @@ describe("portfolio project data integrity", () => {
     )
     expect(examhub).toBeDefined()
     expect(examhub?.title).toBe("Project ExamHub")
+    expect(examhub?.liveUrl).toBe("https://examhub-ccs.netlify.app/")
 
     const camflea = qaFeaturedProjects.find(
       (project) => project.slug === "camflea-qa",

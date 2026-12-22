@@ -78,6 +78,8 @@ export const significantArchiveProjects: ArchiveProject[] = [
 
     repoUrl: "https://github.com/adriaanamd/ExamHub",
 
+    liveUrl: "https://examhub-ccs.netlify.app/",
+
     caseStudy: {
       track: "engineering",
 
