@@ -78,6 +78,13 @@ export const significantArchiveProjects: ArchiveProject[] = [
 
     repoUrl: "https://github.com/adriaanamd/ExamHub",
 
+    extraLinks: [
+      {
+        label: "GitLab backup",
+        url: "https://gitlab.com/Thalanas110/examhub-backup",
+      },
+    ],
+
     liveUrl: "https://examhub-ccs.netlify.app/",
 
     caseStudy: {
@@ -210,6 +217,10 @@ export const significantArchiveProjects: ArchiveProject[] = [
     paperStatusNote: "Research paper: coming soon",
 
     extraLinks: [
+      {
+        label: "GitLab backup",
+        url: "https://gitlab.com/Thalanas110/meatlens-application-backuop",
+      },
       {
         label: "Main model training",
         url: "https://github.com/MeatLens-Freshness-Inspector/meatlens-training-1",

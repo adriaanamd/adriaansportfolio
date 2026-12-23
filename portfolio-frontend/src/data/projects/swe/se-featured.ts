@@ -157,6 +157,10 @@ export const engineeringFeaturedProjects: FeaturedProject[] = [
     paperStatusNote: "Research paper: coming soon",
     extraLinks: [
       {
+        label: "GitLab backup",
+        url: "https://gitlab.com/Thalanas110/meatlens-application-backuop",
+      },
+      {
         label: "Main model training",
         url: "https://github.com/MeatLens-Freshness-Inspector/meatlens-training-1",
       },

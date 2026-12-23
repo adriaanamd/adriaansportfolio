@@ -31,7 +31,7 @@ describe("CodebaseLinks", () => {
     expect(link).toHaveAttribute("rel", "noreferrer")
   })
 
-  it("opens a repository menu, formats GitHub slugs, and closes on Escape or outside pointerdown", async () => {
+  it("opens a repository menu, formats GitHub and GitLab slugs, and closes on Escape or outside pointerdown", async () => {
     const user = userEvent.setup()
     const onOpenChange = vi.fn()
 
@@ -47,6 +47,10 @@ describe("CodebaseLinks", () => {
             {
               label: "Backend API",
               url: "https://github.com/adriaanamd/ExamHub-API",
+            },
+            {
+              label: "GitLab backup",
+              url: "https://gitlab.com/Thalanas110/examhub-backup",
             },
           ]}
           variant="card"
@@ -66,6 +70,7 @@ describe("CodebaseLinks", () => {
     expect(menu).toBeInTheDocument()
     expect(screen.getByText("adriaanamd/ExamHub")).toBeInTheDocument()
     expect(screen.getByText("adriaanamd/ExamHub-API")).toBeInTheDocument()
+    expect(screen.getByText("Thalanas110/examhub-backup")).toBeInTheDocument()
 
     await user.keyboard("{Escape}")
     expect(

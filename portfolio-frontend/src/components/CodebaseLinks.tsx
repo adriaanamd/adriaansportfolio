@@ -40,7 +40,10 @@ function formatRepoSlug(url: string): string | null {
   try {
     const parsed = new URL(url)
     const parts = parsed.pathname.replace(/^\/+|\/+$/g, "").split("/")
-    if (parsed.hostname === "github.com" && parts.length >= 2) {
+    if (
+      (parsed.hostname === "github.com" || parsed.hostname === "gitlab.com") &&
+      parts.length >= 2
+    ) {
       return `${parts[0]}/${parts[1]}`
     }
     return parsed.hostname + parsed.pathname

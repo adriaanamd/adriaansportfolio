@@ -334,6 +334,13 @@ export const qaFeaturedProjects: FeaturedProject[] = [
 
     link: "https://github.com/adriaanamd/scan2borrow",
 
+    extraLinks: [
+      {
+        label: "GitLab backup",
+        url: "https://gitlab.com/Thalanas110/scan2borrow-backup",
+      },
+    ],
+
     accent: "sand",
 
     caseStudy: {

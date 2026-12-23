@@ -38,6 +38,14 @@ export default function Contact() {
             GitHub ↗
           </a>
           <a
+            href="https://gitlab.com/Thalanas110"
+            target="_blank"
+            rel="noreferrer"
+            className="text-[0.78rem] text-[rgba(255,255,255,0.75)]"
+          >
+            GitLab ↗
+          </a>
+          <a
             href="https://www.linkedin.com/in/adriaan-dimate-390039260"
             target="_blank"
             rel="noreferrer"

@@ -32,6 +32,10 @@ describe("portfolio project data integrity", () => {
     expect(examhub).toBeDefined()
     expect(examhub?.title).toBe("Project ExamHub")
     expect(examhub?.liveUrl).toBe("https://examhub-ccs.netlify.app/")
+    expect(examhub?.extraLinks).toContainEqual({
+      label: "GitLab backup",
+      url: "https://gitlab.com/Thalanas110/examhub-backup",
+    })
 
     const camflea = qaFeaturedProjects.find(
       (project) => project.slug === "camflea-qa",
@@ -62,6 +66,10 @@ describe("portfolio project data integrity", () => {
       (project) => project.slug === "scan2borrow-qa",
     )
     expect(scan2borrow).toBeDefined()
+    expect(scan2borrow?.extraLinks).toContainEqual({
+      label: "GitLab backup",
+      url: "https://gitlab.com/Thalanas110/scan2borrow-backup",
+    })
     expect(scan2borrow?.caseStudy.teamLabel).toBe("Team · Project Scan2Borrow")
     expect(scan2borrow?.caseStudy.team).toEqual([
       { name: "Adriaan Dimate", role: "Full-Stack Engineer" },
@@ -100,12 +108,20 @@ describe("portfolio project data integrity", () => {
     const meatlensSwe = engineeringFeaturedProjects.find(
       (project) => project.slug === "meatlens-swe",
     )
+    expect(meatlensSwe?.extraLinks).toContainEqual({
+      label: "GitLab backup",
+      url: "https://gitlab.com/Thalanas110/meatlens-application-backuop",
+    })
     expect(meatlensSwe?.paperLink).toBeUndefined()
     expect(meatlensSwe?.paperStatusNote).toBe("Research paper: coming soon")
 
     const meatlensQa = significantArchiveProjects.find(
       (project) => project.slug === "meatlens-qa",
     )
+    expect(meatlensQa?.extraLinks).toContainEqual({
+      label: "GitLab backup",
+      url: "https://gitlab.com/Thalanas110/meatlens-application-backuop",
+    })
     expect(meatlensQa?.paperLink).toBeUndefined()
     expect(meatlensQa?.paperStatusNote).toBe("Research paper: coming soon")
 
