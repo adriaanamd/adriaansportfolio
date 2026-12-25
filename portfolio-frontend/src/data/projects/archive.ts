@@ -51,7 +51,7 @@ export const significantArchiveProjects: ArchiveProject[] = [
 
       "Protected by 5 GitHub Actions workflows—running 13 backend microservice & MariaDB test suites, 20 numerical worker tests, FSD architecture checks, 16 Playwright E2E tests, dependency vulnerability audits, a 7-container Docker Compose smoke test, and GHCR / IBM Cloud Code Engine / Netlify / Render / Vercel deployment.",
 
-      "Expanded ExamHub with Classical Test Theory reports, Rasch/2PL/3PL item calibration, and server-authoritative computerized adaptive testing with content balancing, exposure controls, session recovery, and measurement-precision reporting.",
+      "Expanded ExamHub with Classical Test Theory reports, Rasch/2PL/3PL item calibration, and server-authoritative computerized adaptive testing with content balancing, exposure controls, session recovery, and measurement-precision reporting. In a synthetic 500-item Rasch benchmark, randomesque CAT measured 0.344 mean ability RMSE versus 0.415 for fixed-form; both averaged 30 items, so this run showed no test-length reduction.",
     ],
 
     tags: [
@@ -115,10 +115,10 @@ export const significantArchiveProjects: ArchiveProject[] = [
         },
 
         {
-          value: "73 Commits",
+          value: "0.344 Ability RMSE",
 
           label:
-            "Commits in the psychometric analytics and adaptive-testing expansion, including implementation, tests, documentation, and CI",
+            "Mean root-mean-square error between estimated and generated ability for randomesque CAT on 500 synthetic Rasch items (3 seeds × 200 students); fixed-form baseline: 0.415",
         },
 
         {
