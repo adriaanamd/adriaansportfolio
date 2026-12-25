@@ -47,9 +47,11 @@ export const significantArchiveProjects: ArchiveProject[] = [
     highlights: [
       "Refactored the backend into 4 coarse-grained DDD microservices (identity, assessment, analytics, integrity) behind an Nginx API gateway, paired with a Feature-Sliced Design React + TanStack + TypeScript SPA enforced by automated FSD boundary and source-size checks.",
 
-      "Implemented split AES-256-GCM field encryption (AesGcmCrypto / EncryptedFieldDecoder), hybrid local HS256 JWT + REST session introspection, and ordered MySQL/MariaDB stored-routine migrations (app_001–app_008, logs_001–logs_005).",
+      "Implemented split AES-256-GCM field encryption (AesGcmCrypto / EncryptedFieldDecoder), hybrid local HS256 JWT + REST session introspection, and ordered MySQL/MariaDB stored-routine migrations (app_001–app_029, logs_001–logs_007).",
 
-      "Protected by 4 GitHub Actions CI/CD workflows—running 13 backend microservice & MariaDB test suites, FSD architecture checks, 7 Playwright E2E specs, a 7-container Docker Compose smoke test, and GHCR / IBM Cloud Code Engine / Netlify / Render / Vercel deployment.",
+      "Protected by 5 GitHub Actions workflows—running 13 backend microservice & MariaDB test suites, 20 numerical worker tests, FSD architecture checks, 16 Playwright E2E tests, dependency vulnerability audits, a 7-container Docker Compose smoke test, and GHCR / IBM Cloud Code Engine / Netlify / Render / Vercel deployment.",
+
+      "Expanded ExamHub with Classical Test Theory reports, Rasch/2PL/3PL item calibration, and server-authoritative computerized adaptive testing with content balancing, exposure controls, session recovery, and measurement-precision reporting.",
     ],
 
     tags: [
@@ -72,6 +74,10 @@ export const significantArchiveProjects: ArchiveProject[] = [
       "Docker",
 
       "IBM Cloud Code Engine",
+
+      "IRT",
+
+      "Computerized Adaptive Testing",
     ],
 
     accent: "wine",
@@ -109,10 +115,10 @@ export const significantArchiveProjects: ArchiveProject[] = [
         },
 
         {
-          value: "13 Suites",
+          value: "73 Commits",
 
           label:
-            "Backend microservice, DDD boundary, route parity, security, resilience & MariaDB suites",
+            "Commits in the psychometric analytics and adaptive-testing expansion, including implementation, tests, documentation, and CI",
         },
 
         {
@@ -146,7 +152,7 @@ export const significantArchiveProjects: ArchiveProject[] = [
 
             "Nginx API Gateway & Internal Isolation: Routes public /api/* traffic while blocking /internal/* and /api/internal/* externally with HTTP 403; internal calls require constant-time hash_equals() verification on X-Internal-Service-Token.",
 
-            "Frontend SPA (React + TanStack + Vite): Organized under Feature-Sliced Design (FSD) with automated boundary and source-size gate scripts (check-fsd-boundaries.mjs, check-source-size.mjs) and a preserved MySQL/MariaDB stored-routine layer (app_001–app_008, logs_001–logs_005).",
+            "Frontend SPA (React + TanStack + Vite): Organized under Feature-Sliced Design (FSD) with automated boundary and source-size gate scripts (check-fsd-boundaries.mjs, check-source-size.mjs) and a preserved MySQL/MariaDB stored-routine layer (app_001–app_029, logs_001–logs_007).",
           ],
         },
 
@@ -171,9 +177,9 @@ export const significantArchiveProjects: ArchiveProject[] = [
           eyebrow: "04 · CI/CD & Cloud Deployment",
 
           title:
-            "4 GitHub Actions pipelines with Docker Compose, IBM Cloud Code Engine, and Netlify",
+            "5 GitHub Actions workflows with Docker Compose, IBM Cloud Code Engine, and Netlify",
 
-          body: "Protected across four CI/CD workflows—Frontend CI (typecheck, FSD gates, build, 7 Playwright E2E specs), Backend CI (13 suites against MariaDB 11.4), Docker Stack CI (7-container Compose health, 403 gateway isolation, and auth/summary smoke checks), and CD Publish & Deploy—publishing 7 container images to GHCR with automated deployment support for IBM Cloud Code Engine (public gateway, 4 private service apps, and batch/cron jobs), Netlify, Render, and Vercel.",
+          body: "Protected across five CI/CD workflows—Frontend CI (typecheck, FSD gates, build, and 16 Playwright E2E tests), Backend CI (13 suites against MariaDB 11.4 plus numerical worker tests), Docker Stack CI (7-container Compose health, 403 gateway isolation, and auth/summary smoke checks), Dependency Audit (Composer, npm, and Python vulnerability checks), and CD Publish & Deploy—publishing 7 container images to GHCR with automated deployment support for IBM Cloud Code Engine (public gateway, 4 private service apps, and batch/cron jobs), Netlify, Render, and Vercel.",
         },
       ],
 

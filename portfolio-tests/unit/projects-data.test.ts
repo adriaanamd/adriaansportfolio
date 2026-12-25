@@ -32,6 +32,11 @@ describe("portfolio project data integrity", () => {
     expect(examhub).toBeDefined()
     expect(examhub?.title).toBe("Project ExamHub")
     expect(examhub?.liveUrl).toBe("https://examhub-ccs.netlify.app/")
+    expect(examhub?.caseStudy.metrics).toContainEqual({
+      value: "73 Commits",
+      label:
+        "Commits in the psychometric analytics and adaptive-testing expansion, including implementation, tests, documentation, and CI",
+    })
     expect(examhub?.extraLinks).toContainEqual({
       label: "GitLab backup",
       url: "https://gitlab.com/Thalanas110/examhub-backup",
