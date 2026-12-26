@@ -127,10 +127,15 @@ describe("resume and experience data", () => {
       "Data & persistence",
     ])
     expect(software?.subgroups[0]?.items.map((item) => item.name)).toEqual(
-      expect.arrayContaining(["Next.js", "TanStack Start", "FastAPI"]),
+      expect.arrayContaining([
+        "Next.js",
+        "TanStack Start",
+        "FastAPI",
+        "Angular",
+      ]),
     )
     expect(software?.subgroups[0]?.items.map((item) => item.name)).not.toEqual(
-      expect.arrayContaining(["TanStack Query", "Angular"]),
+      expect.arrayContaining(["TanStack Query"]),
     )
 
     const cloudDevOps = stack.find(

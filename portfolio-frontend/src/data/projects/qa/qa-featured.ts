@@ -309,27 +309,29 @@ export const qaFeaturedProjects: FeaturedProject[] = [
 
     image: scan2BorrowImage,
 
-    eyebrow: "QA & refactor case study · Library system",
+    eyebrow: "System evolution / School library",
 
     description:
-      "A full-scale refactor and QA overhaul of a legacy 2009-style procedural PHP school library system, built in collaboration with Jenina Margaret Vargas—modernized into a framework-free PHP 8.5 modular monolith and vanilla ES-module frontend guarded by PHPUnit, PHPStan Level 9, and Node contract tests.",
+      "A school library platform rebuilt in stages: from sprawling procedural PHP to a feature-sliced vanilla frontend, then Angular, while the backend matured from a conventional modular monolith into a domain-driven modular monolith.",
 
     tags: [
+      "Angular 22",
+
+      "TypeScript",
+
+      "Vanilla JS (ESM)",
+
+      "PHP 8.x",
+
       "PHPUnit",
 
       "PHPStan Level 9",
 
-      "Node Test",
-
-      "PHP 8.5",
-
-      "Vanilla JS (ESM)",
-
       "MySQL",
 
-      "SQLite",
-
       "Modular Monolith",
+
+      "Domain-Driven Design",
     ],
 
     link: "https://github.com/adriaanamd/scan2borrow",
@@ -358,111 +360,111 @@ export const qaFeaturedProjects: FeaturedProject[] = [
       ],
 
       subtitle:
-        "Refactoring a 2009-style procedural PHP library system into a framework-free PHP 8.5.12+ modular monolith and feature-owned ES-module frontend under strict automated QA.",
+        "A staged modernization: legacy PHP to a domain-driven backend, and duplicated pages to feature-sliced vanilla JavaScript to Angular.",
 
       role: "QA Architect & Co-Refactoring Engineer",
 
       context: "School Library System · Collab with Jenina Margaret Vargas",
 
       focus:
-        "Legacy 2009 Refactor · 139 PHPUnit + 54 Node Suites · PHPStan Level 9",
+        "14 Domain Modules · 91 Angular Specs · PHPStan Level 9",
 
       metrics: [
         {
-          value: "139 Suites",
+          value: "14 Modules",
 
           label:
-            "PHPUnit Unit & Feature tests across 18 backend domains, CSRF, routes, and MySQL/SQLite schemas",
+            "Domain-led PHP modules with application, infrastructure, and presentation boundaries",
         },
 
         {
-          value: "Level 9",
+          value: "3 Frontend Eras",
 
           label:
-            "PHPStan strict-rules static analysis pinned to PHP2Shell-patched PHP 8.5.12+",
+            "Legacy pages, feature-owned vanilla ES modules, and an Angular 22 application",
         },
 
         {
-          value: "54 Contracts",
+          value: "91 Specs",
 
           label:
-            "Native Node frontend module & served-template parity tests guarding 290px–desktop layouts",
+            "Angular frontend spec files, alongside retained vanilla-client contract tests",
         },
       ],
 
       sections: [
         {
-          eyebrow: "01 · Context & Risk",
+          eyebrow: "01 / Context & Risk",
 
           title:
-            "Untangling a 2009-style procedural PHP library codebase built with a collaborator",
+            "Taking a procedural school library system out of script sprawl",
 
-          body: "Developed in collaboration with Jenina Margaret Vargas for a school library, Project Scan2Borrow began as 72 files (11,008 lines) of classic 2009-style procedural root PHP scripts—mixed HTML/SQL entry points like adboard.php, adstud.php, books_api.php, guest_*.php, and a 1,024-line includes/functions.php—paired with duplicate frontend trees. Executing a full-scale refactor in place risked breaking active library circulation, physical barcode scanning, and existing MySQL data.",
+          body: "Developed in collaboration with Jenina Margaret Vargas for a school library, Project Scan2Borrow started with procedural PHP entry points mixing HTML, SQL, routing, and business rules, plus duplicated frontend trees. The application already handled real circulation, barcode scanning, and MySQL data, so the rebuild had to improve structure without losing those working flows.",
         },
 
         {
-          eyebrow: "02 · Refactor Architecture & Scope",
+          eyebrow: "02 / Architecture Evolution",
 
           title:
-            "Framework-free PHP modular monolith paired with feature-owned browser ES modules",
+            "From ordinary modular monolith to domain-driven modules, and from vanilla to Angular",
 
-          body: "Without introducing Laravel, React, or a frontend bundler, the codebase was refactored across 681 commits into clean, testable layers tailored for XAMPP/Apache deployment:",
+          body: "The architecture evolved in steps, with each stage keeping the school library's existing routes and MySQL behavior in view:",
 
           bullets: [
-            "Backend Modular Monolith (backend/src/): Separated Application, Bootstrap, Domain, Http, Infrastructure, and Support layers across 18 domain modules behind a single clean-route Apache gateway (backend/public/index.php + PageRouteTable.php).",
+            "Backend progression: Replaced procedural root scripts with a conventional modular monolith, then organized the backend as 14 business modules including Identity, Catalog, Circulation, Reservations, Renewals, and Staff. Modules separate domain rules and repository ports from application use cases, infrastructure adapters, and HTTP presentation; a composition root wires them behind the Apache route gateway.",
 
-            "Feature-Sliced Vanilla ESM Frontend (frontend/): Reorganized browser code into frontend/app/ (bootstrap, API, session, guards) and feature-owned auth, student, teacher, guest, and staff slices while retiring legacy frontend/pages and frontend/assets/js/pages trees.",
+            "Frontend progression: Replaced duplicated pages and scripts with feature-owned vanilla ES modules for auth, students, teachers, guests, and staff. The newer Angular 22 app carries those role surfaces in shared core services and lazy-loaded feature routes with role guards; the vanilla client remains available as a separately tested compatibility surface.",
 
-            "Normalized Circulation & Copy Model: Separated catalog titles (book_titles) from individually barcoded physical copies (book_copies), bulk borrowing sessions (borrowing_transactions / borrowing_items), reservations, renewals, and business audit trails via ordered SQL upgrade scripts.",
+            "Normalized circulation model: Separated catalog titles from individually barcoded physical copies, and checkout sessions from borrowed items. Reservations, renewals, and business audit events build on that model through ordered SQL upgrade scripts.",
           ],
         },
 
         {
-          eyebrow: "03 · Test Strategy & Coverage",
+          eyebrow: "03 / Test Strategy & Coverage",
 
           title:
-            "Locking down backend contracts, schema preservation, and frontend parity in CI",
+            "Keeping backend rules and both frontend generations under test",
 
-          body: "Every vertical slice of the refactor was verified by multi-runtime automated quality gates before retiring legacy entry points:",
+          body: "The current checks cover the domain backend, the Angular app, and the vanilla client that established frontend parity:",
 
           bullets: [
-            "Backend Quality Gate (GitHub Actions backend.yml): Runs 139 PHPUnit Unit & Feature test files (clean-route matrix, CSRF injection, source-access denial, library aide RBAC, PDO MySQL/SQLite contracts) and PHPStan Level 9 with phpstan-strict-rules under a 110s timeout on PHP 8.5.12.",
+            "Backend quality gate: Runs 142 PHPUnit test files across routes, CSRF, authorization, circulation, and MySQL/SQLite contracts, then PHPStan Level 9 with strict rules on a patched PHP runtime.",
 
-            "Native Node Frontend Parity (npm test): Executes 54 native node --test suites enforcing served feature-template parity, role navbar contracts, retired-tree guards, and responsive layout preservation down to 290px mobile viewports.",
+            "Frontend quality gate: Runs 91 Angular spec files and 54 native Node test files for the vanilla frontend, covering role routes, services, templates, and responsive behavior down to 290px.",
 
-            "HTTP & Browser Parity Smoke Checks: Pairs PowerShell route/module smoke verification (tests/browser/frontend-module-parity.ps1) with targeted contract tests for bulk borrowing, printable barcode batches, and per-book circulation reports.",
+            "HTTP and circulation contracts: Route and browser smoke checks protect clean URLs, bulk borrowing, printable barcode batches, and per-book circulation reports.",
           ],
         },
 
         {
-          eyebrow: "04 · Edge Cases & Key Findings",
+          eyebrow: "04 / Edge Cases & Key Findings",
 
           title:
-            "Fail-closed PHP2Shell guards, template isolation, and normalized circulation integrity",
+            "Keeping security and circulation decisions in the backend",
 
-          body: "Contract and authorization suites targeted the highest-risk security and operational failure modes across staff, borrower, and guest portals:",
+          body: "Contract and authorization suites target the highest-risk security and operational paths across staff, borrower, and guest portals:",
 
           bullets: [
-            "Fail-closed runtime & template gating: Rejects PHP runtimes vulnerable to PHP2Shell (CVE-2026-109618 and CVE-2026-109619) at entrypoint startup, while Apache blocks direct reads of static HTML templates so pages stream only after server-side session, role, and CSRF checks.",
+            "Fail-closed runtime and template access: Rejects PHP runtimes vulnerable to PHP2Shell at entrypoint startup. Apache blocks direct reads of protected HTML templates so pages pass through server-side session, role, and CSRF checks.",
 
-            "Librarian-approved returns & aide scoping: Ensures borrower return submissions stay queued until staff approval frees the physical copy, restricts library aides (access_profile = 'library_aide') from staff/course/irreversible actions, and locks printable barcode batches as immutable snapshots.",
+            "Librarian-approved returns and aide scoping: Keeps return requests queued until staff approval frees a physical copy, restricts library aides from system-admin and irreversible actions, and stores printable barcode batches as immutable snapshots.",
 
-            "Bounded recommendations & dual-channel OTPs: Verifies content-based catalog shelves (capped at 5 available titles from the borrower's latest 20 searches), profile-change before/after approval queues, and Gmail SMTP / TextBee SIM-pinned SMS OTP flows.",
+            "Bounded recommendations and dual-channel OTPs: Caps search-based shelves at five available titles from the borrower's latest 20 searches, keeps profile changes in an approval queue, and supports Gmail SMTP or TextBee SMS for OTP delivery.",
           ],
         },
 
         {
-          eyebrow: "05 · Outcome & Release Confidence",
+          eyebrow: "05 / Outcome",
 
           title:
-            "A modern, verifiable school library system ready for production XAMPP deployment",
+            "A domain-driven PHP backend with an Angular frontend",
 
-          body: "What began as a 2009-style procedural PHP project is now a strictly typed, framework-free modular monolith and feature-sliced ES-module frontend guarded by 193 automated PHPUnit + Node test suites and PHPStan Level 9 CI checks.",
+          body: "Scan2Borrow's evolution is now clear: procedural PHP became a conventional modular monolith, then a domain-driven modular monolith; the frontend moved from duplicated scripts to vanilla ES modules and then Angular. The current PHP backend serves the same school workflows, with automated checks spanning backend behavior and both frontend generations.",
         },
       ],
 
       takeaway:
-        "You don't need a heavy framework to modernize a 2009-style PHP codebase—clean domain boundaries, fail-closed route gating, and 193 backend + frontend contract tests turn a full-scale rewrite into a verifiable engineering discipline.",
+        "The rebuild happened in deliberate steps: establish module boundaries, give business domains ownership, then move the UI forward without discarding the library workflows that already worked.",
     },
   },
 ]

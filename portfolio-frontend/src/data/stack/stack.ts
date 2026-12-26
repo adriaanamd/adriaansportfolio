@@ -96,6 +96,7 @@ export const stack: StackDiscipline[] = [
           { name: "Python", icon: simpleIcon("python") },
           { name: "C++", icon: simpleIcon("cplusplus") },
           { name: "React", icon: simpleIcon("react") },
+          { name: "Angular", icon: simpleIcon("angular") },
           { name: "Next.js", icon: simpleIcon("nextdotjs") },
           { name: "TanStack Start", icon: simpleIcon("tanstack") },
           { name: "Tailwind CSS", icon: simpleIcon("tailwindcss") },
