@@ -293,7 +293,7 @@ export const qaFeaturedProjects: FeaturedProject[] = [
           title:
             "A deterministic, low-footprint native worship engine proven in CI",
 
-          body: "By pairing clean C++20/Qt 6 architectural boundaries with blocking CTest gates for memory ceilings, cue-to-output latency, and operator UI isolation under -Werror, Project Shekinah delivers a full-scale ProPresenter workflow that holds steady on 4 GB Celeron hardware.",
+          body: "By pairing clean C++20/Qt 6 architectural boundaries with blocking CTest gates for memory ceilings, cue-to-output latency, and operator UI isolation under -Werror, Project Shekinah delivers a full-scale ProPresenter workflow that holds steady on 4 GB Intel Celeron N4000 hardware—limiting peak CPU utilization to 48%.",
         },
       ],
 
