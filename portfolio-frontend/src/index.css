@@ -112,6 +112,10 @@
     overflow-x: clip;
     width: 100%;
   }
+  html:has([data-loading-lock]),
+  body:has([data-loading-lock]) {
+    overflow: hidden;
+  }
   main {
     overflow-x: hidden;
     overflow-x: clip;
