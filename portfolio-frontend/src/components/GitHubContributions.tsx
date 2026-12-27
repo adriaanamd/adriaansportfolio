@@ -249,8 +249,8 @@ export default function GitHubContributions({
         </div>
       </dl>
 
-      <div className="overflow-x-auto pb-[6px]">
-        <div className="min-w-[680px]">
+      <div className="-mx-[8px] max-[899px]:overflow-x-auto">
+        <div className="min-w-[680px] px-[8px] pt-[2px] pb-[8px]">
           <div
             className="mb-[6px] grid items-end gap-[3px]"
             style={{
@@ -322,7 +322,7 @@ export default function GitHubContributions({
                       onMouseEnter={() => setInspectedDay(day)}
                       onFocus={() => setInspectedDay(day)}
                       onClick={() => setInspectedDay(day)}
-                      className={`aspect-square w-full cursor-pointer rounded-[3px] border p-0 transition-transform duration-100 outline-none hover:scale-125 focus-visible:scale-125 focus-visible:ring-2 focus-visible:ring-wine ${
+                      className={`relative aspect-square w-full cursor-pointer rounded-[3px] border p-0 transition-transform duration-100 outline-none hover:z-10 hover:scale-125 focus-visible:z-10 focus-visible:scale-125 focus-visible:ring-2 focus-visible:ring-wine ${
                         LEVEL_STYLES[day.level]
                       }${isInspected ? " ring-1 ring-ink/50" : ""}`}
                     />
