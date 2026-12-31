@@ -150,6 +150,7 @@
 # the image responses.
 /portfolio-frontend/src/project-assets/archive/*.jpg -filter -diff -merge -text
 /portfolio-frontend/src/project-assets/archive/*.png -filter -diff -merge -text
+/portfolio-frontend/src/project-assets/qa/*.jpg -filter -diff -merge -text
 /portfolio-frontend/src/project-assets/qa/*.png -filter -diff -merge -text
 /portfolio-frontend/src/project-assets/swe/*.jpg -filter -diff -merge -text
 /portfolio-frontend/src/project-assets/swe/*.png -filter -diff -merge -text
