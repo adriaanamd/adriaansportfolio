@@ -21,6 +21,11 @@ export const characterReferences: CharacterReference[] = [
     email: "pusing.josephangelo@gordoncollege.edu.ph",
   },
   {
+    name: "Mr. Loudel M. Manaloto",
+    role: "Program Coordinator - GC-CCS BS Entertainment and Multimedia Computing, Major in Game Development",
+    email: "manaloto.loudel@gordoncollege.edu.ph",
+  },
+  {
     name: "Ptr. Rex Villacrusis",
     role: "Senior Pastor, I Care Center - the Refuge Church (Main)",
     email: "rexvee@gmail.com",
