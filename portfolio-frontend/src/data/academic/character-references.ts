@@ -6,8 +6,18 @@ export type CharacterReference = {
 
 export const characterReferences: CharacterReference[] = [
   {
-    name: "Joseph Angelo Pusing",
-    role: "Head, Information & Communication Services Unit & Public Media Affairs Unit",
+    name: "Prof. Kenneth V. Bautista, MSCS",
+    role: "Program Coordinator - GC-CCS BS Computer Science",
+    email: "bautista.kenneth@gordoncollege.edu.ph",
+  },
+  {
+    name: "Dr. Erlinda Abarintos",
+    role: "Vice President of Administration and Finance, Gordon College",
+    email: "abarintos.erlinda@gordoncollege.edu.ph",
+  },
+  {
+    name: "Prof. Joseph Angelo Pusing, MSIT",
+    role: "Head, Information & Communication Services Unit & Public Media Affairs Unit, Gordon College",
     email: "pusing.josephangelo@gordoncollege.edu.ph",
   },
   {

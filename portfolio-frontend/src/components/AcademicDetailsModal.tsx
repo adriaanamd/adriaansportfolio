@@ -24,7 +24,7 @@ import ExternalIcon from "./ExternalIcon"
 
 type AcademicDetailsTab = "certifications" | "references"
 
-const tabs: AcademicDetailsTab[] = ["certifications", "references"]
+const tabs: AcademicDetailsTab[] = ["references", "certifications"]
 
 const tabLabels: Record<AcademicDetailsTab, string> = {
   certifications: "Course certifications",
@@ -44,7 +44,7 @@ export default function AcademicDetailsModal({
   onClose: () => void
 }) {
   const [activeTab, setActiveTab] =
-    useState<AcademicDetailsTab>("certifications")
+    useState<AcademicDetailsTab>("references")
   const [selectedCertification, setSelectedCertification] =
     useState<CourseCertification | null>(null)
   const closeButtonRef = useRef<HTMLButtonElement | null>(null)

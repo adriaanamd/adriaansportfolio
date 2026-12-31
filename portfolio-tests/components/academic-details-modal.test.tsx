@@ -13,7 +13,7 @@ describe("AcademicDetailsModal", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
   })
 
-  it("shows course certifications with viewable PDFs and Character references tabs", async () => {
+  it("shows Character references first and course certifications with viewable PDFs", async () => {
     const user = userEvent.setup()
     const onClose = vi.fn()
 
@@ -22,12 +22,43 @@ describe("AcademicDetailsModal", () => {
     const dialog = screen.getByRole("dialog", { name: /Academic details/i })
     expect(dialog).toBeInTheDocument()
 
-    const courseTab = screen.getByRole("tab", {
-      name: "Course certifications",
-    })
     const referencesTab = screen.getByRole("tab", {
       name: "Character references",
     })
+    const courseTab = screen.getByRole("tab", {
+      name: "Course certifications",
+    })
+
+    const renderedTabs = screen.getAllByRole("tab")
+    expect(renderedTabs.map((tab) => tab.textContent)).toEqual([
+      "Character references",
+      "Course certifications",
+    ])
+
+    expect(referencesTab).toHaveAttribute("aria-selected", "true")
+    expect(courseTab).toHaveAttribute("aria-selected", "false")
+
+    const referencesPanel = screen.getByRole("tabpanel", {
+      name: "Character references",
+    })
+
+    for (const reference of characterReferences) {
+      const heading = within(referencesPanel).getByRole("heading", {
+        level: 3,
+        name: reference.name,
+      })
+      const card = heading.closest("li")
+      expect(card).not.toBeNull()
+
+      if (card) {
+        expect(within(card).getByText(reference.role)).toBeInTheDocument()
+        expect(
+          within(card).getByRole("link", { name: reference.email }),
+        ).toHaveAttribute("href", `mailto:${reference.email}`)
+      }
+    }
+
+    await user.click(courseTab)
 
     expect(courseTab).toHaveAttribute("aria-selected", "true")
     expect(referencesTab).toHaveAttribute("aria-selected", "false")
@@ -91,40 +122,17 @@ describe("AcademicDetailsModal", () => {
       screen.getByRole("tabpanel", { name: "Course certifications" }),
     ).toBeInTheDocument()
 
-    const refreshedCourseTab = screen.getByRole("tab", {
-      name: "Course certifications",
-    })
     const refreshedReferencesTab = screen.getByRole("tab", {
       name: "Character references",
     })
-
-    await user.click(refreshedReferencesTab)
-
-    expect(refreshedReferencesTab).toHaveAttribute("aria-selected", "true")
-    expect(refreshedCourseTab).toHaveAttribute("aria-selected", "false")
-    const referencesPanel = screen.getByRole("tabpanel", {
-      name: "Character references",
+    const refreshedCourseTab = screen.getByRole("tab", {
+      name: "Course certifications",
     })
 
-    for (const reference of characterReferences) {
-      const heading = within(referencesPanel).getByRole("heading", {
-        level: 3,
-        name: reference.name,
-      })
-      const card = heading.closest("li")
-      expect(card).not.toBeNull()
-
-      if (card) {
-        expect(within(card).getByText(reference.role)).toBeInTheDocument()
-        expect(
-          within(card).getByRole("link", { name: reference.email }),
-        ).toHaveAttribute("href", `mailto:${reference.email}`)
-      }
-    }
-
+    refreshedCourseTab.focus()
     await user.keyboard("{ArrowLeft}")
-    expect(refreshedCourseTab).toHaveAttribute("aria-selected", "true")
-    expect(refreshedCourseTab).toHaveFocus()
+    expect(refreshedReferencesTab).toHaveAttribute("aria-selected", "true")
+    expect(refreshedReferencesTab).toHaveFocus()
 
     await user.click(
       screen.getByRole("button", { name: "Close academic details" }),
