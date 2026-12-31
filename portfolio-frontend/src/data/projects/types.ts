@@ -35,6 +35,8 @@ export type CaseStudySection = {
 
   imageCaption?: string
 
+  imagePosition?: "top" | "center" | "bottom"
+
   gallery?: CaseStudyMedia[]
 }
 

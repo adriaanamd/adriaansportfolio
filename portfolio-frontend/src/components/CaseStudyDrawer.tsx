@@ -514,7 +514,13 @@ export default function CaseStudyDrawer({
                       <img
                         src={section.image}
                         alt={section.imageAlt ?? section.title}
-                        className="block max-h-[300px] w-full object-cover object-top transition-transform duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
+                        className={`block max-h-[300px] w-full object-cover ${
+                          section.imagePosition === "center"
+                            ? "object-center"
+                            : section.imagePosition === "bottom"
+                              ? "object-bottom"
+                              : "object-top"
+                        } transition-transform duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]`}
                         loading="lazy"
                       />
                       <span

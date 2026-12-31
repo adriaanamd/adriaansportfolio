@@ -148,6 +148,7 @@ describe("resume and experience data", () => {
     ])
     expect(cloudDevOps?.subgroups[0]?.items.map((item) => item.name)).toEqual([
       "AWS",
+      "AWS EC2",
       "AWS Lightsail",
       "AWS S3",
       "AWS IAM",

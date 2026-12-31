@@ -6,6 +6,8 @@ import rServiceImage from "../../../project-assets/qa/rservice-qa.png"
 
 import shekinahImage from "../../../project-assets/qa/shekinah-qa.png"
 
+import shekinahProductionImage from "../../../project-assets/qa/shekinah-production.jpg"
+
 export const qaFeaturedProjects: FeaturedProject[] = [
   {
     slug: "camflea-qa",
@@ -291,9 +293,19 @@ export const qaFeaturedProjects: FeaturedProject[] = [
           eyebrow: "05 · Outcome & Release Confidence",
 
           title:
-            "A deterministic, low-footprint native worship engine proven in CI",
+            "A deterministic, low-footprint native worship engine used live in production",
 
-          body: "By pairing clean C++20/Qt 6 architectural boundaries with blocking CTest gates for memory ceilings, cue-to-output latency, and operator UI isolation under -Werror, Project Shekinah delivers a full-scale ProPresenter workflow that holds steady on 4 GB Intel Celeron N4000 hardware—limiting peak CPU utilization to 48%.",
+          body: "By pairing clean C++20/Qt 6 architectural boundaries with blocking CTest gates for memory ceilings, cue-to-output latency, and operator UI isolation under -Werror, Project Shekinah is used directly in production during live church services—holding steady on modest Windows tablet and 4 GB Intel Celeron N4000 hardware while limiting peak CPU utilization to 48%.",
+
+          image: shekinahProductionImage,
+
+          imageAlt:
+            "Project Shekinah running live in production on a Fujitsu Windows tablet alongside a handheld mobile remote during an outdoor church service",
+
+          imageCaption:
+            "Live in production: Project Shekinah running directly on a Fujitsu Windows tablet during a church service, paired with a companion phone remote.",
+
+          imagePosition: "center",
         },
       ],
 

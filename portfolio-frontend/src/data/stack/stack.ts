@@ -42,6 +42,7 @@ const customIcons = {
     "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/antigravity-color.svg",
   aws: "https://api.iconify.design/simple-icons/amazonaws.svg?color=%23526540",
   awsCloudFormation: "https://api.iconify.design/logos/aws-cloudformation.svg",
+  awsEc2: "https://api.iconify.design/logos/aws-ec2.svg",
   awsIam: "https://api.iconify.design/logos/aws-iam.svg",
   awsLightsail: "https://api.iconify.design/logos/aws-lightsail.svg",
   awsS3: "https://api.iconify.design/logos/aws-s3.svg",
@@ -129,6 +130,11 @@ export const stack: StackDiscipline[] = [
         label: "Cloud (AWS)",
         items: [
           { name: "AWS", icon: customIcons.aws },
+          {
+            name: "AWS EC2",
+            icon: customIcons.awsEc2,
+            iconBackground: "#ffffff",
+          },
           {
             name: "AWS Lightsail",
             icon: customIcons.awsLightsail,
