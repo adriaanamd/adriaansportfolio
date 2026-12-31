@@ -147,6 +147,12 @@ export const engineeringFeaturedProjects: FeaturedProject[] = [
       "SQLite",
       "Capacitor",
       "ONNX Runtime Web",
+      "AWS EC2",
+      "AWS CloudFront",
+      "AWS CloudFormation",
+      "AWS Secrets Manager",
+      "AWS SSM",
+      "AWS IAM",
       "Playwright",
       "MobileNetV3-Small",
       "TensorFlow",
@@ -180,7 +186,8 @@ export const engineeringFeaturedProjects: FeaturedProject[] = [
         "CNN-based pork meat freshness classification and decision-support system for the Ikot Palengke program in Olongapo wet markets.",
       role: "Project Leader & Lead Software Engineer",
       context: "BSCS Thesis · DTI-Zambales, NMIS & Olongapo City Vet Office",
-      focus: "MobileNetV3-Small CNN · Regulatory Compliance · Field UX",
+      focus:
+        "MobileNetV3-Small CNN · AWS EC2 Training Worker · Offline Model Releases",
       metrics: [
         {
           value: "5 Levels",
@@ -212,8 +219,9 @@ export const engineeringFeaturedProjects: FeaturedProject[] = [
           body: "The platform joins computer-vision inference with hardened API transport and field-ready mobile ergonomics:",
           bullets: [
             "Vision & capture pipeline: Runs exported MobileNetV3-Small ONNX weights (trained in meatlens-training-1 as the main model, paired with secondary/calibration pipelines in meatlens-training-2) client-side via ONNX Runtime Web alongside OpenCV.js/Sharp image checks and native phone camera routing with blur rejection.",
-            "Encrypted API boundary: Frontend clients encrypt request bodies using fresh per-request AES-256-GCM keys wrapped with the backend's RSA public key (TRANSPORT_RSA_PRIVATE_KEY).",
-            "Live ground-truth retraining hub: Includes an Admin Developer Settings workspace where updating manual ground-truth classifications recalculates live In-App Accuracy, Precision, Recall, and F1-Score metrics and exports training datasets.",
+            "Encrypted API boundary: Frontend clients encrypt request bodies using fresh per-request AES-256-GCM keys wrapped with the backend's RSA public key (TRANSPORT_RSA_PRIVATE_KEY); private Supabase inspection image exports use signed downloads and storage path resolution.",
+            "On-demand AWS EC2 training worker & CloudFront HTTPS: Provisions an Ubuntu 22.04 m7i-flex.large CPU trainer (2 vCPU, 8 GiB RAM, encrypted 100 GiB gp3 EBS, IMDSv2 required) in ap-southeast-1 via AWS CloudFormation with no SSH keys or inbound SSH rules. AWS CloudFront fronts worker port 8090 (restricted to managed prefix list pl-31a34658), AWS Systems Manager (SSM) handles headless bootstrap and start/stop lifecycle (updating origin DNS automatically), and AWS Secrets Manager + a narrowly scoped IAM role provide the shared HMAC key for AES-256-GCM encrypted backend-to-worker dispatch (paired with an optional Google Colab notebook bridge).",
+            "Live ground-truth retraining & offline model release hub: Includes an Admin Developer Settings workspace where updating manual ground-truth classifications recalculates live Accuracy, Precision, Recall, and F1-Score, exports training datasets, and releases trained ONNX models through an authenticated release catalog so inspectors can install them locally for offline inference with per-user persistence.",
           ],
         },
         {

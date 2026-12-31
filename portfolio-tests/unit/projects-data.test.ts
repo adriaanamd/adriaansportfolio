@@ -67,21 +67,52 @@ describe("portfolio project data integrity", () => {
       { name: "James Lawrence Dela Cruz", role: "Full-Stack Engineer" },
     ])
 
-    const scan2borrow = qaFeaturedProjects.find(
+    const scan2borrow = significantArchiveProjects.find(
       (project) => project.slug === "scan2borrow-qa",
     )
     expect(scan2borrow).toBeDefined()
+    expect(
+      qaFeaturedProjects.some((project) => project.slug === "scan2borrow-qa"),
+    ).toBe(false)
     expect(scan2borrow?.extraLinks).toContainEqual({
       label: "GitLab backup",
       url: "https://gitlab.com/Thalanas110/scan2borrow-backup",
     })
-    expect(scan2borrow?.caseStudy.teamLabel).toBe("Team · Project Scan2Borrow")
-    expect(scan2borrow?.caseStudy.team).toEqual([
+    expect(scan2borrow?.caseStudy?.teamLabel).toBe(
+      "Team · Project Scan2Borrow",
+    )
+    expect(scan2borrow?.caseStudy?.team).toEqual([
       { name: "Adriaan Dimate", role: "Full-Stack Engineer" },
       {
         name: "Jenina Margaret Vargas",
         role: "Full-Stack Engineer",
         url: "https://jenina-portfolio.netlify.app/",
+      },
+    ])
+
+    const rservice = qaFeaturedProjects.find(
+      (project) => project.slug === "rservice-qa",
+    )
+    expect(rservice).toBeDefined()
+    expect(rservice?.title).toBe("Project RService")
+    expect(rservice?.link).toBe("https://github.com/adriaanamd/Project-RService")
+    expect(rservice?.linkLabel).toBe("Rebuild repository")
+    expect(rservice?.caseStudy.teamLabel).toBe(
+      "Credits · Original 2023 Application",
+    )
+    expect(rservice?.caseStudy.team).toEqual([
+      {
+        name: "Adriaan Dimate",
+        role: "2023 Output Owner · 2026 Rebuild & Black-Box QA",
+      },
+      {
+        name: "Loudel M. Manaloto",
+        role: "Original 2023 App Creator (@loudelmanaloto)",
+        url: "https://github.com/loudelmanaloto",
+      },
+      {
+        name: "Vlad Lagusima",
+        role: "Original 2023 App Co-Creator",
       },
     ])
 
@@ -119,6 +150,13 @@ describe("portfolio project data integrity", () => {
     })
     expect(meatlensSwe?.paperLink).toBeUndefined()
     expect(meatlensSwe?.paperStatusNote).toBe("Research paper: coming soon")
+    expect(meatlensSwe?.tags).toEqual(
+      expect.arrayContaining([
+        "AWS EC2",
+        "AWS CloudFront",
+        "AWS CloudFormation",
+      ]),
+    )
 
     const meatlensQa = significantArchiveProjects.find(
       (project) => project.slug === "meatlens-qa",
@@ -129,6 +167,13 @@ describe("portfolio project data integrity", () => {
     })
     expect(meatlensQa?.paperLink).toBeUndefined()
     expect(meatlensQa?.paperStatusNote).toBe("Research paper: coming soon")
+    expect(meatlensQa?.tags).toEqual(
+      expect.arrayContaining([
+        "AWS EC2",
+        "AWS CloudFront",
+        "AWS CloudFormation",
+      ]),
+    )
 
     const snapbooth = significantArchiveProjects.find(
       (project) => project.slug === "snapbooth",

@@ -2,7 +2,7 @@ import type { FeaturedProject } from "../types"
 
 import camFleaImage from "../../../project-assets/qa/camflea-qa.png"
 
-import scan2BorrowImage from "../../../project-assets/qa/scan2borrow-qa.png"
+import rServiceImage from "../../../project-assets/qa/rservice-qa.png"
 
 import shekinahImage from "../../../project-assets/qa/shekinah-qa.png"
 
@@ -303,168 +303,173 @@ export const qaFeaturedProjects: FeaturedProject[] = [
   },
 
   {
-    slug: "scan2borrow-qa",
+    slug: "rservice-qa",
 
-    title: "Project Scan2Borrow",
+    title: "Project RService",
 
-    image: scan2BorrowImage,
+    image: rServiceImage,
 
-    eyebrow: "System evolution / School library",
+    eyebrow: "Black-box QA & rebuild · School transport",
 
     description:
-      "A school library platform rebuilt in stages: from sprawling procedural PHP to a feature-sliced vanilla frontend, then Angular, while the backend matured from a conventional modular monolith into a domain-driven modular monolith.",
+      "A pure black-box QA reconstruction of the 2023 RSHS III school transport monitoring app, rebuilt in Angular 22, Capacitor, and Supabase solely from memory of my own 2023 usage and the original research papers—with no access to the initial application's codebase. I did not develop the first application, but I own its final output.",
 
     tags: [
+      "Black-Box QA",
+
+      "Playwright",
+
+      "Vitest",
+
       "Angular 22",
+
+      "Capacitor",
 
       "TypeScript",
 
-      "Vanilla JS (ESM)",
+      "Supabase",
 
-      "PHP 8.x",
+      "PostgreSQL RLS",
 
-      "PHPUnit",
+      "Deno Edge Functions",
 
-      "PHPStan Level 9",
-
-      "MySQL",
-
-      "Modular Monolith",
-
-      "Domain-Driven Design",
+      "Leaflet",
     ],
 
-    link: "https://github.com/adriaanamd/scan2borrow",
+    link: "https://github.com/adriaanamd/Project-RService",
 
-    extraLinks: [
-      {
-        label: "GitLab backup",
-        url: "https://gitlab.com/Thalanas110/scan2borrow-backup",
-      },
-    ],
+    linkLabel: "Rebuild repository",
 
     accent: "sand",
 
     caseStudy: {
       track: "qa",
 
-      teamLabel: "Team · Project Scan2Borrow",
+      teamLabel: "Credits · Original 2023 Application",
 
       team: [
-        { name: "Adriaan Dimate", role: "Full-Stack Engineer" },
         {
-          name: "Jenina Margaret Vargas",
-          role: "Full-Stack Engineer",
-          url: "https://jenina-portfolio.netlify.app/",
+          name: "Adriaan Dimate",
+          role: "2023 Output Owner · 2026 Rebuild & Black-Box QA",
+        },
+        {
+          name: "Loudel M. Manaloto",
+          role: "Original 2023 App Creator (@loudelmanaloto)",
+          url: "https://github.com/loudelmanaloto",
+        },
+        {
+          name: "Vlad Lagusima",
+          role: "Original 2023 App Co-Creator",
         },
       ],
 
       subtitle:
-        "A staged modernization: legacy PHP to a domain-driven backend, and duplicated pages to feature-sliced vanilla JavaScript to Angular.",
+        "Black-box QA and reconstruction of a 2023 school transport monitoring app from memory and research papers—without the original source code.",
 
-      role: "QA Architect & Co-Refactoring Engineer",
+      role: "Black-Box QA Lead & Rebuild Engineer",
 
-      context: "School Library System · Collab with Jenina Margaret Vargas",
+      context:
+        "RSHS III 2023 Capstone Output → Dec 2026 Angular + Supabase Rebuild",
 
       focus:
-        "14 Domain Modules · 91 Angular Specs · PHPStan Level 9",
+        "Black-Box Parity · 26 Unit + 6 E2E Specs · 17 RLS Migrations",
 
       metrics: [
         {
-          value: "14 Modules",
+          value: "S1–S10",
 
           label:
-            "Domain-led PHP modules with application, infrastructure, and presentation boundaries",
+            "Original Capstone screens reconstructed from 2023 user memory and research papers (no initial codebase)",
         },
 
         {
-          value: "3 Frontend Eras",
+          value: "26 + 6 Specs",
 
           label:
-            "Legacy pages, feature-owned vanilla ES modules, and an Angular 22 application",
+            "Vitest/Angular unit specs and Playwright E2E flows across Student, Driver, Parent & Admin",
         },
 
         {
-          value: "91 Specs",
+          value: "17 Migrations",
 
           label:
-            "Angular frontend spec files, alongside retained vanilla-client contract tests",
+            "Supabase PostgreSQL schema, default-deny RLS policies, and transactional RPCs protecting minors",
         },
       ],
 
       sections: [
         {
-          eyebrow: "01 / Context & Risk",
+          eyebrow: "01 · Context & The \"No Codebase\" Challenge",
 
           title:
-            "Taking a procedural school library system out of script sprawl",
+            "Black-box QA driven by 2023 usage memory and zero original source access",
 
-          body: "Developed in collaboration with Jenina Margaret Vargas for a school library, Project Scan2Borrow started with procedural PHP entry points mixing HTML, SQL, routing, and business rules, plus duplicated frontend trees. The application already handled real circulation, barcode scanning, and MySQL data, so the rebuild had to improve structure without losing those working flows.",
+          body: "Originally built in 2023 by Loudel M. Manaloto (@loudelmanaloto) and Sir Vlad Lagusima for Regional Science High School III's Senior High School I3 and Capstone research, RService solved real campus commute issues along Subic Bay Freeport's mountain road—unannounced rider absences, boarding delays (rated 1.77/5 JHS and 1.68/5 SHS for boarding within 10 minutes), and missing contact or location visibility. I did not develop the first application, but I own its final output—and without access to the initial codebase, this rebuild became a pure black-box QA challenge anchored on my own 2023 usage memory alongside the June 2023 Capstone and July 2023 I3 papers.",
         },
 
         {
-          eyebrow: "02 / Architecture Evolution",
+          eyebrow: "02 · Black-Box Reconstruction Strategy",
 
           title:
-            "From ordinary modular monolith to domain-driven modules, and from vanilla to Angular",
+            "Turning remembered user flows (S1–S10) into testable contracts",
 
-          body: "The architecture evolved in steps, with each stage keeping the school library's existing routes and MySQL behavior in view:",
+          body: "Every remembered screen and role workflow was documented into a PRD and rebuilt across an Angular 22 (standalone + Signals) + Capacitor Android client and Supabase backend:",
 
           bullets: [
-            "Backend progression: Replaced procedural root scripts with a conventional modular monolith, then organized the backend as 14 business modules including Identity, Catalog, Circulation, Reservations, Renewals, and Staff. Modules separate domain rules and repository ports from application use cases, infrastructure adapters, and HTTP presentation; a composition root wires them behind the Apache route gateway.",
+            "Onboarding & Auth (S1–S3): Welcome 3-slide carousel, role-aware Sign In / Create Account (Student, Driver, Parent) with Data Privacy Act of 2012 consent and Continue with Google (Coming Soon).",
 
-            "Frontend progression: Replaced duplicated pages and scripts with feature-owned vanilla ES modules for auth, students, teachers, guests, and staff. The newer Angular 22 app carries those role surfaces in shared core services and lazy-loaded feature routes with role guards; the vanilla client remains available as a separately tested compatibility surface.",
+            "Live Tracking & Comms (S4–S6): Leaflet location tracker centered on RSHS III Kalayaan Heights with JDC-style initials pins, freshness/stale indicators, fullscreen toggle, and Service Group / Direct Messaging featuring the 5 original quick-replies (including absence flagging) and offline queueing.",
 
-            "Normalized circulation model: Separated catalog titles from individually barcoded physical copies, and checkout sessions from borrowed items. Reservations, renewals, and business audit events build on that model through ordered SQL upgrade scripts.",
+            "Rides, Feedback, Settings & Admin (S7–S10 + /admin): Live location-sharing toggle, Driver On Boarding sheet (Pick Up / Drop), history logs, ride feedback stream, copyable User/Service Codes with parent-link approval, plus a new web-only /admin portal for capacity and fleet oversight.",
           ],
         },
 
         {
-          eyebrow: "03 / Test Strategy & Coverage",
+          eyebrow: "03 · Test Strategy & Verification",
 
           title:
-            "Keeping backend rules and both frontend generations under test",
+            "Locking down UI parity, guards, and SQL security across three test layers",
 
-          body: "The current checks cover the domain backend, the Angular app, and the vanilla client that established frontend parity:",
+          body: "To prevent silent drift while rebuilding solely from black-box memory, automated tests protect every layer of the stack:",
 
           bullets: [
-            "Backend quality gate: Runs 142 PHPUnit test files across routes, CSRF, authorization, circulation, and MySQL/SQLite contracts, then PHPStan Level 9 with strict rules on a patched PHP runtime.",
+            "26 Angular / Vitest unit specs: Cover route guards (auth, guest, role), core services (auth, chat, demo-store, location, offline-queue, ride, unread-tracker, admin), and standalone feature components across S1–S10.",
 
-            "Frontend quality gate: Runs 91 Angular spec files and 54 native Node test files for the vanilla frontend, covering role routes, services, templates, and responsive behavior down to 290px.",
+            "6 Playwright E2E specs: Exercise welcome-and-auth, student-flow, driver-flow, parent-flow, admin-flow, and visual-screenshots to verify role journeys and UI reconstruction parity.",
 
-            "HTTP and circulation contracts: Route and browser smoke checks protect clean URLs, bulk borrowing, printable barcode batches, and per-book circulation reports.",
+            "Backend contract & Edge Function tests: Verify SQL/RLS rules (verify-sql-contracts.mjs) alongside Deno tests for shared CORS and push-notification Edge Functions (cors_test.ts, send-push/index_test.ts).",
           ],
         },
 
         {
-          eyebrow: "04 / Edge Cases & Key Findings",
+          eyebrow: "04 · Security & Privacy Hardening",
 
           title:
-            "Keeping security and circulation decisions in the backend",
+            "Protecting minor location data at the PostgreSQL boundary",
 
-          body: "Contract and authorization suites target the highest-risk security and operational paths across staff, borrower, and guest portals:",
+          body: "Because RService tracks high school students, the rebuild enforces strict database-level guarantees across 17 ordered SQL migrations:",
 
           bullets: [
-            "Fail-closed runtime and template access: Rejects PHP runtimes vulnerable to PHP2Shell at entrypoint startup. Apache blocks direct reads of protected HTML templates so pages pass through server-side session, role, and CSRF checks.",
+            "No public admin sign-up & row-locked capacity: complete_signup rejects admin roles (admin accounts come only from seed or the admin-users Edge Function), while join_service and admin_assign_student acquire FOR UPDATE locks on drivers before admitting students.",
 
-            "Librarian-approved returns and aide scoping: Keeps return requests queued until staff approval frees a physical copy, restricts library aides from system-admin and irreversible actions, and stores printable barcode batches as immutable snapshots.",
+            "Minimal, role-scoped minor location data: locations stores only the latest coordinate (no history table), with default-deny RLS restricting students to their assigned driver, drivers to assigned students and self, parents to approved children, and admins to all drivers.",
 
-            "Bounded recommendations and dual-channel OTPs: Caps search-based shelves at five available titles from the borrower's latest 20 searches, keeps profile changes in an approval queue, and supports Gmail SMTP or TextBee SMS for OTP delivery.",
+            "Explicit parent-link approval: Parents request links via a student's user_code; the student or an admin must approve before any child status or location becomes visible.",
           ],
         },
 
         {
-          eyebrow: "05 / Outcome",
+          eyebrow: "05 · Outcome & Honest Scope",
 
           title:
-            "A domain-driven PHP backend with an Angular frontend",
+            "A tribute rebuild preserving a 2023 milestone with clear v1 boundaries",
 
-          body: "Scan2Borrow's evolution is now clear: procedural PHP became a conventional modular monolith, then a domain-driven modular monolith; the frontend moved from duplicated scripts to vanilla ES modules and then Angular. The current PHP backend serves the same school workflows, with automated checks spanning backend behavior and both frontend generations.",
+          body: "This reconstruction honours the original 2023 RSHS III research team and creators while upgrading the experience to Angular 22, Capacitor, and Supabase with automated test coverage. Billing, ETA/geofence alerts, emergency buttons, RFID attendance, and iOS builds are intentionally left out of v1 so core tracking, messaging, and privacy guarantees ship solidly first.",
         },
       ],
 
       takeaway:
-        "The rebuild happened in deliberate steps: establish module boundaries, give business domains ownership, then move the UI forward without discarding the library workflows that already worked.",
+        "Testing and rebuilding an application you only remember using—without a single line of its original source—forces true black-box discipline: every remembered screen, role boundary, and privacy rule must become an explicit, verified contract.",
     },
   },
 ]

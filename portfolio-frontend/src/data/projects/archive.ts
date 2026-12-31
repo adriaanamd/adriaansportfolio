@@ -4,6 +4,8 @@ import inkwellImage from "../../project-assets/archive/inkwell.png"
 
 import meatLensImage from "../../project-assets/qa/meatlens-qa.png"
 
+import scan2BorrowImage from "../../project-assets/qa/scan2borrow-qa.png"
+
 import {
   meatLensAdvisor,
   meatLensPanel,
@@ -204,12 +206,23 @@ export const significantArchiveProjects: ArchiveProject[] = [
     highlights: [
       "Enforced pre-scan DTI regulatory safety short-circuits, native camera blur rejection, and strict Pork-only specimen boundaries during Ikot Palengke wet-market trials.",
 
-      "Architected a 4-sharded Playwright E2E suite (capped at 110s per shard) alongside Java 21 Android Gradle JVM and WebView instrumentation gates in GitHub Actions.",
+      "Built an on-demand AWS EC2 CPU training worker (CloudFormation, CloudFront HTTPS, Secrets Manager, Systems Manager & narrowly scoped IAM) with HMAC-signed AES-256-GCM encrypted dispatch from Render—plus a Google Colab bridge and authenticated offline ONNX model releases.",
+
+      "Hardened private Supabase inspection image exports with signed downloads and storage path resolution, backed by a 4-sharded Playwright E2E suite (capped at 110s per shard) and Java 21 Android Gradle JVM/WebView gates in GitHub Actions.",
 
       "Built an in-app ground-truth recalibration hub that recalculates live Precision, Recall, Accuracy, and F1-Score, earning formal certification from the Olongapo City Veterinary Office.",
     ],
 
-    tags: ["Exploratory QA", "Data validation", "Acceptance"],
+    tags: [
+      "Exploratory QA",
+      "Data validation",
+      "Acceptance",
+      "AWS EC2",
+      "AWS CloudFront",
+      "AWS CloudFormation",
+      "AWS Secrets Manager",
+      "AWS SSM",
+    ],
 
     accent: "sage",
 
@@ -304,7 +317,7 @@ export const significantArchiveProjects: ArchiveProject[] = [
 
             "Android JVM & Instrumentation Gate: Added Gradle JVM architecture contracts (android/app/src/test) and ActivityScenario/WebView checks (android/app/src/androidTest) under Java 21.",
 
-            "In-App Ground Truth Recalibration: Built an Admin Datasets & Ground Truth workspace where manual inspector overrides immediately recalculate live Precision, Recall, Accuracy, and F1-Score.",
+            "In-App Ground Truth Recalibration & Model Release: Built an Admin Datasets & Ground Truth workspace where manual inspector overrides immediately recalculate live Precision, Recall, Accuracy, and F1-Score—feeding signed private inspection image exports, an on-demand AWS EC2 training worker (CloudFormation, CloudFront HTTPS, SSM, Secrets Manager, and HMAC-signed AES-256-GCM payloads), and an authenticated offline ONNX release installer.",
           ],
         },
 
@@ -337,6 +350,182 @@ export const significantArchiveProjects: ArchiveProject[] = [
 
       takeaway:
         "Model acceptance is more than a confusion matrix—it means guarding what enters the lens, short-circuiting when regulatory safety fails, and proving every path in CI.",
+    },
+  },
+
+  {
+    slug: "scan2borrow-qa",
+
+    title: "Project Scan2Borrow",
+
+    image: scan2BorrowImage,
+
+    eyebrow: "System evolution · School library",
+
+    role: "QA Architect & Co-Refactoring Engineer",
+
+    description:
+      "A school library platform rebuilt in stages: from sprawling procedural PHP to a feature-sliced vanilla frontend, then Angular, while the backend matured from a conventional modular monolith into a domain-driven modular monolith.",
+
+    highlights: [
+      "Evolved procedural PHP scripts into a 14-module domain-driven PHP modular monolith behind an Apache route gateway with normalized physical copy/barcode circulation models.",
+
+      "Rebuilt duplicated pages into feature-owned vanilla ES modules and then an Angular 22 application with role guards while keeping the vanilla client as a separately tested compatibility surface.",
+
+      "Protected across 142 PHPUnit test files, PHPStan Level 9 on a patched PHP runtime, 91 Angular specs, and 54 native Node contract tests.",
+    ],
+
+    tags: [
+      "Angular 22",
+
+      "TypeScript",
+
+      "Vanilla JS (ESM)",
+
+      "PHP 8.x",
+
+      "PHPUnit",
+
+      "PHPStan Level 9",
+
+      "MySQL",
+
+      "Modular Monolith",
+
+      "Domain-Driven Design",
+    ],
+
+    accent: "sand",
+
+    repoUrl: "https://github.com/adriaanamd/scan2borrow",
+
+    extraLinks: [
+      {
+        label: "GitLab backup",
+        url: "https://gitlab.com/Thalanas110/scan2borrow-backup",
+      },
+    ],
+
+    caseStudy: {
+      track: "qa",
+
+      teamLabel: "Team · Project Scan2Borrow",
+
+      team: [
+        { name: "Adriaan Dimate", role: "Full-Stack Engineer" },
+        {
+          name: "Jenina Margaret Vargas",
+          role: "Full-Stack Engineer",
+          url: "https://jenina-portfolio.netlify.app/",
+        },
+      ],
+
+      subtitle:
+        "A staged modernization: legacy PHP to a domain-driven backend, and duplicated pages to feature-sliced vanilla JavaScript to Angular.",
+
+      role: "QA Architect & Co-Refactoring Engineer",
+
+      context: "School Library System · Collab with Jenina Margaret Vargas",
+
+      focus:
+        "14 Domain Modules · 91 Angular Specs · PHPStan Level 9",
+
+      metrics: [
+        {
+          value: "14 Modules",
+
+          label:
+            "Domain-led PHP modules with application, infrastructure, and presentation boundaries",
+        },
+
+        {
+          value: "3 Frontend Eras",
+
+          label:
+            "Legacy pages, feature-owned vanilla ES modules, and an Angular 22 application",
+        },
+
+        {
+          value: "91 Specs",
+
+          label:
+            "Angular frontend spec files, alongside retained vanilla-client contract tests",
+        },
+      ],
+
+      sections: [
+        {
+          eyebrow: "01 / Context & Risk",
+
+          title:
+            "Taking a procedural school library system out of script sprawl",
+
+          body: "Developed in collaboration with Jenina Margaret Vargas for a school library, Project Scan2Borrow started with procedural PHP entry points mixing HTML, SQL, routing, and business rules, plus duplicated frontend trees. The application already handled real circulation, barcode scanning, and MySQL data, so the rebuild had to improve structure without losing those working flows.",
+        },
+
+        {
+          eyebrow: "02 / Architecture Evolution",
+
+          title:
+            "From ordinary modular monolith to domain-driven modules, and from vanilla to Angular",
+
+          body: "The architecture evolved in steps, with each stage keeping the school library's existing routes and MySQL behavior in view:",
+
+          bullets: [
+            "Backend progression: Replaced procedural root scripts with a conventional modular monolith, then organized the backend as 14 business modules including Identity, Catalog, Circulation, Reservations, Renewals, and Staff. Modules separate domain rules and repository ports from application use cases, infrastructure adapters, and HTTP presentation; a composition root wires them behind the Apache route gateway.",
+
+            "Frontend progression: Replaced duplicated pages and scripts with feature-owned vanilla ES modules for auth, students, teachers, guests, and staff. The newer Angular 22 app carries those role surfaces in shared core services and lazy-loaded feature routes with role guards; the vanilla client remains available as a separately tested compatibility surface.",
+
+            "Normalized circulation model: Separated catalog titles from individually barcoded physical copies, and checkout sessions from borrowed items. Reservations, renewals, and business audit events build on that model through ordered SQL upgrade scripts.",
+          ],
+        },
+
+        {
+          eyebrow: "03 / Test Strategy & Coverage",
+
+          title:
+            "Keeping backend rules and both frontend generations under test",
+
+          body: "The current checks cover the domain backend, the Angular app, and the vanilla client that established frontend parity:",
+
+          bullets: [
+            "Backend quality gate: Runs 142 PHPUnit test files across routes, CSRF, authorization, circulation, and MySQL/SQLite contracts, then PHPStan Level 9 with strict rules on a patched PHP runtime.",
+
+            "Frontend quality gate: Runs 91 Angular spec files and 54 native Node test files for the vanilla frontend, covering role routes, services, templates, and responsive behavior down to 290px.",
+
+            "HTTP and circulation contracts: Route and browser smoke checks protect clean URLs, bulk borrowing, printable barcode batches, and per-book circulation reports.",
+          ],
+        },
+
+        {
+          eyebrow: "04 / Edge Cases & Key Findings",
+
+          title:
+            "Keeping security and circulation decisions in the backend",
+
+          body: "Contract and authorization suites target the highest-risk security and operational paths across staff, borrower, and guest portals:",
+
+          bullets: [
+            "Fail-closed runtime and template access: Rejects PHP runtimes vulnerable to PHP2Shell at entrypoint startup. Apache blocks direct reads of protected HTML templates so pages pass through server-side session, role, and CSRF checks.",
+
+            "Librarian-approved returns and aide scoping: Keeps return requests queued until staff approval frees a physical copy, restricts library aides from system-admin and irreversible actions, and stores printable barcode batches as immutable snapshots.",
+
+            "Bounded recommendations and dual-channel OTPs: Caps search-based shelves at five available titles from the borrower's latest 20 searches, keeps profile changes in an approval queue, and supports Gmail SMTP or TextBee SMS for OTP delivery.",
+          ],
+        },
+
+        {
+          eyebrow: "05 / Outcome",
+
+          title:
+            "A domain-driven PHP backend with an Angular frontend",
+
+          body: "Scan2Borrow's evolution is now clear: procedural PHP became a conventional modular monolith, then a domain-driven modular monolith; the frontend moved from duplicated scripts to vanilla ES modules and then Angular. The current PHP backend serves the same school workflows, with automated checks spanning backend behavior and both frontend generations.",
+        },
+      ],
+
+      takeaway:
+        "The rebuild happened in deliberate steps: establish module boundaries, give business domains ownership, then move the UI forward without discarding the library workflows that already worked.",
     },
   },
 
