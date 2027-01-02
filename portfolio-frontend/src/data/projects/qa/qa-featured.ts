@@ -348,9 +348,13 @@ export const qaFeaturedProjects: FeaturedProject[] = [
       "Leaflet",
     ],
 
-    link: "https://rservice.netlify.app/",
+    link: "https://github.com/adriaanamd/Project-RService",
 
-    linkLabel: "Live site",
+    linkLabel: "Rebuild repository",
+
+    liveDemo: "https://rservice.netlify.app/",
+
+    liveLabel: "Live site",
 
     accent: "sand",
 
