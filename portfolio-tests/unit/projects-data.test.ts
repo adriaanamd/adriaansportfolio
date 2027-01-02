@@ -95,8 +95,8 @@ describe("portfolio project data integrity", () => {
     )
     expect(rservice).toBeDefined()
     expect(rservice?.title).toBe("Project RService")
-    expect(rservice?.link).toBe("https://github.com/adriaanamd/Project-RService")
-    expect(rservice?.linkLabel).toBe("Rebuild repository")
+    expect(rservice?.link).toBe("https://rservice.netlify.app/")
+    expect(rservice?.linkLabel).toBe("Live site")
     expect(rservice?.caseStudy.teamLabel).toBe(
       "Credits · Original 2023 Application",
     )
